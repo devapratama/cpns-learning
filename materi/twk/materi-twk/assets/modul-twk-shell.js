@@ -24,7 +24,7 @@
     { nn: '07', file: 'TWK_M07_Generasi_Muda_Digital_Partisipasi_Politik_Luar_Negeri.html', title: 'Generasi Muda, Dunia Digital, Politik Luar Negeri, dan Kerja Sama Internasional' },
     { nn: '08', file: 'TWK_M08_Bela_Negara.html', title: 'Bela Negara' },
     { nn: '09', file: 'TWK_M09_Integritas.html', title: 'Integritas, Etika, Akuntabilitas, dan Antikorupsi' },
-    { nn: '10', file: 'TWK_M10_Pending.html', title: 'Modul 10 (Menunggu)' }
+    { nn: '10', file: 'TWK_M10_Reasoning_Soal_TWK.html', title: 'Menyambungkan Sembilan Topik TWK: Cara Membaca dan Menjawab Soal' }
   ];
 
   function el(tag, cls, text) {
@@ -53,11 +53,11 @@
     nav.appendChild(el('span', 'sep', '/'));
 
     var twk = el('a', null, 'TWK');
-    twk.href = '../index.html';
+    twk.href = '../../index.html';
     nav.appendChild(twk);
     nav.appendChild(el('span', 'sep', '/'));
 
-    var list = el('a', null, 'Daftar Modul');
+    var list = el('a', null, 'Materi TWK');
     list.href = '../index.html';
     nav.appendChild(list);
 
@@ -72,6 +72,12 @@
   function buildJump(cur) {
     var nav = el('nav', 'cpns-jump');
     nav.setAttribute('aria-label', 'Lompat ke modul lain');
+
+    var back = el('a', 'jchip back', '← Materi TWK');
+    back.href = '../index.html';
+    back.title = 'Kembali ke daftar materi TWK';
+    nav.appendChild(back);
+
     nav.appendChild(el('span', 'cpns-jump-label', 'Modul'));
 
     MODULS.forEach(function (m, i) {
@@ -177,7 +183,7 @@
     });
     mid.appendChild(toc);
 
-    var home = el('a', null, '← Daftar Modul');
+    var home = el('a', null, '← Materi TWK');
     home.href = '../index.html';
     mid.appendChild(home);
 
@@ -189,6 +195,102 @@
     return nav;
   }
 
+  /* ---------- (e) kuis: nilai langsung saat opsi dipilih ---------- */
+  var LETTERS = 'ABCDE';
+
+  function optLetter(btn, idx) {
+    var l = btn.getAttribute('data-option');
+    if (!l) {
+      var span = btn.querySelector('.opt__letter, .letter');
+      l = span ? span.textContent : '';
+    }
+    l = (l || '').replace(/[^A-Za-z]/g, '').toUpperCase();
+    return l || LETTERS.charAt(idx) || '';
+  }
+
+  function closestOpt(node, root) {
+    while (node && node !== root) {
+      if (node.classList && node.classList.contains('opt')) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  /* Ambil kunci dari blok "Jawaban: X"; kalau ditulis prosa ("jawabannya adalah B"),
+     tetap dikenali. */
+  function exerciseKey(ex) {
+    var answers = ex.querySelectorAll('.reveal .answer');
+    for (var i = 0; i < answers.length; i++) {
+      var t = (answers[i].textContent || '').replace(/\s+/g, ' ');
+      var m = t.match(/Jawaban\s*:?\s*([A-E])\b/i);
+      if (!m) m = t.match(/jawaban(?:nya)?(?:\s+yang\s+benar)?\s*(?:adalah|:)\s*([A-E])\b/i);
+      if (m) return m[1].toUpperCase();
+    }
+    // Sebagian pembahasan menulis kuncinya di paragraf, bukan di blok .answer.
+    var scope = ex.querySelector('.reveal .reveal__inner') || ex.querySelector('.reveal');
+    if (scope) {
+      var all = (scope.textContent || '').replace(/\s+/g, ' ');
+      var m2 = all.match(/jawaban(?:nya)?\s*(?:adalah|:)\s*([A-E])\b/i);
+      if (m2) return m2[1].toUpperCase();
+    }
+    return null;
+  }
+
+  function initQuiz(ex) {
+    var opts = Array.prototype.slice.call(ex.querySelectorAll('.opt'));
+    if (!opts.length) return;
+
+    var options = ex.querySelector('.options');
+    var reveal = ex.querySelector('details.reveal');
+
+    var fb = el('div', 'quiz-feedback');
+    fb.hidden = true;
+    fb.setAttribute('role', 'status');
+    fb.setAttribute('aria-live', 'polite');
+    if (reveal) ex.insertBefore(fb, reveal);
+    else if (options && options.parentNode) options.parentNode.insertBefore(fb, options.nextSibling);
+    else ex.appendChild(fb);
+
+    ex.addEventListener('click', function (e) {
+      var btn = closestOpt(e.target, ex);
+      if (!btn) return;
+
+      // Sudah dijawab: kunci pilihan, jangan biarkan handler lama mengganti seleksi.
+      if (ex.getAttribute('data-answered') === '1') {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      ex.setAttribute('data-answered', '1');
+      ex.classList.add('is-answered');
+
+      var idx = opts.indexOf(btn);
+      var picked = optLetter(btn, idx < 0 ? 0 : idx);
+      var key = exerciseKey(ex);
+
+      if (key) {
+        opts.forEach(function (o, i) {
+          if (optLetter(o, i) === key) o.classList.add('is-correct');
+        });
+        if (picked === key) {
+          fb.className = 'quiz-feedback ok';
+          fb.innerHTML = '<b>Benar.</b> Jawaban yang tepat: <b>' + key + '</b>.';
+        } else {
+          btn.classList.add('is-wrong');
+          fb.className = 'quiz-feedback bad';
+          fb.innerHTML = '<b>Salah.</b> Jawaban yang benar: <b>' + key + '</b>.';
+        }
+      } else {
+        fb.className = 'quiz-feedback';
+        fb.innerHTML = 'Jawaban dikunci. Silakan baca pembahasan di bawah.';
+      }
+      fb.hidden = false;
+
+      // Langsung tampilkan jawaban + pembahasan.
+      ex.querySelectorAll('details.reveal').forEach(function (d) { d.open = true; });
+    }, true);
+  }
+
   function init() {
     var wrap = document.querySelector('.wrap');
     if (!wrap) return;
@@ -196,8 +298,11 @@
 
     var header = document.querySelector('header.top');
 
-    if (header) header.after(buildCrumb(cur));
-    if (header) header.after(buildJump(cur));
+    if (header) {
+      var crumb = buildCrumb(cur);
+      header.after(crumb);
+      crumb.after(buildJump(cur));
+    }
 
     // Buang mod-nav & mod-toc bawaan supaya tidak dobel dengan yang dibuild di sini.
     document.querySelectorAll('nav.mod-nav, details.mod-toc').forEach(function (n) {
@@ -215,6 +320,8 @@
     var last = scripts[scripts.length - 1];
     if (last && last.parentNode) last.parentNode.insertBefore(buildPager(cur), last);
     else wrap.appendChild(buildPager(cur));
+
+    document.querySelectorAll('section.exercise').forEach(initQuiz);
   }
 
   if (document.readyState === 'loading') {

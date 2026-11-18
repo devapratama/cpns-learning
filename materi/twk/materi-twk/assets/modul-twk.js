@@ -18,7 +18,7 @@
     { nn: '07', file: 'TWK_M07_Generasi_Muda_Digital_Partisipasi_Politik_Luar_Negeri.html', title: 'Generasi Muda, Dunia Digital, Politik Luar Negeri, dan Kerja Sama Internasional' },
     { nn: '08', file: 'TWK_M08_Bela_Negara.html', title: 'Bela Negara' },
     { nn: '09', file: 'TWK_M09_Integritas.html', title: 'Integritas, Etika, Akuntabilitas, dan Antikorupsi' },
-    { nn: '10', file: 'TWK_M10_Pending.html', title: 'Modul 10 (Menunggu)' }
+    { nn: '10', file: 'TWK_M10_Reasoning_Soal_TWK.html', title: 'Menyambungkan Sembilan Topik TWK: Cara Membaca dan Menjawab Soal' }
   ];
 
   function currentModNum() {

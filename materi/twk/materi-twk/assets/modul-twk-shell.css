@@ -129,6 +129,13 @@ button.opt .opt__body {
 }
 .cpns-jump a.jchip.pending { opacity: 0.55; }
 .cpns-jump a.jchip.pending::after { content: "*"; }
+.cpns-jump a.jchip.back {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--surface);
+}
+.cpns-jump a.jchip.back:hover { background: var(--accent-soft); }
 
 /* ============ 4. NAV BAWAH: PREV / NEXT / DAFTAR ISI ============ */
 .cpns-pager {
@@ -209,7 +216,49 @@ button.opt .opt__body {
 /* Tombol "kembali ke daftar isi" ikut responsibility scroll. */
 #cpns-toc { scroll-margin-top: 76px; }
 
-/* ============ 5. RESPONSIF ============ */
+/* ============ 5. KUIS: UMPAN BALIK LANGSUNG ============ */
+/* Opsi benar/salah memakai .is-correct / .is-wrong dari CSS tiap modul.
+   Selector sengaja dibuat lebih spesifik daripada
+   `button.opt[aria-pressed="true"]` milik tiap modul agar warna
+   benar/salah tetap menang setelah opsi diklik. */
+.exercise .opt { cursor: pointer; }
+.exercise.is-answered .opt { cursor: default; }
+.exercise.is-answered .opt:hover { border-color: var(--line); background: var(--surface); }
+.exercise.is-answered .opt.is-correct,
+.exercise.is-answered button.opt.is-correct { border-color: var(--good); background: var(--good-soft); }
+.exercise.is-answered .opt.is-wrong,
+.exercise.is-answered button.opt.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.exercise.is-answered .opt.is-correct .opt__letter,
+.exercise.is-answered button.opt.is-correct .opt__letter {
+  background: var(--good); border-color: var(--good); color: #fff;
+}
+.exercise.is-answered .opt.is-wrong .opt__letter,
+.exercise.is-answered button.opt.is-wrong .opt__letter {
+  background: var(--bad); border-color: var(--bad); color: #fff;
+}
+
+.quiz-feedback {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--line);
+  border-radius: 0 8px 8px 0;
+  background: var(--paper);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.quiz-feedback b { color: inherit; }
+.quiz-feedback.ok {
+  border-left-color: var(--good);
+  background: var(--good-soft);
+  color: var(--good);
+}
+.quiz-feedback.bad {
+  border-left-color: var(--bad);
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+/* ============ 6. RESPONSIF ============ */
 @media (max-width: 620px) {
   .cpns-jump {
     margin: 0 -16px 14px;

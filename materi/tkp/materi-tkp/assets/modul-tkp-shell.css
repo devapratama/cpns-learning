@@ -1,0 +1,499 @@
+/* ==========================================================================
+   CPNS Learning — Modul TWK: shell bersama
+   Dimuat SETELAH <style id="materi-theme"> inline di setiap TWK_M*.html.
+
+   Tiga tanggung jawab:
+   (1) Kontrak opsi soal — menyamakan M01–M05 dengan M06–M09 yang memakai
+       grid 28px + 1fr. Tanpa ini opsi soal terlihat berbeda antar modul.
+   (2) Navigasi modul — breadcrumb, lompat M01–M10, prev/next, kembali
+       ke daftar isi.
+   (3) Responsif — semua komponen nav dibuat stack-able di layar kecil.
+
+   CSS theme tetap inline di tiap modul (sengaja, supaya modul bisa dibuka
+   mandiri). File ini hanya menambah lapisan yang seragam.
+   ========================================================================== */
+
+/* ============ 1. KONTRAK OPSI SOAL ============ */
+/* Sinkron dengan blok "M06 v6.0 option text alignment contract" di M06–M09. */
+button.opt {
+  display: grid !important;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left !important;
+  justify-content: initial !important;
+}
+button.opt .opt__letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+button.opt .opt__body,
+button.opt > div {
+  min-width: 0;
+  text-align: left !important;
+}
+button.opt .opt__text,
+button.opt p {
+  margin: 0;
+  text-align: left !important;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  margin: 14px 0;
+}
+button.opt > div:last-child,
+button.opt .opt__body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* ============ 2. BREADCRUMB ============ */
+.cpns-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.cpns-crumb a {
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+.cpns-crumb a:hover { text-decoration: underline; }
+.cpns-crumb .sep { color: var(--line); }
+.cpns-crumb .here { color: var(--ink-soft); }
+
+/* ============ 3. BAR LOMPAT MODUL ============ */
+/* Menempel di bawah, tempel penuh, bisa di-scroll horizontal. */
+.cpns-jump {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  margin: 0 -20px 16px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.cpns-jump::-webkit-scrollbar { height: 4px; }
+.cpns-jump-label {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-right: 4px;
+  white-space: nowrap;
+}
+.cpns-jump a.jchip {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.cpns-jump a.jchip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.cpns-jump a.jchip[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.cpns-jump a.jchip.pending { opacity: 0.55; }
+.cpns-jump a.jchip.pending::after { content: "*"; }
+.cpns-jump a.jchip.back {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--surface);
+}
+.cpns-jump a.jchip.back:hover { background: var(--accent-soft); }
+
+/* ============ 4. NAV BAWAH: PREV / NEXT / DAFTAR ISI ============ */
+.cpns-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  margin: 30px 0 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.cpns-pager a,
+.cpns-pager button {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 13px 16px;
+  min-height: 62px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.cpns-pager a:hover,
+.cpns-pager button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+.cpns-pager .dir {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cpns-pager .nm {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--accent);
+}
+/* Tombol "berikutnya" dibaca dari kanan ke kiri. */
+.cpns-pager a.next { text-align: right; align-items: flex-end; }
+.cpns-pager .mid {
+  flex: 0 0 100%;
+  order: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+.cpns-pager .mid a,
+.cpns-pager .mid button {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+.cpns-pager .mid .pos { color: var(--ink-soft); }
+
+/* Tombol "kembali ke daftar isi" ikut responsibility scroll. */
+#cpns-toc { scroll-margin-top: 76px; }
+
+/* ============ 5. KUIS: UMPAN BALIK LANGSUNG ============ */
+/* Opsi benar/salah memakai .is-correct / .is-wrong dari CSS tiap modul.
+   Selector sengaja dibuat lebih spesifik daripada
+   `button.opt[aria-pressed="true"]` milik tiap modul agar warna
+   benar/salah tetap menang setelah opsi diklik. */
+.exercise .opt { cursor: pointer; }
+.exercise.is-answered .opt { cursor: default; }
+.exercise.is-answered .opt:hover { border-color: var(--line); background: var(--surface); }
+.exercise.is-answered .opt.is-correct,
+.exercise.is-answered button.opt.is-correct { border-color: var(--good); background: var(--good-soft); }
+.exercise.is-answered .opt.is-wrong,
+.exercise.is-answered button.opt.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.exercise.is-answered .opt.is-correct .opt__letter,
+.exercise.is-answered button.opt.is-correct .opt__letter {
+  background: var(--good); border-color: var(--good); color: #fff;
+}
+.exercise.is-answered .opt.is-wrong .opt__letter,
+.exercise.is-answered button.opt.is-wrong .opt__letter {
+  background: var(--bad); border-color: var(--bad); color: #fff;
+}
+
+.quiz-feedback {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--line);
+  border-radius: 0 8px 8px 0;
+  background: var(--paper);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.quiz-feedback b { color: inherit; }
+.quiz-feedback.ok {
+  border-left-color: var(--good);
+  background: var(--good-soft);
+  color: var(--good);
+}
+.quiz-feedback.bad {
+  border-left-color: var(--bad);
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+/* ============ 6. RESPONSIF ============ */
+@media (max-width: 620px) {
+  .cpns-jump {
+    margin: 0 -16px 14px;
+    padding: 8px 16px;
+  }
+  .cpns-jump-label { display: none; }
+  .cpns-jump a.jchip { padding: 6px 10px; font-size: 10.5px; }
+
+  .cpns-pager { gap: 8px; margin: 24px 0 8px; }
+  .cpns-pager a,
+  .cpns-pager button { flex: 1 1 100%; min-height: 0; padding: 11px 14px; }
+  .cpns-pager a.next { text-align: left; align-items: flex-start; }
+  .cpns-pager .mid { gap: 6px; }
+
+  /* Nav BAB (chip in-section) juga dipadatkan supaya tidak memakan layar. */
+  .mod-nav { margin: 0 -16px 16px; padding: 9px 16px 11px; }
+  .mod-toc-list { max-height: 56vh; }
+
+  .pancasila-official-box { padding: 15px 15px; }
+  .pancasila-official-box .normative__list > li { padding-left: 30px; }
+  .pancasila-official-box .normative__list > li::before { width: 22px; height: 22px; font-size: 11px; }
+
+  button.opt { grid-template-columns: 24px minmax(0, 1fr); }
+  button.opt .opt__letter { font-size: 12px; }
+}
+
+@media (max-width: 380px) {
+  .cpns-crumb { font-size: 11px; }
+  .cpns-pager .mid a,
+  .cpns-pager .mid button { font-size: 10.5px; padding: 7px 11px; }
+}
+
+@media print {
+  .cpns-crumb,
+  .cpns-jump,
+  .cpns-pager { display: none !important; }
+}
+
+
+/* ============ 7. LATIHAN SOAL TKP (SKOR 1-5) ============ */
+.exercise{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 18px 14px;
+  margin:16px 0 0;
+}
+.exercise + .exercise{margin-top:14px;}
+.exercise.is-answered{background:var(--surface);}
+.exercise:first-of-type{margin-top:18px;}
+
+.ex-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:9px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.ex-num{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 9px;
+  border-radius:999px;
+  background:var(--accent);
+  color:#fff;
+  font-weight:600;
+}
+.ex-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 8px;
+  border:1px dashed var(--accent);
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+.ex-q{
+  font-size:15px;
+  line-height:1.85;
+  margin:0 0 2px;
+  color:var(--ink);
+}
+
+/* Tiga kolom: huruf - teks - skor. Skor baru muncul setelah dijawab. */
+button.opt{
+  display:grid !important;
+  grid-template-columns:28px minmax(0,1fr) 34px;
+  align-items:start;
+  gap:12px;
+  width:100%;
+  box-sizing:border-box;
+  text-align:left !important;
+  cursor:pointer;
+}
+button.opt .opt__letter{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  height:26px;
+  margin-top:1px;
+}
+button.opt .opt__body{
+  min-width:0;
+  text-align:left !important;
+  overflow-wrap:anywhere;
+}
+button.opt .opt__text,
+button.opt p{margin:0;text-align:left !important;}
+
+.opt__score{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:28px;
+  height:22px;
+  margin-top:2px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface);
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:600;
+  color:var(--ink-soft);
+  opacity:0;
+  transition:opacity .15s;
+}
+.exercise.is-answered .opt__score{opacity:1;}
+.opt__score.s5{background:var(--good-soft);border-color:var(--good);color:var(--good);}
+.opt__score.s4{background:var(--skip-soft);border-color:var(--skip);color:var(--skip);}
+.opt__score.s3{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
+.opt__score.s2,.opt__score.s1{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);}
+
+.exercise .opt{cursor:pointer;transition:border-color .15s, background .15s;}
+.exercise:not(.is-answered) .opt:hover{border-color:var(--accent);background:var(--accent-soft);}
+.exercise.is-answered .opt{cursor:default;}
+.exercise.is-answered .opt:hover{border-color:var(--line);background:var(--surface);}
+
+.exercise.is-answered .opt.is-correct,
+.exercise.is-answered button.opt.is-correct{border-color:var(--good);background:var(--good-soft);}
+.exercise.is-answered .opt.is-correct .opt__letter{
+  background:var(--good);border-color:var(--good);color:#fff;
+}
+.exercise.is-answered .opt.is-wrong,
+.exercise.is-answered button.opt.is-wrong{border-color:var(--bad);background:var(--bad-soft);}
+.exercise.is-answered .opt.is-wrong .opt__letter{
+  background:var(--bad);border-color:var(--bad);color:#fff;
+}
+.exercise.is-answered .opt.is-partial,
+.exercise.is-answered button.opt.is-partial{border-color:var(--skip);background:var(--skip-soft);}
+.exercise.is-answered .opt.is-partial .opt__letter{
+  background:var(--skip);border-color:var(--skip);color:#fff;
+}
+.exercise.is-answered .opt.is-partial:hover{border-color:var(--skip);background:var(--skip-soft);}
+
+.quiz-feedback{
+  margin:13px 0 0;
+  padding:10px 14px;
+  border-left:4px solid var(--line);
+  border-radius:0 8px 8px 0;
+  background:var(--paper);
+  font-size:14.5px;
+  line-height:1.65;
+}
+.quiz-feedback b{color:inherit;}
+.quiz-feedback.ok{border-left-color:var(--good);background:var(--good-soft);color:var(--good);}
+.quiz-feedback.near{border-left-color:var(--skip);background:var(--skip-soft);color:var(--skip);}
+.quiz-feedback.bad{border-left-color:var(--bad);background:var(--bad-soft);color:var(--bad);}
+.quiz-feedback .qfb-score{font-family:var(--mono);font-weight:600;font-size:13px;}
+
+/* Pembahasan */
+.exercise .reveal{margin-top:13px;}
+.exercise .reveal .reveal__inner{font-size:14.5px;line-height:1.8;}
+.exercise .reveal .reveal__inner > p:last-child{margin-bottom:0;}
+.exercise .answer{margin:0 0 12px;}
+.exercise .answer strong{font-size:17px;}
+.analysis{
+  margin-top:15px;
+  padding-top:13px;
+  border-top:1px solid var(--line);
+}
+.analysis h4{margin:0 0 9px;font-size:14px;font-family:'IBM Plex Sans',sans-serif;}
+.an-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.an-item{
+  display:grid;
+  grid-template-columns:54px minmax(0,1fr);
+  gap:10px;
+  padding:9px 11px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--surface);
+  font-size:13.6px;
+  line-height:1.65;
+}
+.an-item.key{border-color:#C9E0D0;background:var(--good-soft);}
+.an-label{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);}
+.an-item.key .an-label{color:var(--good);}
+.an-item p{margin:0;}
+.an-item p + p{margin-top:4px;}
+.an-key{font-weight:600;color:var(--ink);}
+.an-key.good{color:var(--good);}
+.micro-rule{
+  margin:14px 0 0;
+  padding:10px 13px;
+  border-left:3px solid var(--skip);
+  border-radius:0 8px 8px 0;
+  background:var(--skip-soft);
+  font-size:13.5px;
+  line-height:1.7;
+}
+.micro-rule b{color:var(--skip);}
+.ex-source{
+  margin:12px 0 0;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.03em;
+  color:var(--ink-soft);
+}
+
+@media (max-width:620px){
+  button.opt{grid-template-columns:24px minmax(0,1fr) 30px;gap:9px;}
+  button.opt .opt__letter{width:23px;height:23px;font-size:12px;}
+  .exercise{padding:14px 14px 12px;}
+  .ex-q{font-size:14.6px;line-height:1.8;}
+  .an-item{grid-template-columns:46px minmax(0,1fr);font-size:13.2px;}
+}
+
+@media print{
+  .quiz-feedback,.latihan-actions{display:none !important;}
+  .exercise,.opt__score{opacity:1 !important;}
+}
