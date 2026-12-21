@@ -1,12 +1,12 @@
 {
-  "_note": "Daftar kategori yang tampil di homepage. Tambah/hapus/urutkan bebas. Kolom `folder` menunjuk ke folder kategori di bawah materi/.",
+  "_note": "Daftar kategori yang tampil di homepage. Tambah/hapus/urutkan bebas. Kolom `folder` menunjuk ke folder kategori di bawah materi/ (halaman daftar topik). Kolom `url` menunjuk langsung ke satu file HTML materi.",
   "categories": [
     {
-      "folder": "twk",
       "name": "TWK",
       "fullName": "Tes Wawasan Kebangsaan",
-      "short": "Nasionalisme, integritas, bela negara, dan pilar negara.",
+      "short": "Panduan utuh TWK: fondasi, bedah 7 bab, strategi jawab, latihan mandiri, dan saku regulasi.",
       "icon": "W",
+      "url": "materi/kuasai_twk_cpns_2026_panduan_utuh_latihan_mandiri.html",
       "color": "#5d7b9e"
     },
     {
@@ -18,20 +18,12 @@
       "color": "#6f8f8a"
     },
     {
-      "folder": "tkp",
       "name": "TKP",
       "fullName": "Tes Karakteristik Pribadi",
-      "short": "Pelayanan publik, jejaring kerja, sosial budaya, dan profesionalisme.",
+      "short": "Panduan utuh TKP: fondasi, bedah 6 subtes, strategi & 9 tips, bank soal, dan saku regulasi.",
       "icon": "P",
+      "url": "materi/kuasai_tkp_cpns_panduan_utuh_latihan_mandiri.html",
       "color": "#a4866f"
-    },
-    {
-      "folder": "bahasa-indonesia",
-      "name": "Bahasa Indonesia",
-      "fullName": "Pemahaman Kebahasaan",
-      "short": "Kalimat utama, ide pokok, paragraf, kalimat efektif, ejaan, tanda baca, dan kata baku.",
-      "icon": "B",
-      "color": "#7a6d9e"
     }
   ]
 }

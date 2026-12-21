@@ -37,7 +37,10 @@
     categories.forEach(function (cat) {
       var card = document.createElement("a");
       card.className = "card";
-      card.href = base + "materi/" + encodeURIComponent(cat.folder || "") + "/index.html";
+      var target = cat.url
+        ? cat.url
+        : "materi/" + encodeURIComponent(cat.folder || "") + "/index.html";
+      card.href = base + target;
       card.setAttribute(
         "aria-label",
         "Buka materi " + (cat.fullName || cat.name)
