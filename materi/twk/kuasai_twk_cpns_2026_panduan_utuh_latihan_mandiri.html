@@ -2334,13 +2334,104 @@ html.dark .opt-expl-item.is-picked-wrong, body.dark .opt-expl-item.is-picked-wro
   border-left-color: #e3a256;
 }
 
+
+/* === v70: Global Module Mastery Progress Card === */
+.mm-card {
+  margin: 14px 0 18px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: var(--card, #FFFFFF);
+  border: 1px solid var(--border, #E2DDD2);
+  box-shadow: 0 2px 8px rgba(48,58,66,0.05);
+}
+.mm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.mm-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--heading, #303A42);
+}
+.mm-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--amber-bg, #FDF6E7);
+  color: var(--amber-ink, #9A6700);
+  border: 1px solid var(--amber-bd, #EAD3A1);
+}
+.mm-badge.is-done {
+  background: var(--green-bg, #EDF7F1);
+  color: var(--green-ink, #1D6B41);
+  border-color: var(--green-bd, #BFE2CE);
+}
+.mm-track {
+  width: 100%;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(48,58,66,0.11);
+  overflow: hidden;
+}
+.mm-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #303A42 0%, #4E6A7D 65%, #1D6B41 100%);
+  transition: width 0.35s ease;
+}
+.mm-meta {
+  margin-top: 7px;
+  font-size: 0.82rem;
+  color: var(--muted, #6A6B83);
+}
+.mm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+.mm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: var(--tag-bg, #F3F2F7);
+  color: var(--heading, #303A42);
+  border: 1px solid var(--border, #E2DDD2);
+}
+.mm-pill b { font-weight: 700; }
+html.dark .mm-card, body.dark .mm-card, [data-theme="dark"] .mm-card {
+  background: #252930;
+  border-color: rgba(207,202,192,0.16);
+}
+html.dark .mm-track, body.dark .mm-track, [data-theme="dark"] .mm-track {
+  background: rgba(207,202,192,0.14);
+}
+html.dark .mm-fill, body.dark .mm-fill, [data-theme="dark"] .mm-fill {
+  background: linear-gradient(90deg, #647F94 0%, #7BA68F 100%);
+}
+html.dark .mm-pill, body.dark .mm-pill, [data-theme="dark"] .mm-pill {
+  background: rgba(255,255,255,0.05);
+  color: #CFCAC0;
+  border-color: rgba(207,202,192,0.14);
+}
+
 </style>
 </head>
 <body>
 
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
-    <a class="brand" href="../index.html" title="Kembali ke Beranda" style="text-decoration:none;color:inherit;cursor:pointer;">TWK CPNS · Panduan Utuh</a>
+    <div class="brand">TWK CPNS · Panduan Utuh</div>
     <nav class="tab-nav" id="tabNav" aria-label="Navigasi utama">
       <button class="tab-btn active" data-tab="tab0">Fondasi</button>
       <button class="tab-btn" data-tab="tab1">Bedah 7 Bab <span class="tab-count" id="cnt-tab1">(72)</span></button>
@@ -2349,7 +2440,6 @@ html.dark .opt-expl-item.is-picked-wrong, body.dark .opt-expl-item.is-picked-wro
       <button class="tab-btn" data-tab="tab3">Saku Regulasi</button>
     </nav>
     <div class="header-tools">
-      <a class="icon-btn home-btn" href="../index.html" title="Kembali ke Beranda" aria-label="Kembali ke Beranda" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none;">← Beranda</a>
       <button class="icon-btn" id="fontDown" title="Perkecil teks" aria-label="Perkecil teks">A−</button>
       <button class="icon-btn" id="fontUp" title="Perbesar teks" aria-label="Perbesar teks">A+</button>
       <button class="icon-btn" id="themeToggleBtn" title="Ganti tema terang/malam" aria-label="Ganti tema">🌙</button>
@@ -2359,6 +2449,10 @@ html.dark .opt-expl-item.is-picked-wrong, body.dark .opt-expl-item.is-picked-wro
   </div>
   <div class="scroll-track"><div class="scroll-bar" id="scrollBar"></div></div>
 <span id="autoSavePill" style="font-size:0.74rem;color:var(--green-ink,#1D6B41);font-weight:600;margin-left:8px;white-space:nowrap;">✓ Tersimpan otomatis</span></header>
+
+<div style="max-width:1060px;margin:8px auto 0;padding:0 14px;">
+  <a href="../../index.html" aria-label="Kembali ke beranda CPNS Learning" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--heading);font-size:0.8rem;font-weight:700;text-decoration:none;line-height:1.2;white-space:nowrap;">&larr; Beranda</a>
+</div>
 
 <main class="container">
 
@@ -2374,8 +2468,24 @@ html.dark .opt-expl-item.is-picked-wrong, body.dark .opt-expl-item.is-picked-wro
       <div class="stat-row">
         <div class="stat-box"><div class="stat-val">30 / 110</div><div class="stat-lbl">Soal SKD TWK · skor maks 150 · ambang batas 65</div></div>
         <div class="stat-box"><div class="stat-val">7 Bab Utuh</div><div class="stat-lbl">66 sub-bab terstruktur · 1 hal./bab</div></div>
-        <div class="stat-box"><div class="stat-val">519 Soal</div><div class="stat-lbl">72 Bedah + 357 Reguler + 90 HOTS</div></div>
-        <div class="stat-box"><div class="stat-val" id="heroProgress">0 / 519</div><div class="stat-lbl">Progres jawabanmu tersimpan otomatis</div></div>
+        <div class="stat-box"><div class="stat-val">1.014 Soal</div><div class="stat-lbl">72 Bedah + 357 Reguler + 90 HOTS + 495 Kuis BI</div></div>
+        <div class="stat-box"><div class="stat-val" id="heroProgress">0%</div><div class="stat-lbl" id="heroProgressSub">0 / 1.014 soal selesai · tersimpan otomatis</div></div>
+      </div>
+
+      <div class="mm-card" id="moduleMasteryCard" aria-label="Progres penguasaan modul">
+        <div class="mm-head">
+          <div class="mm-title">Progres Penguasaan Modul</div>
+          <span class="mm-badge" id="mmPctBadge">0% selesai</span>
+        </div>
+        <div class="mm-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mmTrack">
+          <div class="mm-fill" id="mmFill" style="width:0%"></div>
+        </div>
+        <div class="mm-meta" id="mmSummaryText">0 dari 1.014 soal sudah selesai dikerjakan (100% = seluruh soal selesai).</div>
+        <div class="mm-pills">
+          <span class="mm-pill">Bedah 7 Bab: <b id="mmBedah">0% (0/72)</b></span>
+          <span class="mm-pill">Latihan &amp; HOTS: <b id="mmLm">0% (0/447)</b></span>
+          <span class="mm-pill">Kuis Bab 7 (BI): <b id="mmB7">0% (0/495)</b></span>
+        </div>
       </div>
 
       <div class="foundation-block">
@@ -3176,6 +3286,64 @@ function updateFontSize() {
   saveState();
 }
 
+window.__updateModuleMastery = function() {
+  const bedahTot = (typeof BEDAH_SOAL !== 'undefined' && Array.isArray(BEDAH_SOAL)) ? BEDAH_SOAL.length : 0;
+  const lmTot = (typeof LATIHAN_SOAL !== 'undefined' && Array.isArray(LATIHAN_SOAL)) ? LATIHAN_SOAL.length : 0;
+  const bedahDone = bedahTot ? BEDAH_SOAL.filter(q => state.answers && state.answers[q.id]).length : 0;
+  const lmDone = lmTot ? LATIHAN_SOAL.filter(q => state.answers && state.answers[q.id]).length : 0;
+
+  let b7Tot = 0, b7Done = 0;
+  if (typeof B7_SUBQUIZ_DATA !== 'undefined' && B7_SUBQUIZ_DATA) {
+    const sPk = window.__b7SubPicked || {};
+    Object.keys(B7_SUBQUIZ_DATA).forEach(sub => {
+      const arr = B7_SUBQUIZ_DATA[sub] || [];
+      const pk = sPk[sub] || {};
+      b7Tot += arr.length;
+      arr.forEach((_, i) => { if (pk[i] !== undefined) b7Done++; });
+    });
+  }
+  if (typeof B7_QUIZ_ITEMS !== 'undefined' && Array.isArray(B7_QUIZ_ITEMS)) {
+    const fPk = window.__b7FinalPicked || {};
+    b7Tot += B7_QUIZ_ITEMS.length;
+    B7_QUIZ_ITEMS.forEach((_, i) => { if (fPk[i] !== undefined) b7Done++; });
+  }
+
+  const grandTot = bedahTot + lmTot + b7Tot;
+  const grandDone = bedahDone + lmDone + b7Done;
+  const pct = grandTot ? Math.round((grandDone / grandTot) * 100) : 0;
+  const bPct = bedahTot ? Math.round((bedahDone / bedahTot) * 100) : 0;
+  const lPct = lmTot ? Math.round((lmDone / lmTot) * 100) : 0;
+  const b7Pct = b7Tot ? Math.round((b7Done / b7Tot) * 100) : 0;
+  const allDone = grandTot > 0 && grandDone === grandTot;
+
+  const hp = document.getElementById('heroProgress');
+  if (hp) hp.textContent = pct + '%';
+  const hps = document.getElementById('heroProgressSub');
+  if (hps) hps.textContent = `${grandDone.toLocaleString('id-ID')} / ${grandTot.toLocaleString('id-ID')} soal selesai · tersimpan otomatis`;
+
+  const badge = document.getElementById('mmPctBadge');
+  if (badge) {
+    badge.textContent = allDone ? '✓ 100% Selesai!' : `${pct}% selesai`;
+    if (badge.classList) badge.classList.toggle('is-done', allDone);
+  }
+  const fill = document.getElementById('mmFill');
+  if (fill && fill.style) fill.style.width = pct + '%';
+  const track = document.getElementById('mmTrack');
+  if (track && track.setAttribute) track.setAttribute('aria-valuenow', String(pct));
+  const sum = document.getElementById('mmSummaryText');
+  if (sum) {
+    sum.textContent = allDone
+      ? `Selamat! Seluruh ${grandTot.toLocaleString('id-ID')} soal telah selesai dikerjakan.`
+      : `${grandDone.toLocaleString('id-ID')} dari ${grandTot.toLocaleString('id-ID')} soal sudah selesai dikerjakan (100% = seluruh soal selesai).`;
+  }
+  const mb = document.getElementById('mmBedah');
+  if (mb) mb.textContent = `${bPct}% (${bedahDone}/${bedahTot})`;
+  const ml = document.getElementById('mmLm');
+  if (ml) ml.textContent = `${lPct}% (${lmDone}/${lmTot})`;
+  const m7 = document.getElementById('mmB7');
+  if (m7) m7.textContent = `${b7Pct}% (${b7Done}/${b7Tot})`;
+};
+
 function updateGlobalStats() {
   const totalQ = BEDAH_SOAL.length + LATIHAN_SOAL.length;
   const doneBedah = BEDAH_SOAL.filter(q => state.answers[q.id]).length;
@@ -3187,6 +3355,7 @@ function updateGlobalStats() {
   if (c1) c1.textContent = doneBedah + '/' + BEDAH_SOAL.length;
   const c2 = document.getElementById('cnt-tab2');
   if (c2) c2.textContent = doneLm + '/' + LATIHAN_SOAL.length;
+  if (typeof window.__updateModuleMastery === 'function') window.__updateModuleMastery();
 }
 
 function switchTab(tabId, scrollToId) {
@@ -4887,6 +5056,7 @@ window.__updateB7Aggregate = function() {
     const gt = `Total Bab 7: ${gAns} / ${gTot} terjawab · ${gCor} benar`;
     if (gTxt.textContent !== gt) gTxt.textContent = gt;
   }
+  if (typeof window.__updateModuleMastery === 'function') window.__updateModuleMastery();
 };
 
 window.__mountB7SubQuiz = function(sub, part) {
@@ -5037,6 +5207,7 @@ window.__bindB7Toolbar = function() {
 
 window.__bindB7Toolbar();
 window.__mountAllB7SubQuizzes();
+if (typeof window.__updateModuleMastery === 'function') window.__updateModuleMastery();
 
 (function watchB7SubQuizzes() {
   const host = document.getElementById('babContainer');

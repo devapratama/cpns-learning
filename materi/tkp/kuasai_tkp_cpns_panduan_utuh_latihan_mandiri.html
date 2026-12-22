@@ -29,7 +29,7 @@
     --red-bd: #EAC2C4;
     --mark-bg: #FFF3B0;
     --radius: 10px;
-    --header-h: 62px;
+    --header-h: 92px;
     --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   html {
@@ -132,6 +132,48 @@
   .icon-btn.reset-btn:hover { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-ink); }
   .icon-btn.reset-btn.armed { background: var(--red-bg); border-color: var(--red-ink); color: var(--red-ink); }
   .icon-btn.reset-btn.done { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-ink); }
+  .mod-prog-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 16px 7px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mod-prog-label {
+    font-size: 0.76rem;
+    color: var(--muted);
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .mod-prog-label strong { color: var(--heading); }
+  .mod-prog-wrap.is-complete .mod-prog-label strong { color: var(--green-ink); }
+  .mod-prog-track {
+    flex: 1;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .mod-prog-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--green-ink);
+    transition: width 0.25s ease;
+  }
+  @media (max-width: 480px) {
+    .mod-prog-wrap { padding: 0 12px 6px; gap: 8px; }
+    .mod-prog-label { font-size: 0.72rem; }
+  }
+  [data-theme="dark"] .mod-prog-track {
+    background: #2E333C;
+    border-color: var(--border);
+  }
+  [data-theme="dark"] .mod-prog-fill {
+    background: var(--green-ink);
+  }
   .scroll-track {
     height: 3px;
     width: 100%;
@@ -1367,7 +1409,7 @@
   .panel, .q-card, .acc-body { overflow-wrap: break-word; word-wrap: break-word; }
 
   @media (max-width: 760px) {
-    :root { --header-h: 98px; }
+    :root { --header-h: 128px; }
     .container { padding: 14px 12px 76px; }
     .panel { padding: 14px 14px; }
     .q-card { padding: 14px; }
@@ -1757,7 +1799,7 @@
 
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
-    <a class="brand" href="../index.html" title="Kembali ke Beranda" style="text-decoration:none;color:inherit;cursor:pointer;">TKP CPNS · Panduan Utuh</a>
+    <div class="brand">TKP CPNS · Panduan Utuh</div>
     <nav class="tab-nav" id="tabNav" aria-label="Navigasi utama">
       <button class="tab-btn active" data-tab="tab0">Fondasi TKP</button>
       <button class="tab-btn" data-tab="tab1">Bedah 6 Subtes <span class="tab-count" id="cnt-tab1"></span></button>
@@ -1766,7 +1808,6 @@
       <button class="tab-btn" data-tab="tab4">Saku Regulasi</button>
     </nav>
     <div class="header-tools">
-      <a class="icon-btn home-btn" href="../index.html" title="Kembali ke Beranda" aria-label="Kembali ke Beranda" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none;">← Beranda</a>
       <button class="icon-btn" id="fontDown" title="Perkecil teks" aria-label="Perkecil teks">A−</button>
       <button class="icon-btn" id="fontUp" title="Perbesar teks" aria-label="Perbesar teks">A+</button>
       <button class="icon-btn" id="themeToggleBtn" title="Ganti ke mode malam" aria-label="Ganti tema">🌙</button>
@@ -1774,8 +1815,18 @@
       <button class="icon-btn" id="openSearch" title="Cari materi (Ctrl+K)" aria-label="Cari materi">🔍</button>
     </div>
   </div>
+  <div class="mod-prog-wrap" id="modProgWrap" aria-label="Progres penguasaan modul">
+    <span class="mod-prog-label" id="modProgText">Progres modul: <strong>0% selesai</strong> · 0/44 soal</span>
+    <div class="mod-prog-track" role="progressbar" id="modProgBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="mod-prog-fill" id="modProgFill"></div>
+    </div>
+  </div>
   <div class="scroll-track"><div class="scroll-bar" id="scrollBar"></div></div>
 </header>
+
+<div style="max-width:1060px;margin:8px auto 0;padding:0 14px;">
+  <a href="../../index.html" aria-label="Kembali ke beranda CPNS Learning" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--heading);font-size:0.8rem;font-weight:700;text-decoration:none;line-height:1.2;white-space:nowrap;">&larr; Beranda</a>
+</div>
 
 <main class="container">
   <!-- ================= TAB 0: FONDASI TKP ================= -->
@@ -2298,6 +2349,19 @@ function updateDynamicCounts() {
     const doneCount = APP.subtests.filter(s => state.subDone[s.id]).length;
     sdEl.textContent = doneCount + ' / ' + APP.subtests.length;
   }
+  const totalQs = APP.questions.length;
+  const doneQs = APP.questions.filter(q => !!state.answers[q.id]).length;
+  const pct = totalQs ? Math.round((doneQs / totalQs) * 100) : 0;
+  const wrapEl = document.getElementById('modProgWrap');
+  const txtEl = document.getElementById('modProgText');
+  const fillEl = document.getElementById('modProgFill');
+  const barEl = document.getElementById('modProgBar');
+  if (txtEl) {
+    txtEl.innerHTML = 'Progres modul: <strong>' + pct + '% selesai</strong> · ' + doneQs + '/' + totalQs + ' soal';
+  }
+  if (fillEl) fillEl.style.width = pct + '%';
+  if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
+  if (wrapEl) wrapEl.classList.toggle('is-complete', totalQs > 0 && doneQs === totalQs);
 }
 
 // Font scaling
@@ -3213,6 +3277,7 @@ document.addEventListener('click', e => {
     state.answers[qid] = act.dataset.letter;
     if (activeTimers[qid]) { clearInterval(activeTimers[qid].interval); delete activeTimers[qid]; }
     saveState();
+    updateDynamicCounts();
     rerenderByQ(qid);
   } else if (action === 'hint') {
     hintLevels[qid] = Math.min(2, (hintLevels[qid] || 0) + 1);
@@ -3226,6 +3291,7 @@ document.addEventListener('click', e => {
     delete state.answers[qid];
     hintLevels[qid] = 0;
     saveState();
+    updateDynamicCounts();
     rerenderByQ(qid);
   } else if (action === 'subdone') {
     const sid = act.dataset.sub;

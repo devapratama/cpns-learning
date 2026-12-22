@@ -1,20 +1,20 @@
 {
-  "_note": "Daftar kategori yang tampil di homepage. Tambah/hapus/urutkan bebas. Kolom `folder` menunjuk ke folder kategori di bawah materi/ (halaman daftar topik). Kolom `url` menunjuk langsung ke satu file HTML materi.",
+  "_note": "Daftar kategori yang tampil di homepage. Tambah/hapus/urutkan bebas. Kolom `url` menunjuk langsung ke file HTML materi di bawah materi/.",
   "categories": [
     {
       "name": "TWK",
       "fullName": "Tes Wawasan Kebangsaan",
       "short": "Panduan utuh TWK: fondasi, bedah 7 bab, strategi jawab, latihan mandiri, dan saku regulasi.",
       "icon": "W",
-      "url": "materi/kuasai_twk_cpns_2026_panduan_utuh_latihan_mandiri.html",
+      "url": "materi/twk/kuasai_twk_cpns_2026_panduan_utuh_latihan_mandiri.html",
       "color": "#5d7b9e"
     },
     {
-      "folder": "tiu",
       "name": "TIU",
       "fullName": "Tes Intelegensia Umum",
-      "short": "Kemampuan verbal, numerik, dan figural untuk mengukur daya nalar.",
+      "short": "Fondasi numerik dan kecukupan data untuk mengasah daya nalar hitung.",
       "icon": "I",
+      "url": "materi/tiu/index.html",
       "color": "#6f8f8a"
     },
     {
@@ -22,7 +22,7 @@
       "fullName": "Tes Karakteristik Pribadi",
       "short": "Panduan utuh TKP: fondasi, bedah 6 subtes, strategi & 9 tips, bank soal, dan saku regulasi.",
       "icon": "P",
-      "url": "materi/kuasai_tkp_cpns_panduan_utuh_latihan_mandiri.html",
+      "url": "materi/tkp/kuasai_tkp_cpns_panduan_utuh_latihan_mandiri.html",
       "color": "#a4866f"
     }
   ]
