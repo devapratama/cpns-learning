@@ -1,2 +1,5 @@
 # Jangan upload file Markdown
 *.md
+
+# Output build lokal (dibuat oleh scripts/inject-sync.mjs)
+dist/
