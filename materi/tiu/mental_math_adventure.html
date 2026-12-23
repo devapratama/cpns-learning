@@ -487,7 +487,6 @@
   padding: 12px; display: flex; flex-direction: column; gap: 7px;
 }
 .pet-card.equipped { border-color: #facc15 !important; box-shadow: 0 0 14px rgba(250,204,21,0.22); }
-.pet-icon-big { font-size: 2.3rem; line-height: 1; }
 
 .alm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 9px; }
 .alm-card {
@@ -563,12 +562,12 @@
 .map-node.available { border-color: #facc15; box-shadow: 0 0 14px rgba(250,204,21,0.38); animation: pulseNode 1.8s ease-in-out infinite; }
 .map-node.available:hover { transform: translateY(-3px) scale(1.03); }
 .map-node.done { opacity: 0.45; border-color: #34d399; cursor: default; }
-.map-node.locked { opacity: 0.34; filter: grayscale(0.5); cursor: not-allowed; }
-.map-node.skipped { opacity: 0.22; filter: grayscale(1); cursor: not-allowed; border-style: dashed; }
+.map-node.locked { opacity: 0.38; cursor: not-allowed; }
+.map-node.skipped { opacity: 0.24; cursor: not-allowed; border-style: dashed; }
 .map-node.boss-node.available { border-color: #fb7185; box-shadow: 0 0 18px rgba(251,113,133,0.48); }
 @keyframes pulseNode {
-  0%, 100% { box-shadow: 0 0 10px rgba(250,204,21,0.28); }
-  50% { box-shadow: 0 0 20px rgba(250,204,21,0.6); }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
 }
 
 .node-type-badge {
@@ -579,6 +578,126 @@
 .shop-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
 .item-info-hero { display: flex; align-items: center; gap: 12px; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; }
 .item-info-hero .big-ico { font-size: 2.5rem; line-height: 1; }
+
+.pet-icon-big { width: 56px; height: 56px; flex: 0 0 56px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.08), rgba(0,0,0,0.38)); border: 1px solid rgba(255,255,255,0.12); box-shadow: inset 0 1px 4px rgba(0,0,0,0.5); }
+.pet-icon-big svg { width: 50px; height: 50px; max-width: 100%; max-height: 100%; display: block; }
+.pet-badge-actor.has-art { width: clamp(46px, 5.8vw, 68px); height: clamp(46px, 5.8vw, 68px); font-size: 0; line-height: 0; display: flex; align-items: flex-end; justify-content: center; overflow: visible; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.72)); }
+.pet-badge-actor.on-start.has-art { left: 16%; bottom: 13%; width: clamp(40px, 5.2vw, 58px); height: clamp(40px, 5.2vw, 58px); }
+.pet-badge-actor.on-battle.has-art { left: 19%; bottom: 15%; width: clamp(48px, 6.2vw, 70px); height: clamp(48px, 6.2vw, 70px); }
+.pet-badge-actor.has-art img, .pet-badge-actor.has-art svg { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.pet-sprite-img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; display: block; pointer-events: none; user-select: none; }
+.pet-card-sprite { width: 50px; height: 50px; max-width: 100%; max-height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.55)); }
+.pet-alm-sprite { width: 34px; height: 34px; max-width: 34px; max-height: 34px; object-fit: contain; display: inline-block; vertical-align: middle; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+.pet-chip-sprite { width: 17px; height: 17px; max-width: 17px; max-height: 17px; object-fit: contain; display: inline-block; vertical-align: -3px; margin-right: 3px; }
+.pet-chip-svg { width: 17px; height: 17px; display: inline-block; vertical-align: -3px; margin-right: 3px; }
+.alm-ico-box { width: 36px; height: 36px; flex: 0 0 36px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
+.alm-ico-box svg { width: 34px; height: 34px; max-width: 100%; max-height: 100%; display: block; }
+/* TCG Illustrated Card Portrait */
+.ccard-art {
+  width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden;
+  border: 1.5px solid rgba(245,196,81,0.42);
+  background: radial-gradient(circle at 50% 35%, #1e293b, #090d16);
+  box-shadow: inset 0 0 14px rgba(0,0,0,0.65), 0 4px 12px rgba(0,0,0,0.45);
+  position: relative; flex-shrink: 0; margin-bottom: 2px;
+}
+.ccard-art svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+.ccard.owned.rar-common .ccard-art { border-color: rgba(148,163,184,0.48); }
+.ccard.owned.rar-uncommon .ccard-art { border-color: rgba(74,222,128,0.55); }
+.ccard.owned.rar-rare .ccard-art { border-color: rgba(56,189,248,0.72); }
+.ccard.owned.rar-epic .ccard-art { border-color: rgba(192,132,252,0.82); }
+.ccard.owned.rar-legendary .ccard-art { border-color: rgba(251,191,36,0.92); box-shadow: inset 0 0 16px rgba(251,191,36,0.22), 0 0 14px rgba(245,158,11,0.28); }
+.ccard.owned.rar-mythic .ccard-art { border-color: rgba(251,113,133,0.95); box-shadow: inset 0 0 18px rgba(244,63,94,0.26), 0 0 16px rgba(244,63,94,0.34); }
+.ccard-reveal {
+  position: fixed; left: 50%; top: 14%; transform: translateX(-50%); z-index: 950;
+  width: min(230px, 82vw); padding: 12px; border-radius: 16px;
+  background: linear-gradient(160deg, #1d263d, #0b101d);
+  border: 2px solid #f5c451; box-shadow: 0 20px 55px rgba(0,0,0,0.82), 0 0 32px rgba(245,196,81,0.35);
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  animation: cardPopIn 0.42s cubic-bezier(.22,1,.36,1);
+  pointer-events: none;
+}
+.ccard-reveal.rar-mythic { border-color: #fb7185; box-shadow: 0 20px 55px rgba(0,0,0,0.85), 0 0 38px rgba(244,63,94,0.52); }
+.ccard-reveal.rar-legendary { border-color: #fbbf24; box-shadow: 0 20px 55px rgba(0,0,0,0.85), 0 0 34px rgba(245,158,11,0.48); }
+.ccard-reveal.rar-epic { border-color: #c084fc; box-shadow: 0 20px 55px rgba(0,0,0,0.85), 0 0 32px rgba(192,132,252,0.44); }
+@keyframes cardPopIn {
+  0% { opacity: 0; transform: translate(-50%, 18px) scale(0.76) rotate(-4deg); }
+  70% { opacity: 1; transform: translate(-50%, -4px) scale(1.04) rotate(1deg); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1) rotate(0); }
+}
+.pet-badge-actor.pet-attack { animation: petAttackLunge 0.34s cubic-bezier(.22,1,.36,1) !important; z-index: 6; }
+@keyframes petAttackLunge {
+  0% { transform: translate(0, 0) scale(1); }
+  45% { transform: translate(115px, -22px) scale(1.18) rotate(8deg); }
+  65% { transform: translate(92px, -10px) scale(1.12) rotate(3deg); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+.pet-card.locked-seq { opacity: 0.72; }
+.pet-lock-note { font-size: 0.72rem; color: #f59e0b; font-weight: 700; display: flex; align-items: center; gap: 4px; background: rgba(245,158,11,0.09); border: 1px solid rgba(245,158,11,0.28); padding: 4px 7px; border-radius: 6px; }
+.dmg-float.pet-hit { color: #f9a8d4; font-size: 0.92rem; text-shadow: 0 2px 6px rgba(0,0,0,0.85), 0 0 10px rgba(236,72,153,0.55); }
+
+.pet-card .rar-badge { flex-shrink: 0; white-space: nowrap; }
+.pet-card > div:first-child { gap: 8px; min-width: 0; }
+.pet-icon-big { min-width: 56px; max-width: 56px; min-height: 56px; max-height: 56px; }
+
+
+/* === Enhanced Tutorial Guide === */
+.tut-stack { display: flex; flex-direction: column; gap: 11px; }
+.tut-sec { background: rgba(15,23,42,0.72); border: 1px solid rgba(255,255,255,0.09); border-left: 3px solid var(--gold, #f5c451); border-radius: 10px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; }
+.tut-sec.info { border-left-color: #38bdf8; }
+.tut-sec.warn { border-left-color: #f59e0b; background: rgba(245,158,11,0.07); }
+.tut-sec.neg  { border-left-color: #fb7185; background: rgba(244,63,94,0.07); }
+.tut-sec.ok   { border-left-color: #4ade80; }
+.tut-h { font-weight: 900; font-size: 0.88rem; color: #fef08a; display: flex; align-items: center; gap: 6px; }
+.tut-sec.info .tut-h { color: #7dd3fc; }
+.tut-sec.warn .tut-h { color: #fcd34d; }
+.tut-sec.neg .tut-h  { color: #fda4af; }
+.tut-sec.ok .tut-h   { color: #86efac; }
+.tut-p { font-size: 0.83rem; line-height: 1.58; color: #dbe2ee; }
+.tut-steps { margin: 2px 0 0; padding-left: 18px; font-size: 0.82rem; line-height: 1.6; color: #dbe2ee; }
+.tut-steps li { margin-bottom: 3px; }
+.tut-ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+.tut-ex { background: rgba(2,6,23,0.52); border: 1px solid rgba(255,255,255,0.08); border-radius: 9px; padding: 9px 10px; font-size: 0.8rem; line-height: 1.5; color: #e2e8f0; }
+.tut-ex-tag { display: inline-block; font-size: 0.65rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; background: rgba(245,196,81,0.16); color: #fde047; margin-bottom: 4px; }
+.tut-mini-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 2px; }
+.tut-mini-table th, .tut-mini-table td { border: 1px solid rgba(255,255,255,0.1); padding: 5px 7px; text-align: left; }
+.tut-mini-table th { background: rgba(245,196,81,0.12); color: #fde68a; font-weight: 800; }
+.tut-quiz-card { background: rgba(2,6,23,0.55); border: 1px solid rgba(212,175,55,0.3); border-radius: 10px; padding: 10px 11px; display: flex; flex-direction: column; gap: 7px; }
+.tut-quiz-q { font-weight: 800; font-size: 0.86rem; color: #f8fafc; }
+.tut-quiz-msg { font-size: 0.8rem; line-height: 1.45; min-height: 18px; }
+.tut-mini-mat { display: grid; gap: 4px; margin: 6px 0 4px; max-width: 210px; }
+.tut-mini-mat .matrix-cell { font-size: 0.82rem; padding: 5px 4px; min-height: 30px; }
+
+
+/* === Pro RPG Inventory, Sticky Hub Tabs & Mobile 60FPS Pass === */
+.map-floors, .bag-grid, .pet-grid, .cards-grid { contain: layout style; }
+.bag-toolbar { display: flex; flex-direction: column; gap: 8px; }
+.bag-meta-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; color: #cbd5e1; }
+.bag-meter { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bag-meter-track { width: 88px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.bag-meter-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fde047); border-radius: 999px; }
+.bag-card { position: relative; border-left: 3px solid rgba(148,163,184,0.45); transition: transform 0.12s ease, border-color 0.15s ease; }
+.bag-card.is-empty { opacity: 0.52; }
+.bag-card.is-owned:hover { transform: translateY(-2px); border-color: rgba(212,175,55,0.65); }
+.bag-card.rar-uncommon { border-left-color: #4ade80; }
+.bag-card.rar-rare { border-left-color: #38bdf8; }
+.bag-card.rar-epic { border-left-color: #c084fc; }
+.bag-card.rar-legendary { border-left-color: #fbbf24; }
+.bag-card.rar-mythic { border-left-color: #fb7185; }
+.bag-icon { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; background: rgba(2,6,23,0.65); border: 1px solid rgba(255,255,255,0.09); font-size: 1.35rem; }
+.bag-qty { font-variant-numeric: tabular-nums; }
+.bag-empty-state { grid-column: 1 / -1; text-align: center; padding: 26px 14px; border: 1px dashed rgba(255,255,255,0.16); border-radius: 12px; color: #94a3b8; font-size: 0.84rem; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hub-tabs { position: sticky; top: 0; z-index: 25; background: rgba(11,15,24,0.96); padding: 6px 4px; border-bottom: 1px solid rgba(212,175,55,0.22); }
+.hub-tabs .tab-btn.active { border-color: rgba(245,196,81,0.75); box-shadow: inset 0 -2px 0 #f5c451; }
+@media (max-width: 720px) {
+  .hud-bar-box, .map-stage-bg, .panel, .modal-card, .wizard-card, .top-bar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .hud-bar-box { background: rgba(11,15,24,0.92); }
+  .map-node { box-shadow: 0 3px 8px rgba(0,0,0,0.45) !important; }
+  .map-node.available { box-shadow: 0 0 0 2px #facc15, 0 4px 12px rgba(250,204,21,0.28) !important; }
+  .ccard.owned.rar-epic::after, .ccard.owned.rar-legendary::after, .ccard.owned.rar-mythic::after { animation: none !important; display: none; }
+}
 
 @media (max-width: 640px) {
   .start-stage { height: 210px; }
@@ -660,7 +779,7 @@ body {
   background-image:
     radial-gradient(1200px 520px at 15% -10%, rgba(56,189,248,0.09), transparent 60%),
     radial-gradient(1000px 480px at 90% 0%, rgba(192,132,252,0.08), transparent 58%);
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 .topbar {
   padding-bottom: 8px;
@@ -1080,6 +1199,244 @@ h1, h2, .start-title, .brand-title {
   .map-node.type-boss .mn-medal { width: 38px; height: 38px; font-size: 1.3rem; }
   .map-node .mn-lbl { font-size: 0.71rem; }
 }
+
+/* === Warm Twilight Fun Adventure Theme (Lightweight, Zero Boring Gray Boxes) === */
+:root {
+  --bg-deep: #181c30;
+  --bg-panel: #222742;
+  --bg-card: #2a3052;
+  --bg-elevated: #333b66;
+  --border: rgba(255, 240, 210, 0.14);
+  --text-main: #fff8eb;
+  --text-muted: #b8c1e0;
+  --accent: #f6c453;
+  --gold: #fbbf24;
+  --gem: #38bdf8;
+  --ok: #34d399;
+  --bad: #fb7185;
+  --purple: #c084fc;
+}
+body {
+  background:
+    radial-gradient(ellipse 80% 45% at 12% 0%, rgba(246, 196, 83, 0.13), transparent 62%),
+    radial-gradient(ellipse 70% 45% at 92% 4%, rgba(56, 189, 248, 0.14), transparent 58%),
+    radial-gradient(ellipse 65% 40% at 50% 100%, rgba(192, 132, 252, 0.10), transparent 60%),
+    #181c30 !important;
+  color: var(--text-main);
+}
+/* Crisp warm panels with 1px top rim highlight (replaces heavy blur/dark boxes) */
+.panel, .wizard-card, .modal-card {
+  background: linear-gradient(175deg, rgba(42, 48, 82, 0.96) 0%, rgba(30, 35, 62, 0.97) 100%) !important;
+  border: 1px solid rgba(255, 238, 198, 0.16) !important;
+  border-top-color: rgba(255, 245, 218, 0.28) !important;
+  border-bottom: 3px solid rgba(13, 16, 32, 0.65) !important;
+  box-shadow: 0 6px 18px rgba(8, 10, 24, 0.34) !important;
+  border-radius: 16px !important;
+}
+/* Tactile 3D-lip buttons (Clash Royale / casual-RPG feel, GPU lightweight!) */
+.btn {
+  background: linear-gradient(180deg, #3c4575 0%, #2e355e 100%) !important;
+  border: 1px solid rgba(255, 240, 210, 0.20) !important;
+  border-bottom: 3px solid #191e3a !important;
+  border-radius: 12px !important;
+  color: #fff8eb !important;
+  box-shadow: none !important;
+  transition: transform 0.08s ease, border-bottom-width 0.08s ease, background 0.15s ease !important;
+}
+.btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #47528a 0%, #374070 100%) !important;
+  border-color: rgba(246, 196, 83, 0.55) !important;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(2px) !important;
+  border-bottom-width: 1px !important;
+}
+.btn-primary {
+  background: linear-gradient(180deg, #ffe07d 0%, #f5b935 65%, #e59a1a 100%) !important;
+  color: #2c1a04 !important;
+  border: 1px solid #fff3c4 !important;
+  border-bottom: 3px solid #9f6308 !important;
+  box-shadow: 0 4px 12px rgba(245, 185, 53, 0.26) !important;
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffeb99 0%, #fac546 65%, #eb9e1e 100%) !important;
+}
+.btn-blue {
+  background: linear-gradient(180deg, #56ccf2 0%, #2f80ed 100%) !important;
+  color: #fff !important;
+  border: 1px solid #a5e3ff !important;
+  border-bottom: 3px solid #1a4ea0 !important;
+}
+.btn-danger, .btn-red {
+  background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%) !important;
+  color: #fff !important;
+  border: 1px solid #fecdd3 !important;
+  border-bottom: 3px solid #881337 !important;
+}
+/* Playful Tactile Answer Buttons */
+.opt-btn {
+  background: linear-gradient(180deg, #3a4475 0%, #2c345c 100%) !important;
+  border: 1.5px solid rgba(255, 240, 200, 0.20) !important;
+  border-bottom: 4px solid #181d38 !important;
+  border-radius: 14px !important;
+  color: #fffaf0 !important;
+  box-shadow: none !important;
+  transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease !important;
+}
+.opt-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #46528c 0%, #364070 100%) !important;
+  border-color: #f6c453 !important;
+}
+.opt-btn:active:not(:disabled) {
+  transform: translateY(2px) !important;
+  border-bottom-width: 2px !important;
+}
+.opt-btn.correct {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%) !important;
+  border-color: #bbf7d0 !important;
+  border-bottom-color: #14532d !important;
+  color: #fff !important;
+  animation: optPopFun 0.28s cubic-bezier(.22,1.4,.36,1) !important;
+}
+.opt-btn.wrong {
+  background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%) !important;
+  border-color: #fecdd3 !important;
+  border-bottom-color: #881337 !important;
+  color: #fff !important;
+}
+@keyframes optPopFun {
+  0% { transform: scale(0.95); }
+  55% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+/* Color-coded Hub, Pills & Cards (eliminates monotonous gray boxes!) */
+.pill {
+  background: rgba(51, 59, 102, 0.82) !important;
+  border: 1px solid rgba(255, 240, 210, 0.18) !important;
+  border-bottom: 2px solid rgba(15, 19, 40, 0.65) !important;
+  border-radius: 999px !important;
+  color: #e6ecff !important;
+}
+.pill.selected {
+  background: linear-gradient(180deg, #ffe07d 0%, #f5b935 100%) !important;
+  color: #2c1a04 !important;
+  border-color: #fff3c4 !important;
+  border-bottom-color: #a16207 !important;
+  font-weight: 900 !important;
+}
+.hub-tabs {
+  background: rgba(26, 30, 54, 0.96) !important;
+  border-bottom: 2px solid rgba(246, 196, 83, 0.28) !important;
+  border-radius: 12px 12px 0 0;
+}
+.hub-kpi .hk-card {
+  background: linear-gradient(160deg, #2d3560 0%, #23284a 100%) !important;
+  border: 1px solid rgba(255, 240, 210, 0.14) !important;
+  border-top: 3px solid #38bdf8 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+.hub-kpi .hk-card:nth-child(2) { border-top-color: #f6c453 !important; }
+.hub-kpi .hk-card:nth-child(3) { border-top-color: #c084fc !important; }
+.hub-kpi .hk-card:nth-child(4) { border-top-color: #34d399 !important; }
+/* Warm rarity-tinted inventory, pet, craft & skill cards */
+.bag-card, .craft-card, .mat-card, .pet-card, .skill-card, .alm-card, .choice-card, .char-card {
+  background: linear-gradient(165deg, #2d345c 0%, #232848 100%) !important;
+  border: 1px solid rgba(255, 240, 210, 0.13) !important;
+  border-bottom: 3px solid rgba(13, 16, 32, 0.6) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+.bag-card.rar-uncommon, .pet-card.rar-uncommon { background: linear-gradient(165deg, #233c48 0%, #1d2d3d 100%) !important; }
+.bag-card.rar-rare, .pet-card.rar-rare { background: linear-gradient(165deg, #213a5e 0%, #1a2a47 100%) !important; }
+.bag-card.rar-epic, .pet-card.rar-epic { background: linear-gradient(165deg, #3a2a5f 0%, #271f46 100%) !important; }
+.bag-card.rar-legendary, .pet-card.rar-legendary { background: linear-gradient(165deg, #4a3723 0%, #2e2420 100%) !important; }
+.bag-card.rar-mythic, .pet-card.rar-mythic { background: linear-gradient(165deg, #4d253d 0%, #2e192d 100%) !important; }
+.pet-card:hover, .skill-card:hover, .choice-card:hover, .char-card:hover {
+  border-color: rgba(246, 196, 83, 0.62) !important;
+  transform: translateY(-2px);
+}
+/* Cheerful, vivid RPG map waypoints (no gloomy dark gray!) */
+.map-node {
+  background: linear-gradient(180deg, #2f3761 0%, #23284a 100%) !important;
+  border: 1.5px solid rgba(255, 240, 210, 0.18) !important;
+  border-bottom: 3px solid rgba(12, 15, 30, 0.72) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 3px 10px rgba(8, 10, 24, 0.32) !important;
+}
+.map-node.type-kroco    { border-top: 3px solid #fb7185 !important; background: linear-gradient(180deg, #422841 0%, #281f38 100%) !important; }
+.map-node.type-elite    { border-top: 3px solid #fbbf24 !important; background: linear-gradient(180deg, #463725 0%, #2d2522 100%) !important; }
+.map-node.type-merchant { border-top: 3px solid #34d399 !important; background: linear-gradient(180deg, #214041 0%, #192d34 100%) !important; }
+.map-node.type-camp     { border-top: 3px solid #38bdf8 !important; background: linear-gradient(180deg, #203c59 0%, #182a42 100%) !important; }
+.map-node.type-boss     { border-top: 4px solid #fb7185 !important; background: linear-gradient(180deg, #54233b 0%, #30172b 100%) !important; }
+.map-node.available {
+  border-color: #fde047 !important;
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.55), 0 6px 14px rgba(10, 12, 26, 0.42) !important;
+}
+/* Cozy Battle Question Frame & Damage Pop-In */
+.q-box, .question-box {
+  background: linear-gradient(180deg, rgba(44, 51, 88, 0.96) 0%, rgba(30, 35, 62, 0.98) 100%) !important;
+  border: 1.5px solid rgba(255, 240, 200, 0.22) !important;
+  border-bottom: 3px solid rgba(13, 16, 32, 0.72) !important;
+  border-radius: 16px !important;
+}
+.matrix-cell {
+  background: linear-gradient(180deg, #3c4678 0%, #2d355e 100%) !important;
+  border: 1px solid rgba(255, 240, 210, 0.22) !important;
+  border-bottom: 3px solid #181d38 !important;
+  border-radius: 10px !important;
+}
+.matrix-cell.missing {
+  background: linear-gradient(180deg, #5b3b1e 0%, #3c2714 100%) !important;
+  border-color: #fbbf24 !important;
+  color: #fef08a !important;
+}
+.matrix-cell.hl {
+  background: linear-gradient(180deg, #27536b 0%, #1d3c52 100%) !important;
+  border-color: #7dd3fc !important;
+}
+/* Lightweight GPU-only Hit-Flash & Damage Pop */
+@keyframes hitFlashWhite {
+  0% { opacity: 1; transform: translateX(0) scale(1); }
+  25% { opacity: 0.42; transform: translateX(6px) scale(0.95); }
+  60% { opacity: 0.85; transform: translateX(-3px) scale(1.02); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+.actor-flash { animation: hitFlashWhite 0.22s ease-out !important; }
+@keyframes dmgPopFun {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.65); }
+  25% { opacity: 1; transform: translate(-50%, -8px) scale(1.32); }
+  100% { opacity: 0; transform: translate(-50%, -44px) scale(0.96); }
+}
+.dmg-float { animation: dmgPopFun 0.82s cubic-bezier(.22,1,.36,1) forwards !important; }
+
+
+/* === Crystal-Clear Selection & Equipped Highlights (Fixes !important override) === */
+.choice-card, .char-card { position: relative; }
+.choice-card.selected, .char-card.selected {
+  background: linear-gradient(165deg, #4b3d20 0%, #31271a 100%) !important;
+  border: 2px solid #fde047 !important;
+  border-bottom: 4px solid #a16207 !important;
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.35), 0 6px 16px rgba(245, 185, 53, 0.22) !important;
+  transform: translateY(-2px);
+}
+.choice-card.selected::after, .char-card.selected::after {
+  content: '✓ Dipilih';
+  position: absolute; top: 7px; right: 8px;
+  font-size: 0.62rem; font-weight: 900; letter-spacing: 0.03em;
+  color: #2c1a04; background: #fde047;
+  padding: 2px 7px; border-radius: 999px;
+}
+.pet-card.equipped, .craft-card.equipped {
+  border: 2px solid #fde047 !important;
+  border-bottom: 4px solid #a16207 !important;
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.28) !important;
+}
+/* Remove heavy SVG drop-shadow on active map edge for buttery low-end mobile FPS */
+@media (max-width: 720px) {
+  .map-edge.active-edge { filter: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -1456,7 +1813,65 @@ h1, h2, .start-title, .brand-title {
     { id: 'phoenix',    icon: '🦅', name: 'Phoenix Bara',       rarity: 'legendary', price: 650,  dmgPct: 38, time: 3.0, dropPct: 16.0, rarePct: 5.0, healBoss: 25, desc: '+38% DMG · +25 HP/boss · +16% Drop' },
     { id: 'dragon_pet', icon: '🐲', name: 'Naga Mini Kosmik',   rarity: 'legendary', price: 1500, dmgPct: 58, time: 4.5, dropPct: 24.0, rarePct: 7.5, healBoss: 35, desc: '+58% DMG · +4,5d Waktu · +24% Drop' },
     { id: 'unicorn',    icon: '🦄', name: 'Unicorn Infinity',   rarity: 'mythic',    price: 3500, dmgPct: 95, time: 6.5, dropPct: 36.0, rarePct: 12.0,healBoss: 50, desc: '+95% DMG · +6,5d Waktu · +36% Drop' },
+    { id: 'apin',       icon: '🐈', name: 'APIN',               rarity: 'mythic',    price: 5000, dmgPct: 135,time: 8.0, dropPct: 48.0, rarePct: 16.0,healBoss: 65, desc: '+135% DMG · +8d Waktu · +48% Drop · +65 HP/boss', img: 'data:image/webp;base64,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' },
   ];
+
+  function petRigSVG(id) {
+    const u = `pt_${id}_${++svgUidSeq}`;
+    switch (id) {
+      case 'slime': return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${u}b" cx="42%" cy="32%" r="68%"><stop offset="0%" stop-color="#86efac"/><stop offset="48%" stop-color="#22c55e"/><stop offset="100%" stop-color="#065f46"/></radialGradient><radialGradient id="${u}g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#bbf7d0" stop-opacity="0.7"/><stop offset="100%" stop-color="#22c55e" stop-opacity="0"/></radialGradient></defs><ellipse cx="50" cy="86" rx="30" ry="7" fill="#000" opacity="0.35"/><circle cx="50" cy="58" r="34" fill="url(#${u}g)"/><path d="M18 68 C16 40 30 22 50 22 C70 22 84 40 82 68 C82 81 68 85 50 85 C32 85 18 81 18 68 Z" fill="url(#${u}b)" stroke="#dcfce7" stroke-opacity="0.65" stroke-width="1.6"/><ellipse cx="36" cy="40" rx="10" ry="6" transform="rotate(-24 36 40)" fill="#fff" opacity="0.58"/><circle cx="46" cy="30" r="2.8" fill="#fff" opacity="0.7"/><circle cx="64" cy="44" r="3.2" fill="#bbf7d0" opacity="0.45"/><circle cx="38" cy="58" r="5" fill="#052e16"/><circle cx="62" cy="58" r="5" fill="#052e16"/><circle cx="36.5" cy="56" r="1.8" fill="#fff"/><circle cx="60.5" cy="56" r="1.8" fill="#fff"/><path d="M44 68 Q50 74 56 68" fill="none" stroke="#052e16" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="29" cy="64" rx="5" ry="2.6" fill="#4ade80" opacity="0.55"/><ellipse cx="71" cy="64" rx="5" ry="2.6" fill="#4ade80" opacity="0.55"/><path d="M44 21 L47 12 L52 19 L57 11 L59 22 Z" fill="#facc15" stroke="#92400e" stroke-width="1.2"/></svg>`;
+      case 'cat': return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#818cf8"/><stop offset="55%" stop-color="#4338ca"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient><linearGradient id="${u}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fde047"/></linearGradient></defs><ellipse cx="50" cy="88" rx="28" ry="6" fill="#000" opacity="0.38"/><path d="M72 72 Q94 64 88 42 Q85 34 78 40" fill="none" stroke="#4338ca" stroke-width="8" stroke-linecap="round"/><path d="M72 72 Q94 64 88 42" fill="none" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round"/><ellipse cx="50" cy="68" rx="24" ry="20" fill="url(#${u}b)"/><path d="M27 52 L24 22 L42 36 Q50 32 58 36 L76 22 L73 52 Q72 68 50 68 Q28 68 27 52 Z" fill="url(#${u}b)" stroke="#c7d2fe" stroke-width="1.2"/><polygon points="29,44 27,26 39,37" fill="#f472b6" opacity="0.65"/><polygon points="71,44 73,26 61,37" fill="#f472b6" opacity="0.65"/><path d="M31 63 Q50 74 69 63 L67 70 Q50 80 33 70 Z" fill="url(#${u}s)"/><circle cx="50" cy="73" r="5" fill="#38bdf8" stroke="#fef08a" stroke-width="1.4"/><circle cx="39" cy="49" r="5.5" fill="#fef08a"/><circle cx="61" cy="49" r="5.5" fill="#fef08a"/><ellipse cx="39" cy="49" rx="2.4" ry="4.5" fill="#0f172a"/><ellipse cx="61" cy="49" rx="2.4" ry="4.5" fill="#0f172a"/><circle cx="61" cy="49" r="8.5" fill="none" stroke="#fde047" stroke-width="1.8"/><polygon points="50,54 46,58 54,58" fill="#fda4af"/><text x="78" y="28" fill="#fde047" font-size="14" font-weight="900">Σ</text></svg>`;
+      case 'fox': return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="48%" stop-color="#f97316"/><stop offset="100%" stop-color="#9a3412"/></linearGradient><radialGradient id="${u}g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/><stop offset="100%" stop-color="#f97316" stop-opacity="0"/></radialGradient></defs><ellipse cx="50" cy="88" rx="30" ry="6" fill="#000" opacity="0.38"/><circle cx="50" cy="52" r="36" fill="url(#${u}g)"/><path d="M68 70 Q94 60 90 30 Q74 36 66 58 Z" fill="url(#${u}b)"/><path d="M84 36 Q90 30 90 30 Q90 42 84 48 Z" fill="#fff7ed"/><path d="M64 74 Q92 78 95 52 Q80 50 64 66 Z" fill="url(#${u}b)"/><ellipse cx="48" cy="70" rx="22" ry="18" fill="url(#${u}b)"/><path d="M26 52 L20 18 L43 34 Q50 32 57 34 L80 18 L74 52 Q68 68 50 68 Q32 68 26 52 Z" fill="url(#${u}b)"/><path d="M28 52 Q50 68 72 52 Q66 66 50 68 Q34 66 28 52 Z" fill="#fff7ed"/><polygon points="26,40 24,23 39,34" fill="#451a03"/><polygon points="74,40 76,23 61,34" fill="#451a03"/><circle cx="39" cy="48" r="4.5" fill="#1c1917"/><circle cx="61" cy="48" r="4.5" fill="#1c1917"/><circle cx="37.8" cy="46.6" r="1.5" fill="#fde047"/><circle cx="59.8" cy="46.6" r="1.5" fill="#fde047"/><polygon points="50,56 46,60 54,60" fill="#1c1917"/><circle cx="24" cy="30" r="3" fill="#fef08a"/><circle cx="76" cy="24" r="2.2" fill="#fde047"/></svg>`;
+      case 'owl': return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0369a1"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient></defs><ellipse cx="50" cy="88" rx="26" ry="6" fill="#000" opacity="0.38"/><path d="M16 56 Q10 38 26 32 L32 66 Q18 70 16 56 Z" fill="#0284c7" stroke="#bae6fd" stroke-width="1"/><path d="M84 56 Q90 38 74 32 L68 66 Q82 70 84 56 Z" fill="#0284c7" stroke="#bae6fd" stroke-width="1"/><ellipse cx="50" cy="56" rx="26" ry="30" fill="url(#${u}b)" stroke="#7dd3fc" stroke-width="1.2"/><ellipse cx="50" cy="64" rx="17" ry="19" fill="#e0f2fe" opacity="0.9"/><path d="M40 58 Q45 63 50 58 Q55 63 60 58 M42 66 Q46 70 50 66 Q54 70 58 66" fill="none" stroke="#0369a1" stroke-width="1.8"/><path d="M27 32 L22 18 L40 28 Z M73 32 L78 18 L60 28 Z" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><circle cx="39" cy="40" r="10" fill="#0f172a" stroke="#fde047" stroke-width="2"/><circle cx="61" cy="40" r="10" fill="#0f172a" stroke="#fde047" stroke-width="2"/><circle cx="39" cy="40" r="5" fill="#fde047"/><circle cx="61" cy="40" r="5" fill="#fde047"/><circle cx="39" cy="40" r="2.2" fill="#0f172a"/><circle cx="61" cy="40" r="2.2" fill="#0f172a"/><polygon points="50,44 45,53 55,53" fill="#f59e0b"/><path d="M40 84 L38 89 M44 84 L44 89 M56 84 L56 89 M60 84 L62 89" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+      case 'wolf': return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="48%" stop-color="#64748b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient><radialGradient id="${u}g" cx="50%" cy="48%" r="52%"><stop offset="0%" stop-color="#22d3ee" stop-opacity="0.65"/><stop offset="100%" stop-color="#0891b2" stop-opacity="0"/></radialGradient></defs><ellipse cx="50" cy="88" rx="30" ry="6" fill="#000" opacity="0.4"/><circle cx="50" cy="52" r="38" fill="url(#${u}g)"/><path d="M68 72 Q96 66 90 36 Q78 46 66 64 Z" fill="#38bdf8" opacity="0.85"/><path d="M26 76 L24 44 L44 26 L56 26 L76 44 L74 76 Z" fill="url(#${u}b)"/><path d="M28 46 L22 14 L43 32 L50 22 L57 32 L78 14 L72 46 Q68 68 50 74 Q32 68 28 46 Z" fill="url(#${u}b)" stroke="#67e8f9" stroke-width="1.4"/><path d="M32 54 L50 40 L68 54 L50 73 Z" fill="#e2e8f0"/><path d="M38 38 L50 28 L62 38" fill="none" stroke="#22d3ee" stroke-width="2.2"/><polygon points="34,47 45,49 38,53" fill="#22d3ee"/><polygon points="66,47 55,49 62,53" fill="#22d3ee"/><polygon points="50,58 45,62 50,65 55,62" fill="#0f172a"/><circle cx="50" cy="18" r="4" fill="#cffafe" opacity="0.8"/></svg>`;
+      case 'phoenix': return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="42%" stop-color="#f97316"/><stop offset="100%" stop-color="#b91c1c"/></linearGradient><radialGradient id="${u}g" cx="50%" cy="46%" r="54%"><stop offset="0%" stop-color="#fde047" stop-opacity="0.72"/><stop offset="100%" stop-color="#ef4444" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="48" r="44" fill="url(#${u}g)"/><path d="M46 46 Q18 14 4 30 Q20 42 10 58 Q30 56 46 56 Z" fill="url(#${u}w)" stroke="#fef08a" stroke-width="1"/><path d="M54 46 Q82 14 96 30 Q80 42 90 58 Q70 56 54 56 Z" fill="url(#${u}w)" stroke="#fef08a" stroke-width="1"/><path d="M44 68 L36 92 L46 80 L50 96 L54 80 L64 92 L56 68 Z" fill="url(#${u}w)"/><ellipse cx="50" cy="54" rx="14" ry="20" fill="url(#${u}w)" stroke="#fef9c3" stroke-width="1.2"/><circle cx="50" cy="30" r="11" fill="#f97316" stroke="#fde047" stroke-width="1.2"/><path d="M44 20 L46 8 L50 18 L54 8 L56 20 Z" fill="#fef08a"/><polygon points="50,31 58,35 50,39" fill="#fef08a"/><circle cx="46" cy="29" r="2.2" fill="#fff"/></svg>`;
+      case 'dragon_pet': return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c084fc"/><stop offset="48%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient><radialGradient id="${u}g" cx="50%" cy="50%" r="52%"><stop offset="0%" stop-color="#e879f9" stop-opacity="0.55"/><stop offset="100%" stop-color="#3b0764" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="52" r="42" fill="url(#${u}g)"/><path d="M36 46 Q8 18 10 48 Q26 52 38 60 Z" fill="#312e81" stroke="#e879f9" stroke-width="1.4"/><path d="M64 46 Q92 18 90 48 Q74 52 62 60 Z" fill="#312e81" stroke="#e879f9" stroke-width="1.4"/><ellipse cx="50" cy="64" rx="22" ry="20" fill="url(#${u}b)" stroke="#f0abfc" stroke-width="1.2"/><ellipse cx="50" cy="68" rx="12" ry="13" fill="#fde68a" opacity="0.88"/><path d="M34 38 L24 14 L42 30 Z M66 38 L76 14 L58 30 Z" fill="#fbbf24"/><ellipse cx="50" cy="40" rx="19" ry="16" fill="url(#${u}b)" stroke="#f5d0fe" stroke-width="1.2"/><circle cx="42" cy="39" r="4" fill="#fde047"/><circle cx="58" cy="39" r="4" fill="#fde047"/><circle cx="42" cy="39" r="1.8" fill="#1e1b4b"/><circle cx="58" cy="39" r="1.8" fill="#1e1b4b"/><circle cx="24" cy="32" r="1.6" fill="#fff"/><circle cx="74" cy="36" r="1.8" fill="#fef08a"/><circle cx="50" cy="70" r="2.2" fill="#fff" opacity="0.8"/></svg>`;
+      case 'unicorn': return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="50%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient><radialGradient id="${u}g" cx="50%" cy="46%" r="52%"><stop offset="0%" stop-color="#fbcfe8" stop-opacity="0.7"/><stop offset="100%" stop-color="#a855f7" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="48" r="44" fill="url(#${u}g)"/><circle cx="50" cy="42" r="32" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.75"/><path d="M40 30 Q22 36 22 68 Q34 64 40 48 Z" fill="url(#${u}m)"/><ellipse cx="48" cy="70" rx="22" ry="17" fill="#fdf4ff" stroke="#e9d5ff" stroke-width="1.4"/><path d="M36 56 Q34 32 52 28 Q68 28 74 44 Q72 54 62 56 L58 68 L36 66 Z" fill="#fff" stroke="#e9d5ff" stroke-width="1.4"/><polygon points="50,30 58,4 61,32" fill="#fde047" stroke="#b45309" stroke-width="1"/><path d="M50 28 Q42 18 32 34 Q42 36 50 32 Z" fill="url(#${u}m)"/><circle cx="59" cy="41" r="3.4" fill="#312e81"/><circle cx="58" cy="39.8" r="1.2" fill="#fff"/><text x="16" y="26" fill="#fef08a" font-size="13">✦</text><text x="76" y="26" fill="#f9a8d4" font-size="12">✧</text></svg>`;
+      default: return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="30" fill="#64748b"/></svg>`;
+    }
+  }
+
+  function cardArtSVG(id) {
+    const u = `cd_${id}_${++svgUidSeq}`;
+    switch (id) {
+      case 'c_goblin': return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e2920"/><stop offset="100%" stop-color="#0a0f0c"/></linearGradient><radialGradient id="${u}l" cx="72%" cy="40%" r="48%"><stop offset="0%" stop-color="#fde047" stop-opacity="0.5"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect width="160" height="100" fill="url(#${u}bg)"/><rect width="160" height="100" fill="url(#${u}l)"/><ellipse cx="80" cy="90" rx="52" ry="12" fill="#b45309"/><circle cx="62" cy="84" r="6" fill="#facc15"/><circle cx="74" cy="80" r="6.5" fill="#fde047"/><circle cx="88" cy="82" r="6" fill="#f59e0b"/><circle cx="100" cy="85" r="5.5" fill="#facc15"/><path d="M52 72 Q52 46 80 46 Q108 46 108 72 Z" fill="#166534"/><polygon points="56,42 36,30 58,52" fill="#22c55e"/><polygon points="104,42 124,30 102,52" fill="#22c55e"/><ellipse cx="80" cy="48" rx="22" ry="19" fill="#4ade80"/><circle cx="71" cy="45" r="4" fill="#fef08a"/><circle cx="89" cy="45" r="4" fill="#fef08a"/><circle cx="71" cy="45" r="1.8" fill="#052e16"/><circle cx="89" cy="45" r="1.8" fill="#052e16"/><path d="M68 58 Q80 65 92 58" fill="none" stroke="#052e16" stroke-width="2.4"/></svg>`;
+      case 'c_abacus': return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b2112"/><stop offset="100%" stop-color="#140b06"/></linearGradient></defs><rect width="160" height="100" fill="url(#${u}bg)"/><rect x="26" y="16" width="108" height="68" rx="7" fill="#451a03" stroke="#f59e0b" stroke-width="3.5"/><line x1="28" y1="34" x2="132" y2="34" stroke="#b45309" stroke-width="2"/><line x1="28" y1="50" x2="132" y2="50" stroke="#b45309" stroke-width="2"/><line x1="28" y1="66" x2="132" y2="66" stroke="#b45309" stroke-width="2"/><g fill="#fde047" stroke="#92400e" stroke-width="1"><ellipse cx="48" cy="34" rx="7" ry="5"/><ellipse cx="64" cy="34" rx="7" ry="5"/><ellipse cx="106" cy="34" rx="7" ry="5"/><ellipse cx="52" cy="50" rx="7" ry="5"/><ellipse cx="90" cy="50" rx="7" ry="5"/><ellipse cx="106" cy="50" rx="7" ry="5"/><ellipse cx="48" cy="66" rx="7" ry="5"/><ellipse cx="64" cy="66" rx="7" ry="5"/><ellipse cx="80" cy="66" rx="7" ry="5"/></g></svg>`;
+      case 'c_compass': return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${u}bg" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#115e59"/><stop offset="100%" stop-color="#042f2e"/></radialGradient></defs><rect width="160" height="100" fill="url(#${u}bg)"/><circle cx="80" cy="50" r="36" fill="none" stroke="#5eead4" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="80" cy="50" r="28" fill="#0f172a" stroke="#fbbf24" stroke-width="3.5"/><circle cx="80" cy="50" r="22" fill="none" stroke="#2dd4bf" stroke-width="1.2"/><polygon points="80,22 86,50 80,46 74,50" fill="#f43f5e"/><polygon points="80,78 86,50 80,54 74,50" fill="#e2e8f0"/><circle cx="80" cy="50" r="4" fill="#fbbf24"/><text x="122" y="28" fill="#99f6e4" font-size="11">≈</text><text x="26" y="78" fill="#fde047" font-size="11">✦</text></svg>`;
+      case 'c_mummy': return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#78350f"/><stop offset="100%" stop-color="#1c1108"/></linearGradient></defs><rect width="160" height="100" fill="url(#${u}bg)"/><polygon points="10,92 50,24 90,92" fill="#451a03" opacity="0.6"/><polygon points="75,92 120,30 160,92" fill="#2d1103" opacity="0.7"/><rect x="58" y="22" width="44" height="66" rx="14" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/><path d="M58 34 L102 40 M58 46 L102 42 M58 58 L102 64 M58 72 L102 68" stroke="#d97706" stroke-width="3"/><rect x="64" y="39" width="32" height="11" rx="4" fill="#1c1917"/><circle cx="72" cy="44" r="3.2" fill="#fbbf24"/><circle cx="88" cy="44" r="3.2" fill="#fbbf24"/><text x="20" y="30" fill="#fde68a" font-size="13" opacity="0.65">x+y</text></svg>`;
+      case 'c_matrix': return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#020617"/></linearGradient></defs><rect width="160" height="100" fill="url(#${u}bg)"/><rect x="34" y="14" width="92" height="72" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><g fill="rgba(56,189,248,0.18)" stroke="#7dd3fc" stroke-width="1"><rect x="44" y="24" width="20" height="14" rx="2"/><rect x="70" y="24" width="20" height="14" rx="2"/><rect x="96" y="24" width="20" height="14" rx="2"/><rect x="44" y="43" width="20" height="14" rx="2"/><rect x="70" y="43" width="20" height="14" rx="2"/><rect x="96" y="43" width="20" height="14" rx="2"/><rect x="44" y="62" width="20" height="14" rx="2"/><rect x="70" y="62" width="20" height="14" rx="2"/><rect x="96" y="62" width="20" height="14" rx="2" fill="#f59e0b" opacity="0.55"/></g><text x="106" y="73" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="900">?</text></svg>`;
+      case 'c_golem': return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#020617"/></linearGradient></defs><rect width="160" height="100" fill="url(#${u}bg)"/><path d="M40 94 L46 38 L80 20 L114 38 L120 94 Z" fill="#475569" stroke="#94a3b8" stroke-width="1.6"/><polygon points="62,24 80,14 98,24 94,40 66,40" fill="#64748b"/><circle cx="72" cy="31" r="3" fill="#38bdf8"/><circle cx="88" cy="31" r="3" fill="#38bdf8"/><polygon points="80,48 94,62 80,76 66,62" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/><line x1="72" y1="62" x2="88" y2="62" stroke="#fff" stroke-width="2"/><circle cx="80" cy="56" r="2" fill="#fff"/><circle cx="80" cy="68" r="2" fill="#fff"/></svg>`;
+      case 'c_chrono': return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${u}bg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#713f12"/><stop offset="100%" stop-color="#090d16"/></radialGradient></defs><rect width="160" height="100" fill="url(#${u}bg)"/><circle cx="80" cy="50" r="38" fill="none" stroke="#fde047" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="5 5"/><rect x="58" y="14" width="44" height="6" rx="2" fill="#fbbf24"/><rect x="58" y="80" width="44" height="6" rx="2" fill="#fbbf24"/><path d="M62 20 L98 20 Q96 42 80 50 Q96 58 98 80 L62 80 Q64 58 80 50 Q64 42 62 20 Z" fill="rgba(254,240,138,0.18)" stroke="#f59e0b" stroke-width="2"/><polygon points="68,26 92,26 80,44" fill="#fde047" opacity="0.85"/><polygon points="80,58 92,76 68,76" fill="#fbbf24" opacity="0.9"/><line x1="80" y1="45" x2="80" y2="60" stroke="#fef08a" stroke-width="1.6"/></svg>`;
+      case 'c_dragon': return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7f1d1d"/><stop offset="65%" stop-color="#450a0a"/><stop offset="100%" stop-color="#0f0707"/></linearGradient></defs><rect width="160" height="100" fill="url(#${u}bg)"/><circle cx="80" cy="50" r="36" fill="#f97316" opacity="0.22"/><path d="M22 68 Q44 26 78 24 L94 12 L90 30 Q124 38 140 62 Q112 58 96 68 L84 84 Q56 76 22 68 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="1.5"/><path d="M88 30 L114 14 L104 34 Z" fill="#fbbf24"/><polygon points="74,40 88,43 78,48" fill="#fef08a"/><path d="M120 56 Q146 46 156 54 Q138 66 118 64 Z" fill="#f97316" opacity="0.9"/></svg>`;
+      case 'c_oracle': return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${u}bg" cx="50%" cy="42%" r="65%"><stop offset="0%" stop-color="#6b21a8"/><stop offset="100%" stop-color="#0b0518"/></radialGradient><radialGradient id="${u}orb" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#f5d0fe"/><stop offset="45%" stop-color="#a855f7"/><stop offset="100%" stop-color="#3b0764"/></radialGradient></defs><rect width="160" height="100" fill="url(#${u}bg)"/><ellipse cx="80" cy="82" rx="28" ry="8" fill="#b45309"/><circle cx="80" cy="48" r="28" fill="url(#${u}orb)" stroke="#e9d5ff" stroke-width="1.6"/><path d="M62 48 Q80 28 98 48 Q80 68 62 48 Z" fill="none" stroke="#fef08a" stroke-width="1.6" opacity="0.85"/><circle cx="80" cy="48" r="6" fill="#fff" opacity="0.9"/><circle cx="30" cy="24" r="1.8" fill="#f5d0fe"/><circle cx="128" cy="28" r="2" fill="#fde047"/></svg>`;
+      case 'c_titan': return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="60%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/></linearGradient></defs><rect width="160" height="100" fill="url(#${u}bg)"/><path d="M44 96 L52 44 L80 26 L108 44 L116 96 Z" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/><polygon points="68,26 80,10 92,26 86,38 74,38" fill="#f59e0b"/><circle cx="75" cy="29" r="2.2" fill="#fff"/><circle cx="85" cy="29" r="2.2" fill="#fff"/><polygon points="34,12 46,38 38,38 52,66 26,34 34,34" fill="#fde047"/><polygon points="126,12 114,38 122,38 108,66 134,34 126,34" fill="#38bdf8"/></svg>`;
+      case 'c_phoenix': return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${u}bg" cx="50%" cy="52%" r="68%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="55%" stop-color="#9a3412"/><stop offset="100%" stop-color="#1a0905"/></radialGradient></defs><rect width="160" height="100" fill="url(#${u}bg)"/><path d="M74 52 Q28 12 8 36 Q34 46 22 68 Q52 60 74 62 Z" fill="#fbbf24" stroke="#fef9c3" stroke-width="1.2"/><path d="M86 52 Q132 12 152 36 Q126 46 138 68 Q108 60 86 62 Z" fill="#fbbf24" stroke="#fef9c3" stroke-width="1.2"/><ellipse cx="80" cy="56" rx="14" ry="22" fill="#f97316" stroke="#fef08a" stroke-width="1.6"/><circle cx="80" cy="30" r="10" fill="#fde047"/><path d="M72 20 L80 6 L88 20 Z" fill="#fff"/></svg>`;
+      case 'c_omega': return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${u}bg" cx="50%" cy="50%" r="68%"><stop offset="0%" stop-color="#be123c"/><stop offset="50%" stop-color="#3b0764"/><stop offset="100%" stop-color="#05020a"/></radialGradient></defs><rect width="160" height="100" fill="url(#${u}bg)"/><circle cx="80" cy="50" r="36" fill="none" stroke="#fda4af" stroke-opacity="0.55" stroke-width="1.8"/><circle cx="80" cy="50" r="28" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="6 4"/><text x="80" y="64" text-anchor="middle" fill="#fef08a" font-size="44" font-family="Georgia,serif" font-weight="900">Ω</text><circle cx="28" cy="24" r="2" fill="#fff"/><circle cx="132" cy="22" r="2.2" fill="#fda4af"/><circle cx="122" cy="78" r="1.8" fill="#fde047"/><circle cx="38" cy="76" r="1.8" fill="#fff"/></svg>`;
+      default: return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="100" fill="#0f172a"/><text x="80" y="58" text-anchor="middle" fill="#f5c451" font-size="32">✦</text></svg>`;
+    }
+  }
+
+  function showCardReveal(card, isDup, dupG = 0) {
+    const old = document.querySelector('.ccard-reveal');
+    if (old && old.remove) old.remove();
+    const el = document.createElement('div');
+    el.className = `ccard-reveal rar-${card.rarity}`;
+    el.innerHTML = `<div style="font-size:0.68rem;letter-spacing:0.1em;font-weight:900;color:${isDup ? '#fde047' : '#f5c451'};text-transform:uppercase;">${isDup ? '🃏 Kartu Duplikat!' : '✨ Kartu Baru!'}</div>
+      <div class="ccard-art">${cardArtSVG(card.id)}</div>
+      <div class="ccard-name" style="font-size:0.95rem;">${card.name}</div>
+      <div style="font-size:0.74rem;color:${isDup ? '#fde047' : '#86efac'};font-weight:800;">${isDup ? `+${dupG}🪙 Gold langsung!` : `Klaim +${card.gold}🪙 di Hub → Kartu!`}</div>`;
+    document.body.appendChild(el);
+    setTimeout(() => { if (el.remove) el.remove(); }, 3400);
+  }
+
+  const petVisualHTML = (pt, kind = 'card') => {
+    if (!pt) return '';
+    if (pt.img) {
+      const cls = kind === 'actor' ? 'pet-sprite-img' : kind === 'alm' ? 'pet-alm-sprite' : kind === 'chip' ? 'pet-chip-sprite' : 'pet-card-sprite';
+      return `<img class="${cls}" src="${pt.img}" alt="${pt.name}">`;
+    }
+    if (kind === 'chip') return `<span class="pet-chip-svg">${petRigSVG(pt.id)}</span>`;
+    return petRigSVG(pt.id);
+  };
 
   /* ======================== REALMS, BOSSES, RANKS ======================== */
   const RANKS = [
@@ -1494,10 +1909,10 @@ h1, h2, .start-title, .brand-title {
 
   /* VERY TOUGH BOSS HP! Easy 1x1 Boss 1 ≈ 950–1.050 HP (~18–22 hits!) */
   const DIFFICULTIES = [
-    { id: 'easy',   label: 'Easy',   mult: 1.00, bossHpBase: 420,  bossDmgBase: 11, decayLong: 1.0, decayFast: 0.3, goldMax: 2, baseDropPct: 32.0, baseRarePct: 4.0,  baseGoldPct: 26.0, longTime: 100 },
-    { id: 'medium', label: 'Medium', mult: 1.35, bossHpBase: 640,  bossDmgBase: 16, decayLong: 1.5, decayFast: 0.4, goldMax: 3, baseDropPct: 46.0, baseRarePct: 8.0,  baseGoldPct: 38.0, longTime: 85 },
-    { id: 'hard',   label: 'Hard',   mult: 1.80, bossHpBase: 950,  bossDmgBase: 22, decayLong: 2.0, decayFast: 0.5, goldMax: 5, baseDropPct: 62.0, baseRarePct: 14.0, baseGoldPct: 52.0, longTime: 70 },
-    { id: 'insane', label: 'Insane', mult: 2.35, bossHpBase: 1380, bossDmgBase: 29, decayLong: 2.0, decayFast: 0.6, goldMax: 8, baseDropPct: 76.0, baseRarePct: 22.0, baseGoldPct: 66.0, longTime: 55 },
+    { id: 'easy',   label: 'Easy',   mult: 1.00, bossHpBase: 420,  bossDmgBase: 11, decayLong: 1.0, decayFast: 0.3, goldMax: 3,  baseDropPct: 38.0, baseRarePct: 6.0,  baseGoldPct: 34.0, longTime: 100 },
+    { id: 'medium', label: 'Medium', mult: 1.35, bossHpBase: 640,  bossDmgBase: 16, decayLong: 1.5, decayFast: 0.4, goldMax: 5,  baseDropPct: 52.0, baseRarePct: 11.0, baseGoldPct: 46.0, longTime: 85 },
+    { id: 'hard',   label: 'Hard',   mult: 1.80, bossHpBase: 950,  bossDmgBase: 22, decayLong: 2.0, decayFast: 0.5, goldMax: 7,  baseDropPct: 68.0, baseRarePct: 17.0, baseGoldPct: 60.0, longTime: 70 },
+    { id: 'insane', label: 'Insane', mult: 2.35, bossHpBase: 1380, bossDmgBase: 29, decayLong: 2.0, decayFast: 0.6, goldMax: 11, baseDropPct: 82.0, baseRarePct: 26.0, baseGoldPct: 74.0, longTime: 55 },
   ];
 
   const DIGITS = [
@@ -1731,7 +2146,7 @@ h1, h2, .start-title, .brand-title {
     const p = progress.prestige || 0;
     // Balanced so 100 Prestige takes ~15h of winning gameplay (~1,535 total Gold across P1..P100)
     return {
-      gold:        2 + Math.floor(p * 0.28),
+      gold:        2 + Math.floor(p * 0.25),
       exact_shard: 2 + Math.min(14, Math.floor(p * 0.25)),
       est_crystal: 2 + Math.min(14, Math.floor(p * 0.25)),
       mat_core:    2 + Math.min(14, Math.floor(p * 0.25)),
@@ -1807,7 +2222,12 @@ h1, h2, .start-title, .brand-title {
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(g).connect(ctx.destination); osc.start(t); osc.stop(t + dur + 0.02);
   }
-  function sfxCorrect(c) { playTone(c ? 660 : 523, 0.1, 'triangle', 0.09, 0); playTone(c ? 990 : 784, 0.15, 'triangle', 0.09, 0.06); }
+  function vibe(p) { try { if (!progress.reducedMotion && navigator && navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  function sfxCorrect(c, combo = 0) {
+    const pitch = Math.pow(1.05946, Math.min(Math.max(0, combo - 1), 10));
+    playTone((c ? 620 : 523) * pitch, 0.1, 'triangle', 0.09, 0);
+    playTone((c ? 930 : 784) * pitch, 0.14, 'triangle', 0.09, 0.055);
+  }
   function sfxWrong() { playTone(205, 0.15, 'sawtooth', 0.07, 0); playTone(140, 0.22, 'sawtooth', 0.06, 0.08); }
   function sfxBossDown() { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.2, 'triangle', 0.09, i * 0.07)); }
   function sfxSkill() { playTone(880, 0.12, 'sine', 0.08, 0); playTone(440, 0.24, 'sine', 0.07, 0.07); }
@@ -2113,27 +2533,56 @@ h1, h2, .start-title, .brand-title {
 
   /* ======================== GENERATORS & VALIDATORS ======================== */
   const recentKeys = [];
-  function rememberKey(k) { recentKeys.push(k); if (recentKeys.length > 28) recentKeys.shift(); }
+  const runUsedKeys = new Set();
+  let lastRuleTag = { A: '', B: '', C: '' };
+  function isKeyRecent(k) { return runUsedKeys.has(k) || recentKeys.includes(k); }
+  function rememberKey(k, ruleTag = '') {
+    runUsedKeys.add(k);
+    if (!recentKeys.includes(k)) {
+      recentKeys.push(k);
+      if (recentKeys.length > 140) recentKeys.shift();
+    }
+    if (ruleTag) {
+      const m = k[0];
+      if (m === 'A' || m === 'B' || m === 'C') lastRuleTag[m] = ruleTag;
+    }
+  }
 
   function generateModeA(digitType = 'random', diffId = 'easy', bossLevel = 1, skip = false) {
     const df = { easy: 0, medium: 1, hard: 2, insane: 3 }[diffId] ?? 0, sc = Math.min(bossLevel - 1, 14);
     for (let i = 0; i < 60; i++) {
-      const ad = digitType === 'random' ? pick(['1x1', '1x2', '2x2']) : digitType;
+      const digitPool = ['1x1', '1x2', '2x2'].filter(d => skip || i >= 18 || d !== lastRuleTag.A);
+      const ad = digitType === 'random' ? pick(digitPool.length ? digitPool : ['1x1', '1x2', '2x2']) : digitType;
       let a, b;
       if (ad === '1x1') { const lo = clamp(2 + Math.floor((df + sc) / 5), 2, 5); a = randInt(lo, 9); b = randInt(lo, 9); }
       else if (ad === '1x2') { const x = randInt(2 + (df >= 2 ? 1 : 0), 9), y = randInt(11, clamp(34 + df * 20 + sc * 3, 28, 99)); if (Math.random() < 0.5) { a = x; b = y; } else { a = y; b = x; } }
       else { const lo = clamp(11 + df * 4 + Math.floor(sc / 3), 11, 45), hi = clamp(28 + df * 22 + sc * 4, 24, 99); a = randInt(lo, hi); b = randInt(lo, hi); }
-      const ans = a * b, key = `A:${a}x${b}`;
-      if (!skip && recentKeys.includes(key)) continue;
-      const set = new Set([ans]);
-      for (const v of shuffle([ans+10,ans-10,ans+20,ans-20,ans+1,ans-1,ans+2,ans-2,ans+a,ans-a,ans+b,ans-b,(a+1)*b,(a-1)*b,a*(b+1),a*(b-1)])) {
-        if (set.size >= 4) break;
-        if (Number.isInteger(v) && v > 0 && v < MAX_SAFE_INT && !set.has(v) && Math.abs(v - ans) <= Math.max(30, Math.round(ans * 0.45))) set.add(v);
+      const ans = a * b, key = `A:${Math.min(a,b)}x${Math.max(a,b)}`;
+      if (!skip && isKeyRecent(key)) continue;
+      // Prioritized deceptive traps: carry/tens errors preserve exact last digit!
+      const tier1 = ad === '1x1'
+        ? [ans+10, ans-10, (a+1)*b, (a-1)*b, a*(b+1), a*(b-1)]
+        : [ans+10, ans-10, ans+20, ans-20, ans+30, ans-30, ...(ans>=220 ? [ans+100, ans-100] : [])];
+      const tier2 = [ans+a, ans-a, ans+b, ans-b, (a+1)*b, (a-1)*b, a*(b+1), a*(b-1), ans+1, ans-1, ans+2, ans-2];
+      // Add digit-swap trap on 3+ digit answers
+      if (ans >= 100) {
+        const s = String(ans), ch = s.split('');
+        const t = ch[ch.length-2]; ch[ch.length-2] = ch[ch.length-3]; ch[ch.length-3] = t;
+        const swapped = parseInt(ch.join(''), 10);
+        if (Number.isInteger(swapped) && swapped > 0 && swapped !== ans && Math.abs(swapped - ans) <= Math.max(90, Math.round(ans * 0.35))) tier1.push(swapped);
       }
-      let off = 1; while (set.size < 4) { const v = ans + off * (off % 2 === 0 ? 1 : -1); if (v > 0 && !set.has(v)) set.add(v); off++; }
-      const options = shuffle(Array.from(set));
+      const set = new Set([ans]);
+      const maxSpan = ad === '1x1' ? 24 : Math.max(40, Math.round(ans * 0.32));
+      for (const grp of [shuffle(tier1), shuffle(tier2)]) {
+        for (const v of grp) {
+          if (set.size >= 4) break;
+          if (Number.isInteger(v) && v > 0 && v < MAX_SAFE_INT && !set.has(v) && Math.abs(v - ans) <= maxSpan) set.add(v);
+        }
+      }
+      let stepOff = 10; while (set.size < 4) { const v = ans + stepOff * (set.size % 2 === 0 ? 1 : -1); if (v > 0 && !set.has(v)) set.add(v); else if (ans + stepOff > 0 && !set.has(ans + stepOff)) set.add(ans + stepOff); stepOff += 10; }
+      const options = Array.from(set).sort((x, y) => x - y);
       const q = { mode: 'A', subDigit: ad, key, html: `<div class="q-expr">${a} × ${b} = ?</div>`, answer: ans, options, optionLabels: options.map(formatID), correctIndex: options.indexOf(ans), explain: `${a} × ${b} = <b>${formatID(ans)}</b>` };
-      if (validateQuestion(q)) { if (!skip) rememberKey(key); return q; }
+      if (validateQuestion(q)) { if (!skip) rememberKey(key, ad); return q; }
     }
     const opts = shuffle([48, 38, 56, 46]);
     return { mode: 'A', subDigit: '1x1', key: 'A:fallback', html: `<div class="q-expr">6 × 8 = ?</div>`, answer: 48, options: opts, optionLabels: opts.map(formatID), correctIndex: opts.indexOf(48), explain: '6 × 8 = <b>48</b>' };
@@ -2144,14 +2593,16 @@ h1, h2, .start-title, .brand-title {
     const denoms = df === 0 ? [10,12,15,20,25,30,40,50] : df === 1 ? [10,11,12,14,15,16,19,20,24,25,30,35,40,45,50] : [11,12,13,14,15,16,17,19,21,23,24,25,29,31,35,39,41,44,45,49];
     const minGapByDiff = [8, 4.5, 2.5, 1.5][df];
     for (let i = 0; i < 100; i++) {
-      const fmt = randInt(0, 2), c = pick(denoms);
+      const fmtPool = [0, 1, 2].filter(f => skip || i >= 24 || String(f) !== lastRuleTag.B);
+      const fmt = pick(fmtPool.length ? fmtPool : [0, 1, 2]), c = pick(denoms);
       const b = clamp(Math.round(c * randInt(1, df === 0 ? 3 : 4) * (0.55 + Math.random() * 0.9)) + randInt(-2, 2), 9, 89);
       const a = clamp((df === 0 ? pick([100,150,200,250,300,350,400,500,600]) : randInt(10, 85) * 10) + (df === 0 ? randInt(-3, 3) : randInt(-9, 9)), 95, 899);
       if (b === c) continue;
       const exact = (a * b) / c;
       if (!Number.isFinite(exact) || exact < 70 || exact > 1950) continue;
       const step = df === 0 ? (exact >= 350 ? 100 : 50) : df === 1 ? (exact >= 750 ? 100 : 50) : df === 2 ? (exact >= 1000 ? 100 : 50) : (exact < 450 ? 25 : exact < 1200 ? 50 : 100);
-      const start = Math.round(exact / step) * step + (randInt(-2, 2) - 2) * step;
+      const slotBias = pick([-1, 0, 1, -1, 0, 1, -2, 2]);
+      const start = Math.round(exact / step) * step + (slotBias - 2) * step;
       const options = [0,1,2,3,4].map(k => start + k * step);
       if (options.some(v => v <= 0)) continue;
       const diffs = options.map(o => Math.abs(o - exact)), minD = Math.min(...diffs);
@@ -2159,10 +2610,10 @@ h1, h2, .start-title, .brand-title {
       const sd = diffs.slice().sort((x, y) => x - y);
       if (sd[1] - sd[0] < minGapByDiff) continue;
       const ci = diffs.indexOf(minD), ans = options[ci], key = `B:${a}:${b}:${c}:${fmt}`;
-      if (!skip && recentKeys.includes(key)) continue;
+      if (!skip && isKeyRecent(key)) continue;
       const html = fmt === 0 ? `<div class="q-expr">${a} × ${fracHTML(b, c)}</div>` : fmt === 1 ? `<div class="q-expr">${fracHTML(b, c)} × ${a}</div>` : `<div class="q-expr">${fracHTML(`${a} × ${b}`, c)}</div>`;
       const q = { mode: 'B', key, html, exact, answer: ans, options, optionLabels: options.map(formatID), correctIndex: ci, explain: `Eksak ${exact.toFixed(1).replace('.',',')} → terdekat <b>${formatID(ans)}</b>` };
-      if (validateQuestion(q)) { if (!skip) rememberKey(key); return q; }
+      if (validateQuestion(q)) { if (!skip) rememberKey(key, String(fmt)); return q; }
     }
     const opts = [500, 550, 600, 650, 700];
     return { mode: 'B', key: 'B:fallback', html: `<div class="q-expr">400 × ${fracHTML(30, 20)}</div>`, exact: 600, answer: 600, options: opts, optionLabels: opts.map(formatID), correctIndex: 2, explain: '≈ <b>600</b>' };
@@ -2189,6 +2640,11 @@ h1, h2, .start-title, .brand-title {
         () => { const g=[]; for(let r=0;r<4;r++){const a=randInt(2,8),b=randInt(1,12);g.push([a,b,a*a+b]);} return {g,r:4,c:3,mr:3,mc:2,rule:'sqa',ex:x=>`Pangkat: A²+B=C → <b>${x[3][2]}</b>`}; },
         () => { const g=[]; for(let r=0;r<3;r++){const a=randInt(3,9),b=randInt(1,a*a-2);g.push([a,b,a*a-b]);} return {g,r:3,c:3,mr:2,mc:2,rule:'sqm',ex:x=>`Pangkat: A²−B=C → <b>${x[2][2]}</b>`}; },
         () => { const g=[]; for(let r=0;r<3;r++){const a=randInt(2,14),b=randInt(2,14),eb=(a+b)%2===0?b:b+1;g.push([a,eb,(a+eb)/2]);} return {g,r:3,c:3,mr:2,mc:2,rule:'avg',ex:x=>`Rata-rata: (A+B)÷2=C → <b>${x[2][2]}</b>`}; },
+        // Signed / negative matrix patterns (Medium+)
+        () => { const g=[]; for(let r=0;r<3;r++){const a=randInt(-12-lb*3,12+lb*3),b=randInt(-12-lb*3,12+lb*3);if(a===0||b===0)return null;g.push([a,b,a+b]);} if(!g.some(w=>w[0]<0||w[1]<0||w[2]<0))return null; return {g,r:3,c:3,mr:2,mc:2,rule:'neg_ra',ex:x=>`Baris (bertanda): A+B=C → <b>${x[2][2]<0?'−'+formatID(Math.abs(x[2][2])):formatID(x[2][2])}</b>`}; },
+        () => { const g=[]; for(let r=0;r<3;r++){const a=randInt(-8,14),b=randInt(4,18+lb*3);g.push([a,b,a-b]);} if(g[2][2]>=0 && !g.some(w=>w[2]<0))return null; return {g,r:3,c:3,mr:2,mc:2,rule:'neg_rs',ex:x=>`Baris (bertanda): A−B=C → <b>${x[2][2]<0?'−'+formatID(Math.abs(x[2][2])):formatID(x[2][2])}</b>`}; },
+        () => { const cols=randInt(3,4),sp=-randInt(2,6+lb*2),st=randInt(-4,18),g=[];let cur=st; for(let r=0;r<3;r++){const row=[];for(let c=0;c<cols;c++){row.push(cur);cur+=sp;}g.push(row);} if(g[2][cols-1]>=0)return null; return {g,r:3,c:cols,mr:2,mc:cols-1,rule:'neg_sq',ex:x=>`Deret turun ${sp} → <b>${x[2][cols-1]<0?'−'+formatID(Math.abs(x[2][cols-1])):formatID(x[2][cols-1])}</b>`}; },
+        () => { const g=[[],[],[]]; for(let c=0;c<4;c++){const a=randInt(-14-lb*2,14+lb*2),b=randInt(-12-lb*2,12+lb*2);if(a===0||b===0)return null;g[0].push(a);g[1].push(b);g[2].push(a+b);} if(!g[2].some(v=>v<0))return null; return {g,r:3,c:4,mr:2,mc:3,rule:'neg_ca',ex:x=>`Kolom (bertanda): R1+R2=R3 → <b>${x[2][3]<0?'−'+formatID(Math.abs(x[2][3])):formatID(x[2][3])}</b>`}; },
       );
     }
     if (lb >= 2) {
@@ -2202,6 +2658,11 @@ h1, h2, .start-title, .brand-title {
         () => { const g=[]; for(let r=0;r<3;r++){const a=randInt(2,9),b=randInt(2,9);g.push([a,b,a+b,a+2*b]);} return {g,r:3,c:4,mr:2,mc:3,rule:'fib',ex:x=>`Fibonacci: jumlah 2 sel sebelumnya → <b>${x[2][3]}</b>`}; },
         () => { const off=randInt(0,5),g=[]; let n=randInt(1,3); for(let r=0;r<3;r++){const row=[];for(let c=0;c<3;c++){row.push(n*n+off);n++;}g.push(row);} return {g,r:3,c:3,mr:2,mc:2,rule:'n2k',ex:x=>`Deret kuadrat n²+${off} → <b>${x[2][2]}</b>`}; },
         () => { const g=[]; for(let r=0;r<3;r++){const a=randInt(2,7);g.push([a,a*a,a*a*a]);} return {g,r:3,c:3,mr:2,mc:2,rule:'pow123',ex:x=>`Pangkat: A, A², A³ → <b>${x[2][2]}</b>`}; },
+        // Signed / negative advanced matrix patterns (Hard/Insane)
+        () => { const g=[]; for(let r=0;r<3;r++){const a=randInt(-8-lb,8+lb),b=randInt(-7,7);if(a===0||b===0||Math.abs(a)===1||Math.abs(b)===1)return null;g.push([a,b,a*b]);} if(!g.some(w=>w[2]<0))return null; return {g,r:3,c:3,mr:2,mc:2,rule:'neg_rm',ex:x=>`Baris (bertanda): A×B=C → <b>${x[2][2]<0?'−'+formatID(Math.abs(x[2][2])):formatID(x[2][2])}</b>`}; },
+        () => { const g=[]; for(let r=0;r<3;r++){const a=randInt(-10,10),b=randInt(-8,12);if(a===0||b===0)return null;g.push([a,b,2*a-b]);} if(!g.some(w=>w[2]<0))return null; return {g,r:3,c:3,mr:2,mc:2,rule:'neg_2amb',ex:x=>`2A−B=C → <b>${x[2][2]<0?'−'+formatID(Math.abs(x[2][2])):formatID(x[2][2])}</b>`}; },
+        () => { const g=[]; for(let r=0;r<3;r++){const a=randInt(-7,7),b=randInt(2,7),c=randInt(-8,12);if(a===0)return null;g.push([a,b,c,a*b-c]);} if(!g.some(w=>w[3]<0))return null; return {g,r:3,c:4,mr:2,mc:3,rule:'neg_abc',ex:x=>`(A×B)−C=D → <b>${x[2][3]<0?'−'+formatID(Math.abs(x[2][3])):formatID(x[2][3])}</b>`}; },
+        () => { const g=[]; for(let r=0;r<3;r++){const a=randInt(-9,6),b=randInt(-7,6);if(a===0||b===0)return null;g.push([a,b,a+b,a+2*b]);} if(!g.some(w=>w[3]<0))return null; return {g,r:3,c:4,mr:2,mc:3,rule:'neg_fib',ex:x=>`Fibonacci bertanda → <b>${x[2][3]<0?'−'+formatID(Math.abs(x[2][3])):formatID(x[2][3])}</b>`}; },
       );
     }
     function hasAlt(t) {
@@ -2224,20 +2685,33 @@ h1, h2, .start-title, .brand-title {
     for (let i = 0; i < 100; i++) {
       const t = pick(pool)(); if (!t) continue;
       const ans = t.g[t.mr][t.mc];
-      if (!Number.isInteger(ans) || ans < 0 || ans > 9999 || hasAlt(t)) continue;
+      if (!Number.isInteger(ans) || ans < -9999 || ans > 9999 || hasAlt(t)) continue;
       const key = `C:${t.rule}:${t.g.map(x=>x.join(',')).join('|')}`;
-      if (!skip && recentKeys.includes(key)) continue;
-      const spread = ans > 120 ? [ans+1,ans-1,ans+2,ans-2,ans+5,ans-5,ans+10,ans-10,ans+12,ans-12,ans+20,ans-20]
-        : [ans+1,ans-1,ans+2,ans-2,ans+3,ans-3,ans+4,ans-4,ans+5,ans-5,ans+10,ans-10];
+      if (!skip && isKeyRecent(key)) continue;
+      if (!skip && i < 28 && lastRuleTag.C && t.rule === lastRuleTag.C) continue;
+      const baseAbs = Math.abs(ans);
+      const hasNeg = t.g.some(row => row.some(v => v < 0));
+      const primaryTraps = baseAbs > 120
+        ? [ans+10, ans-10, ans+20, ans-20, ans+2, ans-2, ans+5, ans-5]
+        : [ans+1, ans-1, ans+2, ans-2, ans+10, ans-10, ans+3, ans-3];
+      if (hasNeg && ans !== 0) primaryTraps.unshift(-ans, -ans + 1, -ans - 1);
+      const secondaryTraps = [ans+4, ans-4, ans+5, ans-5, ans+12, ans-12, ans+6, ans-6];
       const set = new Set([ans]);
-      for (const v of shuffle(spread)) { if (set.size >= 5) break; if (v >= 0 && v < MAX_SAFE_INT && !set.has(v)) set.add(v); }
+      for (const grp of [shuffle(primaryTraps), shuffle(secondaryTraps)]) {
+        for (const v of grp) {
+          if (set.size >= 5) break;
+          const okRange = hasNeg ? Math.abs(v) < MAX_SAFE_INT : (v >= 0 && v < MAX_SAFE_INT);
+          if (okRange && !set.has(v)) set.add(v);
+        }
+      }
       let off = 1; while (set.size < 5) { if (!set.has(ans+off)) set.add(ans+off); off++; }
-      const options = shuffle(Array.from(set));
+      const options = Array.from(set).sort((x, y) => x - y);
+      const fmtC = v => v < 0 ? '−' + formatID(Math.abs(v)) : formatID(v);
       let gh = `<div class="matrix-grid" style="grid-template-columns: repeat(${t.c}, minmax(0, 1fr));">`;
-      for (let r = 0; r < t.r; r++) for (let c = 0; c < t.c; c++) gh += (r===t.mr&&c===t.mc) ? `<div class="matrix-cell missing" id="matrix-missing-cell">?</div>` : `<div class="matrix-cell">${t.g[r][c]}</div>`;
+      for (let r = 0; r < t.r; r++) for (let c = 0; c < t.c; c++) gh += (r===t.mr&&c===t.mc) ? `<div class="matrix-cell missing" id="matrix-missing-cell">?</div>` : `<div class="matrix-cell">${fmtC(t.g[r][c])}</div>`;
       gh += `</div>`;
-      const q = { mode: 'C', key, html: gh, answer: ans, options, optionLabels: options.map(formatID), correctIndex: options.indexOf(ans), explain: t.ex(t.g) };
-      if (validateQuestion(q)) { if (!skip) rememberKey(key); return q; }
+      const q = { mode: 'C', key, html: gh, answer: ans, options, optionLabels: options.map(fmtC), correctIndex: options.indexOf(ans), explain: t.ex(t.g) };
+      if (validateQuestion(q)) { if (!skip) rememberKey(key, t.rule); return q; }
     }
     const opts = shuffle([15,13,17,14,16]);
     return { mode: 'C', key: 'C:fallback', html: `<div class="matrix-grid" style="grid-template-columns:repeat(3,1fr);"><div class="matrix-cell">2</div><div class="matrix-cell">3</div><div class="matrix-cell">5</div><div class="matrix-cell">4</div><div class="matrix-cell">6</div><div class="matrix-cell">10</div><div class="matrix-cell">7</div><div class="matrix-cell">8</div><div class="matrix-cell missing" id="matrix-missing-cell">?</div></div>`, answer: 15, options: opts, optionLabels: opts.map(formatID), correctIndex: opts.indexOf(15), explain: '7+8 = <b>15</b>' };
@@ -2247,7 +2721,7 @@ h1, h2, .start-title, .brand-title {
     if (!q || !Array.isArray(q.options)) return false;
     const exp = (q.mode === 'B' || q.mode === 'C') ? 5 : 4;
     if (q.options.length !== exp || new Set(q.options).size !== exp) return false;
-    if (!q.options.every(v => Number.isFinite(v) && v >= 0 && v < MAX_SAFE_INT)) return false;
+    if (!q.options.every(v => Number.isFinite(v) && (q.mode === 'C' ? Math.abs(v) < MAX_SAFE_INT : (v >= 0 && v < MAX_SAFE_INT)))) return false;
     if (q.correctIndex < 0 || q.correctIndex >= exp || q.options[q.correctIndex] !== q.answer) return false;
     if (q.mode === 'B') {
       const ds = q.options.map(v => Math.abs(v - q.exact)), m = Math.min(...ds);
@@ -2392,7 +2866,7 @@ h1, h2, .start-title, .brand-title {
     clearTimers();
     const char = getSelectedChar(), diff = getSelectedDiff(), eq = equipBonuses();
     recordAlmanac('heroes', char.id);
-    recentKeys.length = 0;
+    runUsedKeys.clear(); lastRuleTag = { A: '', B: '', C: '' };
     const maxHp = Math.round((char.hp + (progress.skills.def1 || 0) * 24 + eq.hp) * (1 + (progress.prestige || 0) * 0.20));
     run = {
       char, diff, mode: progress.selectedMode, digit: progress.selectedDigit,
@@ -2431,7 +2905,7 @@ h1, h2, .start-title, .brand-title {
 
     const bf = [];
     const pet = getActivePet();
-    if (pet) bf.push(`<span class="chip realm">${pet.icon} ${pet.name}</span>`);
+    if (pet) bf.push(`<span class="chip realm">${petVisualHTML(pet, 'chip')} ${pet.name}</span>`);
     if (run.buffs.shield > 0) bf.push(`<span class="chip realm">🛡️ Kebal ×${run.buffs.shield}</span>`);
     if (run.buffs.dmgPct > 0) bf.push(`<span class="chip combo">⚔️ +${run.buffs.dmgPct}% DMG</span>`);
     if (run.buffs.critPct > 0) bf.push(`<span class="chip combo">💥 +${run.buffs.critPct}% Crit</span>`);
@@ -2719,11 +3193,15 @@ h1, h2, .start-title, .brand-title {
 
     switchView('view-battle'); setTimeout(resizeFx, 30);
     document.getElementById('actor-player').innerHTML = heroRigSVG(run.char.id);
-    document.getElementById('battle-pet-actor').textContent = pet ? pet.icon : '';
+    const _bpa = document.getElementById('battle-pet-actor'); _bpa.innerHTML = petVisualHTML(pet, 'actor'); _bpa.classList.toggle('has-art', !!pet);
     document.getElementById('actor-boss').innerHTML = bossRigSVG(boss.bossKey);
     document.getElementById('actor-boss').classList.remove('dead');
     document.getElementById('battle-stage').style.backgroundImage = `url(${BG[boss.realm.id]})`;
     document.getElementById('p-name').textContent = run.char.name;
+    if (pet) {
+      const cheer = { apin: 'mengibaskan ekor & siap mencakar!', slime: 'memantul semangat!', cat: 'menajamkan kumis!', fox: 'mengendus harta!', owl: 'mengawasi pola!', wolf: 'mengaum pelan!', phoenix: 'menyalakan sayap!', dragon_pet: 'mengembuskan percikan!', unicorn: 'memancarkan bintang!' }[pet.id] || 'siap bertarung!';
+      showToast(`🐾 ${pet.name} ${cheer}`);
+    }
     document.getElementById('hud-node-type').textContent = `${NODE_META[node.type].icon} ${NODE_META[node.type].label}`;
     updateBattleHUD(); nextQuestion();
   }
@@ -2835,11 +3313,30 @@ h1, h2, .start-title, .brand-title {
       const xpGain = Math.round(14 * battle.diff.mult * (battle.char.id === 'alchemist' ? 1.15 : 1) * (battle.mode === 'M' ? 1.25 : 1));
       run.xpEarned += xpGain; progress.xp += xpGain;
 
-      sfxCorrect(isCrit); pulseActor('actor-player', 'attack-right', 220); fireAttackFX('player', battle.char.accent, battle.char.atkType);
-      setTimeout(() => { pulseActor('actor-boss', 'hit', 240); spawnBurst(0.78, 0.56, isCrit ? '#fb923c' : '#fde047', isCrit ? 24 : 15); }, 100);
+      sfxCorrect(isCrit, battle.combo); vibe(isCrit ? [14, 20, 18] : 12); pulseActor('actor-player', 'attack-right', 220); fireAttackFX('player', battle.char.accent, battle.char.atkType);
+      if (pet) {
+        const petShare = pet.dmgPct > 0 ? Math.max(1, Math.round(dmg * (pet.dmgPct / (100 + pet.dmgPct)))) : 0;
+        setTimeout(() => {
+          pulseActor('battle-pet-actor', 'pet-attack', 340);
+          spawnBurst(0.74, 0.58, pet.id === 'apin' ? '#c084fc' : '#f9a8d4', 10);
+          if (petShare > 0) showDamageFloat(`🐾 +${petShare}`, 'boss', 'pet-hit');
+        }, 125);
+      }
+      setTimeout(() => {
+        pulseActor('actor-boss', 'actor-flash', 230);
+        if (isCrit) {
+          spawnBurst(0.78, 0.54, '#fde047', 12);
+          spawnBurst(0.76, 0.58, '#34d399', 8);
+          spawnBurst(0.80, 0.52, '#38bdf8', 6);
+        } else {
+          spawnBurst(0.78, 0.56, '#fde047', 14);
+        }
+      }, 100);
       showDamageFloat(`-${dmg}${isCrit ? '!' : ''}`, 'boss', isCrit ? 'crit' : 'to-boss');
       if (!progress.reducedMotion) { const st = document.getElementById('battle-stage'); st.classList.remove('shake'); void st.offsetWidth; st.classList.add('shake'); }
-      fbT.textContent = `✓ −${dmg} HP Musuh`; fbS.innerHTML = q.explain;
+      const fastTag = speedRatio >= 0.55 ? ' · ⚡ CEPAT!' : '';
+      const comboTag = battle.combo === 3 ? ' · 🔥 ×3 PANAS!' : battle.combo === 5 ? ' · ⚡ ×5 HEBAT!' : battle.combo === 8 ? ' · 👑 ×8 DEWA!' : battle.combo >= 12 && battle.combo % 4 === 0 ? ` · 🌟 ×${battle.combo} LEGENDA!` : '';
+      fbT.textContent = `✓ −${dmg} HP Musuh${fastTag}${comboTag}`; fbS.innerHTML = q.explain;
 
       if (battle.boss.hp <= 0) handleEnemyDefeated();
       else { document.getElementById('fb-next-tag').textContent = 'Lanjut...'; scheduleAutoNext(860, nextQuestion); }
@@ -2859,7 +3356,7 @@ h1, h2, .start-title, .brand-title {
         sfxWrong(); pulseActor('actor-boss', 'attack-left', 220); fireAttackFX('boss', battle.boss.atkColor, 'beam');
         setTimeout(() => { pulseActor('actor-player', 'hit', 240); spawnBurst(0.22, 0.56, '#f87171', 15); }, 100);
         showDamageFloat(`-${dmg}`, 'player', 'to-player');
-        fbT.textContent = isTimeout ? `⏰ Waktu Habis! −${dmg} HP` : `✗ Salah! −${dmg} HP`;
+        const enc = ['Hampir kena!','Tarik napas, fokus lagi!','Cek ulang tandanya ya!','Semangat, gas lagi!'][Math.floor(Math.random()*4)]; fbT.textContent = isTimeout ? `⏰ Waktu habis — ${enc} (−${dmg} HP)` : `✗ ${enc} (−${dmg} HP)`;
         fbS.innerHTML = `Benar: <b>${q.optionLabels[q.correctIndex]}</b> · ${q.explain}`;
       }
       if (run.playerHp <= 0) { battle.active = false; document.getElementById('fb-next-tag').textContent = 'Tumbang...'; scheduleAutoNext(1050, finishRun); }
@@ -2876,7 +3373,7 @@ h1, h2, .start-title, .brand-title {
 
     // Gold drop scaled by difficulty + timer + realm + mode parity (Mode B/C = shorter map, richer drop!)
     const isLongMode = (run.mode === 'B' || run.mode === 'C');
-    if (roll(nodeType === 'boss' ? Math.min(95, ch.goldPct + 14) : ch.goldPct)) {
+    if (nodeType === 'boss' || roll(ch.goldPct)) {
       const baseCap = nodeType === 'kroco' ? 1 : nodeType === 'elite' ? Math.max(1, run.diff.goldMax) : run.diff.goldMax + 1;
       const gCap = isLongMode ? baseCap + 1 : baseCap;
       const g = randInt(1, Math.max(1, gCap));
@@ -2918,13 +3415,13 @@ h1, h2, .start-title, .brand-title {
       if (!progress.cards[picked.id]) {
         progress.cards[picked.id] = { count: 1, claimed: false };
         got.push(`🃏${picked.name}!`);
-        showToast(`🃏 KARTU BARU: ${picked.icon} ${picked.name}! Klaim +${picked.gold}🪙 di Hub → Kartu!`);
+        showCardReveal(picked, false, 0); showToast(`🃏 KARTU BARU: ${picked.name}! Klaim +${picked.gold}🪙 di Hub → Kartu!`);
       } else {
         progress.cards[picked.id].count += 1;
         const dupG = CARD_DUP_GOLD[picked.rarity] || 1;
         grant('gold', dupG); run.goldEarned += dupG;
         got.push(`🃏Dup(+${dupG}🪙)`);
-        showToast(`🃏 Duplikat ${picked.name} (${picked.rarity}) → +${dupG}🪙!`);
+        showCardReveal(picked, true, dupG); showToast(`🃏 Duplikat ${picked.name} (${picked.rarity}) → +${dupG}🪙!`);
       }
     }
     return got;
@@ -2937,6 +3434,13 @@ h1, h2, .start-title, .brand-title {
     if (nt === 'boss') { run.bossesDefeated++; progress.bossesDefeated++; }
 
     const got = rollEnemyDrops(nt);
+    if (nt !== 'boss' && Math.random() < 0.10) {
+      const luckG = randInt(1, 2);
+      addMatToProgress('gold', luckG, run.drops); run.goldEarned += luckG;
+      got.push(`✨+${luckG}🪙`);
+      showToast(`✨ Rezeki Kaget! +${luckG}🪙!`);
+    }
+    vibe(nt === 'boss' ? [20, 30, 20, 30, 35] : [16, 20, 16]);
     let bonusXp = Math.round((nt === 'boss' ? 110 + run.map.realmLv * 35 : nt === 'elite' ? 55 : 28) * run.diff.mult);
     if ((run.buffs.xp2x || 0) > 0) { bonusXp *= 2; run.buffs.xp2x -= 1; showToast('✨ Eliksir 2× XP digunakan!'); }
     run.xpEarned += bonusXp; progress.xp += bonusXp;
@@ -2996,7 +3500,7 @@ h1, h2, .start-title, .brand-title {
     const lv = getLevel(progress.xp), r = getRealm(progress.highestBossNode), ch = getSelectedChar(), pet = getActivePet();
     document.getElementById('start-stage').style.backgroundImage = `url(${BG[r.id]})`;
     document.getElementById('start-hero-actor').innerHTML = heroRigSVG(ch.id);
-    document.getElementById('start-pet-actor').textContent = pet ? pet.icon : '';
+    const _spa = document.getElementById('start-pet-actor'); _spa.innerHTML = petVisualHTML(pet, 'actor'); _spa.classList.toggle('has-art', !!pet);
     document.getElementById('start-boss-actor').innerHTML = bossRigSVG(r.bosses[0]);
     document.getElementById('st-rank-badge').textContent = `⚔️ ${getRank(lv)}`;
     document.getElementById('st-level').textContent = `Lv. ${lv}`;
@@ -3110,7 +3614,7 @@ h1, h2, .start-title, .brand-title {
         <div class="hub-kpi sky">
           <div class="hk-lbl">🃏 Koleksi &amp; Pet</div>
           <div class="hk-val">${cardOwned}/${CARDS.length} <span style="font-size:0.78rem;opacity:0.75;">(${progress.ownedPets.length}/${PETS.length}🐾)</span></div>
-          <div class="hk-sub">${petActive ? petActive.icon + ' ' + petActive.name : 'Belum ada Pet aktif'}</div>
+          <div class="hk-sub">${petActive ? petVisualHTML(petActive, 'chip') + ' ' + petActive.name : 'Belum ada Pet aktif'}</div>
         </div>
         <div class="hub-kpi emerald">
           <div class="hk-lbl">🏆 Pencapaian</div>
@@ -3121,36 +3625,66 @@ h1, h2, .start-title, .brand-title {
 
     if (tab === 'bag') {
       const cats = ['ALL', 'Mode A', 'Mode B', 'Mode C', 'Campur', 'Run', 'Tempa', 'Prestige'];
-      const items = MATS.filter(m => bagFilter === 'ALL' || m.cat === bagFilter);
+      if (typeof window.__bagOwnedOnly !== 'boolean') window.__bagOwnedOnly = false;
+      const ownedTypes = MATS.filter(m => (progress.mats[m.id] || 0) > 0).length;
+      const totalItems = MATS.reduce((s, m) => s + (progress.mats[m.id] || 0), 0);
+      const pctOwned = Math.round((ownedTypes / Math.max(1, MATS.length)) * 100);
+      const items = MATS.filter(m => (bagFilter === 'ALL' || m.cat === bagFilter) && (!window.__bagOwnedOnly || (progress.mats[m.id] || 0) > 0))
+        .sort((a, b) => ((progress.mats[b.id] || 0) > 0 ? 1 : 0) - ((progress.mats[a.id] || 0) > 0 ? 1 : 0));
       body.innerHTML = `<div class="panel" style="display:flex;flex-direction:column;gap:10px;">
-        <div class="pill-row">${cats.map(c => `<button class="pill ${bagFilter===c?'selected':''}" data-bf="${c}">${c==='ALL'?'Semua':c}</button>`).join('')}</div>
-        <div style="font-size:0.75rem;color:var(--text-muted);">Klik ikon <b>i</b> pada item untuk melihat di mana cara mendapatkannya.</div>
-        <div class="bag-grid">${items.map(m => {
+        <div class="bag-toolbar">
+          <div class="bag-meta-bar">
+            <span class="bag-meter">🎒 Koleksi: ${ownedTypes}/${MATS.length} jenis <span class="bag-meter-track"><span class="bag-meter-fill" style="width:${pctOwned}%;"></span></span> · Total ×${formatID(totalItems)}</span>
+            <button class="pill ${window.__bagOwnedOnly ? 'selected' : ''}" id="btn-bag-owned">✓ Punya Saja</button>
+          </div>
+          <div class="pill-row">${cats.map(c => `<button class="pill ${bagFilter===c?'selected':''}" data-bf="${c}">${c==='ALL'?'Semua':c}</button>`).join('')}</div>
+        </div>
+        <div style="font-size:0.74rem;color:var(--text-muted);">Ketuk kartu atau ikon <b>i</b> untuk melihat cara mendapatkan item. Item yang sudah dimiliki tampil paling atas.</div>
+        <div class="bag-grid">${items.length ? items.map(m => {
           const qty = progress.mats[m.id] || 0, rar = RARITIES[m.rarity];
-          return `<div class="bag-card rar-${m.rarity}" data-item-info="${m.id}">
+          return `<div class="bag-card rar-${m.rarity} ${qty > 0 ? 'is-owned' : 'is-empty'}" data-item-info="${m.id}">
             <div class="bag-top"><span class="bag-icon">${m.icon}</span><button class="info-dot" data-item-info="${m.id}">i</button></div>
             <div class="bag-name">${m.name}</div>
-            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="rar-badge ${m.rarity}">${rar.label}</span><span class="bag-qty">×${formatID(qty)}</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;"><span class="rar-badge ${m.rarity}">${rar.label}</span><span class="bag-qty">×${formatID(qty)}</span></div>
             <div class="bag-cat">${m.cat}</div></div>`;
-        }).join('')}</div></div>`;
+        }).join('') : `<div class="bag-empty-state"><div>Belum ada item di filter ini.</div><button class="btn btn-sm" id="btn-bag-reset">Reset Filter</button></div>`}</div></div>`;
       body.querySelectorAll('[data-bf]').forEach(b => b.addEventListener('click', () => { bagFilter = b.dataset.bf; renderHub('bag'); }));
+      const bo = document.getElementById('btn-bag-owned');
+      if (bo) bo.addEventListener('click', () => { window.__bagOwnedOnly = !window.__bagOwnedOnly; renderHub('bag'); });
+      const br = document.getElementById('btn-bag-reset');
+      if (br) br.addEventListener('click', () => { bagFilter = 'ALL'; window.__bagOwnedOnly = false; renderHub('bag'); });
       bindItemInfo(body);
     } else if (tab === 'pet') {
       body.innerHTML = `<div class="panel" style="display:flex;flex-direction:column;gap:10px;">
-        <div style="font-size:0.84rem;color:#cbd5e1;">🐾 Beli Pet dengan <b>Gold langka</b>! Pet menemani di arena pertarungan dan <b>TIDAK direset saat Prestige</b>.</div>
-        <div class="pet-grid">${PETS.map(pt => {
-          const owned = (progress.ownedPets || []).includes(pt.id), eq = progress.equippedPet === pt.id, canBuy = !owned && progress.gold >= pt.price;
-          return `<div class="pet-card rar-${pt.rarity} ${eq?'equipped':''}">
-            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="pet-icon-big">${pt.icon}</span><span class="rar-badge ${pt.rarity}">${RARITIES[pt.rarity].label}</span></div>
+        <div style="font-size:0.84rem;color:#cbd5e1;">🐾 Beli Pet secara <b>berurutan</b> dengan <b>Gold langka</b> (harus memiliki pet sebelumnya lebih dulu). Pet yang dipakai ikut <b>menyerang monster di arena</b> dan <b>TIDAK direset saat Prestige</b>.</div>
+        <div class="pet-grid">${PETS.map((pt, idx) => {
+          const ownedList = progress.ownedPets || [];
+          const owned = ownedList.includes(pt.id);
+          const prevPet = idx > 0 ? PETS[idx - 1] : null;
+          const unlockedSeq = !prevPet || ownedList.includes(prevPet.id);
+          const eq = progress.equippedPet === pt.id;
+          const canBuy = !owned && unlockedSeq && progress.gold >= pt.price;
+          return `<div class="pet-card rar-${pt.rarity} ${eq?'equipped':''} ${!owned && !unlockedSeq ? 'locked-seq' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="pet-icon-big">${petVisualHTML(pt, 'card')}</span><span class="rar-badge ${pt.rarity}">${RARITIES[pt.rarity].label}</span></div>
             <div style="font-weight:900;font-size:0.92rem;">${pt.name}</div>
             <div style="font-size:0.75rem;color:var(--ok);">${pt.desc}</div>
+            ${!owned && !unlockedSeq ? `<div class="pet-lock-note">🔒 Beli ${prevPet.name} dulu</div>` : ''}
             ${owned
               ? `<button class="btn btn-sm ${eq?'':'btn-blue'}" data-pet-eq="${pt.id}" ${eq?'disabled':''}>${eq?'Dipakai ✓':'Pakai Pet'}</button>`
-              : `<button class="btn btn-sm ${canBuy?'btn-primary':''}" data-pet-buy="${pt.id}" ${canBuy?'':'disabled'}>Beli · ${formatID(pt.price)}🪙</button>`}
+              : `<button class="btn btn-sm ${canBuy?'btn-primary':''}" data-pet-buy="${pt.id}" ${canBuy?'':'disabled'}>${unlockedSeq ? `Beli · ${formatID(pt.price)}🪙` : `Terkunci · ${formatID(pt.price)}🪙`}</button>`}
           </div>`;
         }).join('')}</div></div>`;
       body.querySelectorAll('[data-pet-buy]').forEach(b => b.addEventListener('click', () => {
-        const pt = PETS.find(x => x.id === b.dataset.petBuy); if (!pt || progress.gold < pt.price) return;
+        const idx = PETS.findIndex(x => x.id === b.dataset.petBuy);
+        if (idx < 0) return;
+        const pt = PETS[idx];
+        const ownedList = progress.ownedPets || [];
+        if (ownedList.includes(pt.id)) return;
+        if (idx > 0 && !ownedList.includes(PETS[idx - 1].id)) {
+          showToast(`🔒 Beli ${PETS[idx - 1].name} terlebih dahulu!`);
+          return;
+        }
+        if (progress.gold < pt.price) return;
         progress.gold -= pt.price; progress.ownedPets.push(pt.id); progress.equippedPet = pt.id;
         recordAlmanac('pets', pt.id); sfxBossDown(); checkAchievements(); saveProgress(); renderHub('pet'); renderStartScreen();
         showToast(`🐾 ${pt.name} bergabung!`);
@@ -3190,7 +3724,7 @@ h1, h2, .start-title, .brand-title {
       } else {
         list = PETS.map(pt => {
           const cnt = progress.almanac.pets[pt.id] || (progress.ownedPets.includes(pt.id) ? 1 : 0); if (cnt > 0) disc++;
-          return { ok: cnt > 0, ico: pt.icon, name: pt.name, desc: `${pt.desc} (${formatID(pt.price)}🪙)` };
+          return { ok: cnt > 0, ico: `<span class="alm-ico-box">${petVisualHTML(pt, 'alm')}</span>`, name: pt.name, desc: `${pt.desc} (${formatID(pt.price)}🪙)` };
         });
       }
       body.innerHTML = `<div class="panel" style="display:flex;flex-direction:column;gap:10px;">
@@ -3323,7 +3857,7 @@ h1, h2, .start-title, .brand-title {
           const owned = !!st;
           const canClaim = owned && !st.claimed;
           return `<div class="ccard ${owned ? 'owned rar-' + c.rarity : 'locked'} ${canClaim ? 'unclaimed' : ''}">
-            <div class="ccard-ico">${owned ? c.icon : '❓'}</div>
+            <div class="ccard-art">${owned ? cardArtSVG(c.id) : `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="100" fill="#0b1020"/><rect x="8" y="8" width="144" height="84" rx="6" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="80" cy="50" r="22" fill="none" stroke="#475569" stroke-width="1.6"/><text x="80" y="60" text-anchor="middle" fill="#64748b" font-size="28" font-family="Georgia,serif" font-weight="900">?</text></svg>`}</div>
             <div class="ccard-name">${owned ? c.name : 'Kartu Misterius'}</div>
             <span class="ccard-rar">${c.rarity}</span>
             <div class="ccard-desc">${owned ? c.desc : 'Kalahkan Boss Realm untuk membuka.'}</div>
@@ -3433,21 +3967,230 @@ h1, h2, .start-title, .brand-title {
     document.querySelectorAll('#tut-tabs .pill').forEach(p => p.classList.toggle('selected', p.dataset.tut === tab));
     const box = document.getElementById('tut-content');
     if (tab === 'A') {
-      box.innerHTML = `<div class="panel" style="display:flex;flex-direction:column;gap:9px;"><h3>✖️ Trik Perkalian Cepat</h3><div style="font-size:0.88rem;line-height:1.65;color:#dbe2ee;">Pecah puluhan & satuan:<br><b>47 × 8</b> = (40×8) + (7×8) = 320 + 56 = <b>376</b>.</div><div style="font-weight:800;">Latihan: 36 × 7 = ?</div><div class="pill-row"><button class="btn btn-sm" data-ans="242">242</button><button class="btn btn-sm" data-ans="252">252</button><button class="btn btn-sm" data-ans="262">262</button><button class="btn btn-sm" data-ans="212">212</button></div><div id="tut-msg" style="font-size:0.84rem;"></div></div>`;
-      bindTut(252, 'Tepat! 210 + 42 = 252.');
+      box.innerHTML = `<div class="panel tut-stack">
+        <h3>✖️ Panduan Lengkap Mode Eksak (Perkalian Cepat)</h3>
+        <div class="tut-sec">
+          <div class="tut-h">⚡ 4 Strategi Hitung Kepala</div>
+          <div class="tut-ex-grid">
+            <div class="tut-ex"><span class="tut-ex-tag">1 · Pecah Nilai</span><br><b>47 × 8</b> = (40×8) + (7×8)<br>= 320 + 56 = <b>376</b></div>
+            <div class="tut-ex"><span class="tut-ex-tag">2 · Dekat Puluhan</span><br><b>39 × 12</b> = (40×12) − (1×12)<br>= 480 − 12 = <b>468</b></div>
+            <div class="tut-ex"><span class="tut-ex-tag">3 · Selisih Kuadrat</span><br><b>24 × 26</b> = (25−1)(25+1)<br>= 25² − 1² = 625 − 1 = <b>624</b></div>
+            <div class="tut-ex"><span class="tut-ex-tag">4 · Perkalian 2×2</span><br><b>23 × 14</b> = (23×10) + (23×4)<br>= 230 + 92 = <b>322</b></div>
+          </div>
+        </div>
+        <div class="tut-sec warn">
+          <div class="tut-h">⚠️ Hati-hati Jebakan Opsi Mode A!</div>
+          <div class="tut-p">Pada soal <b>1×2</b> dan <b>2×2</b>, semua opsi pengecoh dibuat memiliki <b>digit terakhir yang sama</b> (selisih ±10, ±20, ±30, ±100, atau tukar angka puluhan-ratusan). Jadi jangan hanya mengandalkan angka belakang—wajib hitung perkiraan puluhannya dengan rapi.</div>
+        </div>
+        <div class="tut-quiz-card" data-q="a1">
+          <div class="tut-quiz-q">Latihan 1 (1×2): 36 × 7 = ?</div>
+          <div class="pill-row">
+            <button class="btn btn-sm" data-q="a1" data-ans="242">242</button>
+            <button class="btn btn-sm" data-q="a1" data-ans="252">252</button>
+            <button class="btn btn-sm" data-q="a1" data-ans="262">262</button>
+            <button class="btn btn-sm" data-q="a1" data-ans="272">272</button>
+          </div>
+          <div class="tut-quiz-msg" id="tut-msg-a1"></div>
+        </div>
+        <div class="tut-quiz-card" data-q="a2">
+          <div class="tut-quiz-q">Latihan 2 (2×2): 29 × 16 = ?</div>
+          <div class="pill-row">
+            <button class="btn btn-sm" data-q="a2" data-ans="444">444</button>
+            <button class="btn btn-sm" data-q="a2" data-ans="454">454</button>
+            <button class="btn btn-sm" data-q="a2" data-ans="464">464</button>
+            <button class="btn btn-sm" data-q="a2" data-ans="484">484</button>
+          </div>
+          <div class="tut-quiz-msg" id="tut-msg-a2"></div>
+        </div>
+      </div>`;
+      bindTutMulti({
+        a1: { ans: 252, ok: 'Tepat! (30×7) + (6×7) = 210 + 42 = 252. Perhatikan semua opsi berakhir 2!' },
+        a2: { ans: 464, ok: 'Mantap! (30×16) − 16 = 480 − 16 = 464. Jauh lebih cepat daripada bersusun.' }
+      });
     } else if (tab === 'B') {
-      box.innerHTML = `<div class="panel" style="display:flex;flex-direction:column;gap:9px;"><h3>🎯 Trik Estimasi / Taksiran</h3><div style="font-size:0.88rem;line-height:1.65;color:#dbe2ee;">1. Bulatkan ke angka ramah.<br>2. Sederhanakan pecahan lalu coret.<br>3. Pilih kelipatan terdekat dari 5 opsi.<br>Contoh: 399 × ${fracHTML(54,40,true)} ≈ 400 × ${fracHTML(55,40,true)} = <b>550</b>.</div><div style="font-weight:800;">Latihan: 298 × ${fracHTML(30,20,true)} ≈ ?</div><div class="pill-row"><button class="btn btn-sm" data-ans="350">350</button><button class="btn btn-sm" data-ans="400">400</button><button class="btn btn-sm" data-ans="450">450</button><button class="btn btn-sm" data-ans="500">500</button><button class="btn btn-sm" data-ans="550">550</button></div><div id="tut-msg" style="font-size:0.84rem;"></div></div>`;
-      bindTut(450, 'Benar! 300 × 30/20 = 450.');
+      box.innerHTML = `<div class="panel tut-stack">
+        <h3>🎯 Panduan Mendalam Mode Estimasi / Taksiran</h3>
+        <div class="tut-sec info">
+          <div class="tut-h">🧭 Metode 4 Langkah (Target &lt; 45 Detik)</div>
+          <ol class="tut-steps">
+            <li><b>Bulatkan ke angka ramah</b>: Ubah angka tanggung ke kelipatan 5, 10, atau 50 terdekat (contoh: <code>398 → 400</code>, <code>29 → 30</code>).</li>
+            <li><b>Coret silang &amp; sederhanakan pecahan</b>: Cari faktor bersama antara pengali dan penyebut sebelum mengalikan (lebih kecil angkanya = makin kecil salah hitung).</li>
+            <li><b>Cek arah kompensasi (PENTING!)</b>:
+              <br>• Jika <b>pengali/pembilang</b> dibulatkan naik → hasil taksiran <i>sedikit lebih besar</i> dari nilai asli.
+              <br>• Jika <b>penyebut</b> dibulatkan naik → hasil taksiran <i>sedikit lebih kecil</i> dari nilai asli.
+              <br>• Jika keduanya naik sedikit bersamaan → saling menetralkan!</li>
+            <li><b>Tentukan posisi di antara 2 opsi terdekat</b>: Bila taksiran tepat di tengah dua pilihan (misal <code>475</code> antara <code>450</code> dan <code>500</code>), gunakan arah kompensasi langkah 3 untuk memilih yang benar!</li>
+          </ol>
+        </div>
+
+        <div class="tut-sec">
+          <div class="tut-h">📊 Patokan Rasio Pecahan Cepat</div>
+          <table class="tut-mini-table">
+            <thead><tr><th>Pecahan</th><th>Nilai Desimal</th><th>Trik Hitung Cepat</th></tr></thead>
+            <tbody>
+              <tr><td>${fracHTML(3,4,true)} / ${fracHTML(5,4,true)}</td><td>0,75 / 1,25</td><td>Bagi 4 (cari 25%), lalu ×3 atau ×5</td></tr>
+              <tr><td>${fracHTML(4,3,true)} / ${fracHTML(2,3,true)}</td><td>≈ 1,33 / ≈ 0,67</td><td>Tambah atau kurangi sepertiga bagian</td></tr>
+              <tr><td>${fracHTML(6,5,true)} / ${fracHTML(7,5,true)}</td><td>1,20 / 1,40</td><td>Tambah 20% atau 40% dari angka utama</td></tr>
+              <tr><td>${fracHTML(3,2,true)} / ${fracHTML(5,2,true)}</td><td>1,50 / 2,50</td><td>Angka + setengahnya (atau ×2 + setengah)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tut-sec">
+          <div class="tut-h">🔍 3 Contoh Bertahap (Dari Mudah ke Jebakan)</div>
+          <div class="tut-ex-grid">
+            <div class="tut-ex"><span class="tut-ex-tag">Dasar</span><br><b>398 × ${fracHTML(30,20,true)}</b><br>• 398 → <b>400</b> (naik 0,5%)<br>• 30/20 = <b>1,5</b><br>• 400 × 1,5 = <b>600</b> (eksak 597 → tetap <b>600</b>).</div>
+            <div class="tut-ex"><span class="tut-ex-tag">Kompensasi</span><br><b>302 × ${fracHTML(49,25,true)}</b><br>• 302 → 300, 49/25 ≈ 50/25 = <b>2</b><br>• Hasil ≈ 600, tapi 49 sedikit &lt; 50 (−2%) dan 302 &gt; 300 (+0,7%)<br>• Eksak <b>591,9</b> → tetap paling dekat <b>600</b>.</div>
+            <div class="tut-ex"><span class="tut-ex-tag">Jebakan Tipis</span><br><b>415 × ${fracHTML(37,29,true)}</b><br>• Pecahan: 37/29 = 1 + 8/29 ≈ 1 + 8/30 ≈ <b>1,27</b><br>• 415 × 1,27 ≈ 415 + 112 = <b>527</b><br>• Jika opsi 500 vs 550 → eksak 529,5 → <b>550</b>!</div>
+          </div>
+        </div>
+
+        <div class="tut-sec warn">
+          <div class="tut-h">💡 Trik Pisah Pecahan Campuran (Paling Ampuh di Hard/Insane!)</div>
+          <div class="tut-p">Saat penyebut jelek (misal <code>29, 31, 41, 49</code>), <b>jangan langsung membagi</b>. Ubah pecahan jadi <b>1 + sisa/penyebut</b>! Contoh: ${fracHTML(47,39,true)} = <b>1 + ${fracHTML(8,39,true)}</b> ≈ 1 + ${fracHTML(8,40,true)} = <b>1,20</b>. Kalikan <code>1,20</code> jauh lebih akurat daripada menebak-nebak!</div>
+        </div>
+
+        <div class="tut-quiz-card" data-q="b1">
+          <div class="tut-quiz-q">Latihan 1 (Dasar): 298 × ${fracHTML(30,20,true)} ≈ ?</div>
+          <div class="pill-row">
+            <button class="btn btn-sm" data-q="b1" data-ans="350">350</button>
+            <button class="btn btn-sm" data-q="b1" data-ans="400">400</button>
+            <button class="btn btn-sm" data-q="b1" data-ans="450">450</button>
+            <button class="btn btn-sm" data-q="b1" data-ans="500">500</button>
+            <button class="btn btn-sm" data-q="b1" data-ans="550">550</button>
+          </div>
+          <div class="tut-quiz-msg" id="tut-msg-b1"></div>
+        </div>
+        <div class="tut-quiz-card" data-q="b2">
+          <div class="tut-quiz-q">Latihan 2 (Pecahan Campuran): 500 × ${fracHTML(38,31,true)} ≈ ?</div>
+          <div class="pill-row">
+            <button class="btn btn-sm" data-q="b2" data-ans="500">500</button>
+            <button class="btn btn-sm" data-q="b2" data-ans="550">550</button>
+            <button class="btn btn-sm" data-q="b2" data-ans="600">600</button>
+            <button class="btn btn-sm" data-q="b2" data-ans="650">650</button>
+            <button class="btn btn-sm" data-q="b2" data-ans="700">700</button>
+          </div>
+          <div class="tut-quiz-msg" id="tut-msg-b2"></div>
+        </div>
+        <div class="tut-quiz-card" data-q="b3">
+          <div class="tut-quiz-q">Latihan 3 (Jebakan Arah): 610 × ${fracHTML(23,30,true)} ≈ ?</div>
+          <div class="pill-row">
+            <button class="btn btn-sm" data-q="b3" data-ans="350">350</button>
+            <button class="btn btn-sm" data-q="b3" data-ans="400">400</button>
+            <button class="btn btn-sm" data-q="b3" data-ans="450">450</button>
+            <button class="btn btn-sm" data-q="b3" data-ans="500">500</button>
+            <button class="btn btn-sm" data-q="b3" data-ans="550">550</button>
+          </div>
+          <div class="tut-quiz-msg" id="tut-msg-b3"></div>
+        </div>
+      </div>`;
+      bindTutMulti({
+        b1: { ans: 450, ok: 'Benar! 298 ≈ 300, lalu 30/20 = 1,5 → 300 × 1,5 = 450 (eksak 447).' },
+        b2: { ans: 600, ok: 'Tepat! Pisahkan 38/31 = 1 + 7/31 ≈ 1,23 → 500 × 1,23 ≈ 613 → terdekat 600!' },
+        b3: { ans: 450, ok: 'Jeli! 600 × 23/30 = 20 × 23 = 460 (eksak 467,7) → paling dekat 450, bukan 500!' }
+      });
     } else {
-      box.innerHTML = `<div class="panel" style="display:flex;flex-direction:column;gap:9px;"><h3>🔢 Cara Baca Matrix Pattern</h3><div style="font-size:0.86rem;line-height:1.6;color:#dbe2ee;">Pola meluas sesuai kesulitan: tambah, kurang, kali, rata-rata, rasio geometri, deret tetap, hingga <b>kuadrat (A²±B, A²+B²)</b> dan <b>pangkat tiga (A³+B)</b>!<br><br><div class="matrix-grid" style="grid-template-columns:repeat(3,1fr);"><div class="matrix-cell hl">3</div><div class="matrix-cell hl">4</div><div class="matrix-cell hl">13</div><div class="matrix-cell">4</div><div class="matrix-cell">5</div><div class="matrix-cell">21</div><div class="matrix-cell">5</div><div class="matrix-cell">6</div><div class="matrix-cell missing">?</div></div></div><div style="font-weight:800;">Pola: A² + B = C. Berapa ?</div><div class="pill-row"><button class="btn btn-sm" data-ans="26">26</button><button class="btn btn-sm" data-ans="29">29</button><button class="btn btn-sm" data-ans="31">31</button><button class="btn btn-sm" data-ans="35">35</button><button class="btn btn-sm" data-ans="41">41</button></div><div id="tut-msg" style="font-size:0.84rem;"></div></div>`;
-      bindTut(31, 'Mantap! 5² + 6 = 25 + 6 = 31.');
+      box.innerHTML = `<div class="panel tut-stack">
+        <h3>🔢 Masterclass Matrix Pattern (Termasuk Angka Negatif)</h3>
+        <div class="tut-sec info">
+          <div class="tut-h">🧭 Urutan Pemindaian Pola (Agar Tidak Panik)</div>
+          <ol class="tut-steps">
+            <li><b>Cek arah paling jelas dulu</b>: Lihat apakah angka membesar ke kanan (<b>baris</b>) atau ke bawah (<b>kolom</b>). Jika baris 1 &amp; 2 berakhir jauh lebih besar, kolom terakhir biasanya adalah <i>hasil operasi</i>.</li>
+            <li><b>Uji operasi dasar (3 detik)</b>: Coba <code>A + B</code>, <code>A − B</code>, <code>A × B</code>, atau <b>jumlah seluruh baris</b> sama konstan.</li>
+            <li><b>Uji kombinasi linear (bila melompat sedang)</b>: Coba <code>2A ± B</code>, <code>A + 2B</code>, <code>(A + B) × k</code>, atau <code>(A × B) ± C</code>.</li>
+            <li><b>Uji kuadrat / pangkat tiga (bila melompat sangat cepat!)</b>: Jika <code>5</code> berubah jadi <code>31</code> atau <code>125+</code>, segera curigai <code>A² ± B</code>, <code>A² + B²</code>, atau <code>A³ + B</code>.</li>
+            <li><b>Cek deret berurutan &amp; Fibonacci</b>: Selisih antar sel tetap (mis. <code>+4</code> atau <code>−5</code>), rasio kali (<code>×2, ×3</code>), atau tiap sel = jumlah 2 sel sebelumnya.</li>
+            <li><b>Khusus tanda negatif (<code>−</code>)</b>: Uji apakah tandanya hasil dari pengurangan besar, perkalian tanda berbeda (<code>− × + = −</code>, <code>− × − = +</code>), atau deret menurun melewati nol!</li>
+          </ol>
+        </div>
+
+        <div class="tut-sec">
+          <div class="tut-h">📚 Peta Lengkap Keluarga Pola Matrix</div>
+          <div class="tut-ex-grid">
+            <div class="tut-ex"><span class="tut-ex-tag">Linear · Medium</span><br><b>2A − B = C</b>
+              <div class="tut-mini-mat" style="grid-template-columns:repeat(3,1fr);"><div class="matrix-cell hl">5</div><div class="matrix-cell hl">3</div><div class="matrix-cell hl">7</div><div class="matrix-cell">8</div><div class="matrix-cell">5</div><div class="matrix-cell">11</div></div>
+              (2×5)−3 = 7 · (2×8)−5 = 11</div>
+            <div class="tut-ex"><span class="tut-ex-tag">Pangkat · Medium+</span><br><b>A² + B = C</b>
+              <div class="tut-mini-mat" style="grid-template-columns:repeat(3,1fr);"><div class="matrix-cell hl">3</div><div class="matrix-cell hl">4</div><div class="matrix-cell hl">13</div><div class="matrix-cell">4</div><div class="matrix-cell">5</div><div class="matrix-cell">21</div></div>
+              3²+4 = 13 · 4²+5 = 21</div>
+            <div class="tut-ex"><span class="tut-ex-tag">Fibonacci · Hard</span><br><b>A, B, A+B, A+2B</b>
+              <div class="tut-mini-mat" style="grid-template-columns:repeat(4,1fr);"><div class="matrix-cell hl">2</div><div class="matrix-cell hl">3</div><div class="matrix-cell hl">5</div><div class="matrix-cell hl">8</div><div class="matrix-cell">4</div><div class="matrix-cell">1</div><div class="matrix-cell">5</div><div class="matrix-cell">6</div></div>
+              Sel = jumlah 2 sel di kirinya</div>
+            <div class="tut-ex"><span class="tut-ex-tag">Rata-rata · Medium+</span><br><b>(A + B) ÷ 2 = C</b>
+              <div class="tut-mini-mat" style="grid-template-columns:repeat(3,1fr);"><div class="matrix-cell hl">6</div><div class="matrix-cell hl">12</div><div class="matrix-cell hl">9</div><div class="matrix-cell">8</div><div class="matrix-cell">14</div><div class="matrix-cell">11</div></div>
+              Hasil selalu berada di tengah A dan B</div>
+          </div>
+        </div>
+
+        <div class="tut-sec neg">
+          <div class="tut-h">➖ Cara Menaklukkan Matriks Angka Negatif (Medium–Insane)</div>
+          <div class="tut-p">Di Mode Matrix, angka negatif dirancang untuk menguji ketelitian tanda. Pegang 3 aturan emas:
+            <br>• <b>Tambah/Kurang</b>: <code>−a − b = −(a+b)</code> (hutang bertambah), <code>a − (−b) = a + b</code> (minus bertemu minus jadi plus!).
+            <br>• <b>Perkalian</b>: Tanda <b>sama</b> → <code>+</code> (<code>−3 × −4 = +12</code>); tanda <b>berbeda</b> → <code>−</code> (<code>−3 × 4 = −12</code>).
+            <br>• <b>Waspada jebakan opsi!</b> Soal negatif sering memasang jebakan <b>balik tanda</b> (misal jawaban <code>−13</code> berdampingan dengan <code>13</code> atau <code>14</code>) serta selisih <code>±1</code> dan <code>±2</code>.
+          </div>
+        </div>
+
+        <div class="tut-quiz-card" data-q="c1">
+          <div class="tut-quiz-q">Latihan 1 (Pangkat: A² + B = C) — Berapa nilai ?</div>
+          <div class="matrix-grid" style="grid-template-columns:repeat(3,1fr);max-width:260px;"><div class="matrix-cell hl">3</div><div class="matrix-cell hl">4</div><div class="matrix-cell hl">13</div><div class="matrix-cell">4</div><div class="matrix-cell">5</div><div class="matrix-cell">21</div><div class="matrix-cell">5</div><div class="matrix-cell">6</div><div class="matrix-cell missing">?</div></div>
+          <div class="pill-row">
+            <button class="btn btn-sm" data-q="c1" data-ans="26">26</button>
+            <button class="btn btn-sm" data-q="c1" data-ans="29">29</button>
+            <button class="btn btn-sm" data-q="c1" data-ans="31">31</button>
+            <button class="btn btn-sm" data-q="c1" data-ans="35">35</button>
+            <button class="btn btn-sm" data-q="c1" data-ans="41">41</button>
+          </div>
+          <div class="tut-quiz-msg" id="tut-msg-c1"></div>
+        </div>
+
+        <div class="tut-quiz-card" data-q="c2">
+          <div class="tut-quiz-q">Latihan 2 (Kombinasi: (A × B) − C = D) — Berapa nilai ?</div>
+          <div class="matrix-grid" style="grid-template-columns:repeat(4,1fr);max-width:300px;"><div class="matrix-cell hl">3</div><div class="matrix-cell hl">4</div><div class="matrix-cell hl">2</div><div class="matrix-cell hl">10</div><div class="matrix-cell">5</div><div class="matrix-cell">3</div><div class="matrix-cell">4</div><div class="matrix-cell">11</div><div class="matrix-cell">6</div><div class="matrix-cell">4</div><div class="matrix-cell">7</div><div class="matrix-cell missing">?</div></div>
+          <div class="pill-row">
+            <button class="btn btn-sm" data-q="c2" data-ans="15">15</button>
+            <button class="btn btn-sm" data-q="c2" data-ans="16">16</button>
+            <button class="btn btn-sm" data-q="c2" data-ans="17">17</button>
+            <button class="btn btn-sm" data-q="c2" data-ans="19">19</button>
+            <button class="btn btn-sm" data-q="c2" data-ans="21">21</button>
+          </div>
+          <div class="tut-quiz-msg" id="tut-msg-c2"></div>
+        </div>
+
+        <div class="tut-quiz-card" data-q="c3">
+          <div class="tut-quiz-q">Latihan 3 (Angka Negatif: 2A − B = C) — Berapa nilai ?</div>
+          <div class="matrix-grid" style="grid-template-columns:repeat(3,1fr);max-width:260px;"><div class="matrix-cell hl">−3</div><div class="matrix-cell hl">4</div><div class="matrix-cell hl">−10</div><div class="matrix-cell">2</div><div class="matrix-cell">7</div><div class="matrix-cell">−3</div><div class="matrix-cell">−4</div><div class="matrix-cell">−3</div><div class="matrix-cell missing">?</div></div>
+          <div class="pill-row">
+            <button class="btn btn-sm" data-q="c3" data-ans="-11">−11</button>
+            <button class="btn btn-sm" data-q="c3" data-ans="-5">−5</button>
+            <button class="btn btn-sm" data-q="c3" data-ans="-4">−4</button>
+            <button class="btn btn-sm" data-q="c3" data-ans="5">5</button>
+            <button class="btn btn-sm" data-q="c3" data-ans="11">11</button>
+          </div>
+          <div class="tut-quiz-msg" id="tut-msg-c3"></div>
+        </div>
+      </div>`;
+      bindTutMulti({
+        c1: { ans: 31, ok: 'Mantap! Baris 3: 5² + 6 = 25 + 6 = 31.' },
+        c2: { ans: 17, ok: 'Tepat! Baris 3: (6 × 4) − 7 = 24 − 7 = 17.' },
+        c3: { ans: -5, ok: 'Sempurna! Baris 3: 2(−4) − (−3) = −8 + 3 = −5 (awas jebakan −11 dan +5!).' }
+      });
     }
   }
-  function bindTut(ans, ok) {
+  function bindTutMulti(map) {
     document.querySelectorAll('#tut-content [data-ans]').forEach(b => b.addEventListener('click', () => {
-      const m = document.getElementById('tut-msg');
-      if (Number(b.dataset.ans) === ans) { sfxCorrect(false); m.style.color = 'var(--ok)'; m.textContent = '✓ ' + ok; }
-      else { sfxWrong(); m.style.color = 'var(--bad)'; m.textContent = '✗ Belum tepat, coba lagi!'; }
+      const qid = b.dataset.q, cfg = map[qid];
+      if (!cfg) return;
+      const m = document.getElementById('tut-msg-' + qid);
+      if (Number(b.dataset.ans) === cfg.ans) {
+        sfxCorrect(false);
+        m.style.color = 'var(--ok)';
+        m.textContent = '✓ ' + cfg.ok;
+      } else {
+        sfxWrong();
+        m.style.color = 'var(--bad)';
+        m.textContent = '✗ Belum tepat, cek kembali langkah atau tandanya lalu coba lagi!';
+      }
     }));
   }
 
@@ -3510,7 +4253,7 @@ h1, h2, .start-title, .brand-title {
     else if (e.key === 's' || e.key === 'S') activateSlowTime();
   });
 
-  window.addEventListener('resize', () => { if (document.getElementById('view-map').classList.contains('active')) drawMapEdges(); });
+  let _mapResizeRaf = 0; window.addEventListener('resize', () => { if (!document.getElementById('view-map').classList.contains('active')) return; if (_mapResizeRaf) cancelAnimationFrame(_mapResizeRaf); _mapResizeRaf = requestAnimationFrame(() => { _mapResizeRaf = 0; drawMapEdges(); }); });
   window.addEventListener('load', () => { applySettingsUI(); renderStartScreen(); resizeFx(); });
 })();
 </script>
