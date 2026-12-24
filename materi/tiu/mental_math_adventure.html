@@ -575,6 +575,14 @@
 .map-node.done { opacity: 0.45; border-color: #34d399; cursor: default; }
 .map-node.locked { opacity: 0.38; cursor: not-allowed; }
 .map-node.skipped { opacity: 0.24; cursor: not-allowed; border-style: dashed; }
+.map-node.planned { border-color: #38bdf8 !important; box-shadow: 0 0 14px rgba(56,189,248,0.55) !important; background: linear-gradient(180deg, rgba(14,165,233,0.22), rgba(15,23,42,0.92)) !important; opacity: 1 !important; }
+.map-node.planned::after { content: "JALUR"; position: absolute; top: -8px; right: -4px; font-size: 0.56rem; font-weight: 900; padding: 1px 5px; border-radius: 999px; background: #0284c7; color: #f0f9ff; border: 1px solid #7dd3fc; letter-spacing: 0.04em; }
+.map-node.planned.can-unclick { cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease; }
+.map-node.planned.can-unclick:hover { border-color: #fb7185 !important; box-shadow: 0 0 14px rgba(251,113,133,0.48) !important; transform: translateY(-2px); }
+.map-node.planned.can-unclick:hover::after { content: "✕ BATAL"; background: #e11d48; border-color: #fda4af; }
+.map-edge.planned-edge { stroke: #38bdf8 !important; stroke-width: 3.6 !important; opacity: 0.96 !important; filter: drop-shadow(0 0 4px rgba(56,189,248,0.65)); stroke-dasharray: none !important; }
+.map-route-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 10px; background: rgba(15,23,42,0.72); border: 1px solid rgba(56,189,248,0.28); font-size: 0.78rem; color: #cbd5e1; }
+.map-route-bar b { color: #7dd3fc; }
 .map-node.boss-node.available { border-color: #fb7185; box-shadow: 0 0 18px rgba(251,113,133,0.48); }
 @keyframes pulseNode {
   0%, 100% { transform: scale(1); }
@@ -4011,7 +4019,7 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     box-shadow: inset 0 1px 3px rgba(0,0,0,0.45);
   }
   .al-fill {
-    height: 100%; width: 12%; border-radius: 999px;
+    height: 100%; width: 8%; border-radius: 999px;
     background: linear-gradient(90deg, #d97706, #fbbf24, #fef08a);
     box-shadow: 0 0 10px rgba(251,191,36,0.55);
     transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -4033,24 +4041,49 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     <div class="al-bar"><div class="al-fill" id="al-fill"></div></div>
     <div class="al-meta">
       <span id="al-sub">Menyiapkan antarmuka...</span>
-      <span id="al-pct">12%</span>
+      <span id="al-pct">8%</span>
     </div>
   </div>
 </div>
 <script id="app-loader-early">
   (function () {
-    var curPct = 12;
-    window.__setLoaderProgress = function (pct, label) {
-      var p = Math.max(curPct, Math.min(100, Math.round(pct)));
-      curPct = p;
+    var curPct = 8;
+    var stages = [
+      [18, 'Menyiapkan antarmuka...'],
+      [36, 'Memuat 16 Realm & bioma...'],
+      [56, 'Merender karakter & monster...'],
+      [74, 'Menyiapkan arena TIU CPNS...'],
+      [88, 'Menyinkronkan save & audio...']
+    ];
+    var lastLabel = 'Menyiapkan antarmuka...';
+    function paint(p, label) {
       var fill = document.getElementById('al-fill');
       var num = document.getElementById('al-pct');
       var sub = document.getElementById('al-sub');
       if (fill) fill.style.width = p + '%';
       if (num) num.textContent = p + '%';
-      if (sub && label) sub.textContent = label;
+      if (sub && label) { sub.textContent = label; lastLabel = label; }
+    }
+    window.__setLoaderProgress = function (pct, label) {
+      var p = Math.max(curPct, Math.min(100, Math.round(pct)));
+      curPct = p;
+      paint(p, label || lastLabel);
+      if (p >= 100 && window.__loaderTimer) {
+        clearInterval(window.__loaderTimer);
+        window.__loaderTimer = null;
+      }
     };
-    setTimeout(function () { window.__setLoaderProgress(38, 'Memuat 16 Realm & karakter...'); }, 40);
+    paint(curPct, lastLabel);
+    window.__loaderTimer = setInterval(function () {
+      if (curPct >= 94) return;
+      var step = curPct < 45 ? 3 : curPct < 72 ? 2 : 1;
+      curPct = Math.min(94, curPct + step);
+      var lbl = lastLabel;
+      for (var i = 0; i < stages.length; i++) {
+        if (curPct >= stages[i][0]) lbl = stages[i][1];
+      }
+      paint(curPct, lbl);
+    }, 85);
   })();
 </script>
 <div class="app">
@@ -4163,6 +4196,7 @@ body.reduce-motion .wheel-ring { transition: none !important; }
         </div>
         <div class="map-buffs" id="map-consumables-bar" style="display:none;"></div>
         <div class="chance-box" id="map-chance-box"></div>
+        <div class="map-route-bar" id="map-route-bar"></div>
         <div class="map-legend">
           <span>▲ Arah ke Boss</span>
           <span style="color:#facc15;">🟡 Jalur Aktif</span>
@@ -5502,11 +5536,13 @@ body.reduce-motion .wheel-ring { transition: none !important; }
   const recentKeys = [];
   const runUsedKeys = new Set();
   let lastRuleTag = { A: '', B: '', C: '' };
+  let lastCorrectIdx = { A: -1, B: -1, C: -1 };
   function isKeyRecent(k) { return runUsedKeys.has(k) || recentKeys.includes(k); }
   function isKeyBlocked(k, attempt, strictLimit = 24) {
+    // Selalu wajib minimal 5 soal berbeda di antara pengulangan soal yang sama (termasuk 5×3 = 3×5)
     if (attempt < strictLimit) return runUsedKeys.has(k) || recentKeys.includes(k);
-    if (attempt < strictLimit + 20) return recentKeys.slice(-4).includes(k);
-    return recentKeys.length > 0 && recentKeys[recentKeys.length - 1] === k;
+    if (attempt < strictLimit + 24) return recentKeys.slice(-6).includes(k);
+    return recentKeys.slice(-5).includes(k);
   }
   function rememberKey(k, ruleTag = '') {
     runUsedKeys.add(k);
@@ -5531,30 +5567,47 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       else { const lo = clamp(11 + df * 4 + Math.floor(sc / 3), 11, 45), hi = clamp(28 + df * 22 + sc * 4, 24, 99); a = randInt(lo, hi); b = randInt(lo, hi); }
       const ans = a * b, key = `A:${Math.min(a,b)}x${Math.max(a,b)}`;
       if (!skip && isKeyBlocked(key, i, 24)) continue;
-      // Prioritized deceptive traps: carry/tens errors preserve exact last digit!
-      const tier1 = ad === '1x1'
-        ? [ans+10, ans-10, (a+1)*b, (a-1)*b, a*(b+1), a*(b-1)]
+      // Varied CPNS TIU trap archetypes so players can't exploit one pattern or middle-position bias
+      const trapStyle = randInt(0, 3);
+      const carryTraps = ad === '1x1'
+        ? [ans+10, ans-10, ans+2, ans-2, ans+4, ans-4]
         : [ans+10, ans-10, ans+20, ans-20, ans+30, ans-30, ...(ans>=220 ? [ans+100, ans-100] : [])];
-      const tier2 = [ans+a, ans-a, ans+b, ans-b, (a+1)*b, (a-1)*b, a*(b+1), a*(b-1), ans+1, ans-1, ans+2, ans-2];
-      // Add digit-swap trap on 3+ digit answers
+      const factorTraps = [(a+1)*b, (a-1)*b, a*(b+1), a*(b-1), ans+a, ans-a, ans+b, ans-b];
+      const driftDir = Math.random() < 0.5 ? 1 : -1;
+      const driftStep = ad === '1x1' ? pick([2, 3, 4, 6]) : pick([10, 20, a, b]);
+      const driftTraps = [ans + driftDir*driftStep, ans + 2*driftDir*driftStep, ans + 3*driftDir*driftStep, ans - driftDir*driftStep];
+      const nearTraps = [ans+1, ans-1, ans+2, ans-2, ans+3, ans-3, ans+5, ans-5];
       if (ans >= 100) {
         const s = String(ans), ch = s.split('');
         const t = ch[ch.length-2]; ch[ch.length-2] = ch[ch.length-3]; ch[ch.length-3] = t;
         const swapped = parseInt(ch.join(''), 10);
-        if (Number.isInteger(swapped) && swapped > 0 && swapped !== ans && Math.abs(swapped - ans) <= Math.max(90, Math.round(ans * 0.35))) tier1.push(swapped);
+        if (Number.isInteger(swapped) && swapped > 0 && swapped !== ans && Math.abs(swapped - ans) <= Math.max(90, Math.round(ans * 0.35))) carryTraps.push(swapped);
       }
+      const orderGrps = trapStyle === 0
+        ? [shuffle(carryTraps), shuffle(factorTraps), shuffle(nearTraps)]
+        : trapStyle === 1
+        ? [shuffle(factorTraps), shuffle(carryTraps), shuffle(nearTraps)]
+        : trapStyle === 2
+        ? [driftTraps, shuffle(factorTraps), shuffle(carryTraps)]
+        : [shuffle(nearTraps.concat(factorTraps)), shuffle(carryTraps)];
       const set = new Set([ans]);
-      const maxSpan = ad === '1x1' ? 24 : Math.max(40, Math.round(ans * 0.32));
-      for (const grp of [shuffle(tier1), shuffle(tier2)]) {
+      const maxSpan = ad === '1x1' ? 28 : Math.max(45, Math.round(ans * 0.36));
+      for (const grp of orderGrps) {
         for (const v of grp) {
           if (set.size >= 4) break;
           if (Number.isInteger(v) && v > 0 && v < MAX_SAFE_INT && !set.has(v) && Math.abs(v - ans) <= maxSpan) set.add(v);
         }
       }
-      let stepOff = 10; while (set.size < 4) { const v = ans + stepOff * (set.size % 2 === 0 ? 1 : -1); if (v > 0 && !set.has(v)) set.add(v); else if (ans + stepOff > 0 && !set.has(ans + stepOff)) set.add(ans + stepOff); stepOff += 10; }
-      const options = Array.from(set).sort((x, y) => x - y);
-      const q = { mode: 'A', subDigit: ad, key, html: `<div class="q-expr">${a} × ${b} = ?</div>`, answer: ans, options, optionLabels: options.map(formatID), correctIndex: options.indexOf(ans), explain: `${a} × ${b} = <b>${formatID(ans)}</b>` };
-      if (validateQuestion(q)) { if (!skip) rememberKey(key, ad); return q; }
+      let stepOff = 1; while (set.size < 4) { const v = ans + stepOff * (set.size % 2 === 0 ? 1 : -1); if (v > 0 && !set.has(v)) set.add(v); else if (ans + stepOff > 0 && !set.has(ans + stepOff)) set.add(ans + stepOff); stepOff++; }
+      let options = shuffle(Array.from(set));
+      let ciA = options.indexOf(ans);
+      if (!skip && ciA === lastCorrectIdx.A && options.length > 1) {
+        const swapWith = (ciA + randInt(1, options.length - 1)) % options.length;
+        const tmp = options[ciA]; options[ciA] = options[swapWith]; options[swapWith] = tmp;
+        ciA = swapWith;
+      }
+      const q = { mode: 'A', subDigit: ad, key, html: `<div class="q-expr">${a} × ${b} = ?</div>`, answer: ans, options, optionLabels: options.map(formatID), correctIndex: ciA, explain: `${a} × ${b} = <b>${formatID(ans)}</b>` };
+      if (validateQuestion(q)) { if (!skip) { rememberKey(key, ad); lastCorrectIdx.A = ciA; } return q; }
     }
     const adFb = digitType === 'random' ? pick(['1x1', '1x2', '2x2']) : digitType;
     let fa, fb;
@@ -5569,7 +5622,7 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       if (Number.isInteger(v) && v > 0 && v < MAX_SAFE_INT && !fSet.has(v)) fSet.add(v);
     }
     let fOff = 3; while (fSet.size < 4) { if (!fSet.has(fAns + fOff)) fSet.add(fAns + fOff); fOff++; }
-    const fOpts = Array.from(fSet).sort((x, y) => x - y);
+    const fOpts = shuffle(Array.from(fSet));
     if (!skip) rememberKey(fKey, adFb);
     return { mode: 'A', subDigit: adFb, key: fKey, html: `<div class="q-expr">${fa} × ${fb} = ?</div>`, answer: fAns, options: fOpts, optionLabels: fOpts.map(formatID), correctIndex: fOpts.indexOf(fAns), explain: `${fa} × ${fb} = <b>${formatID(fAns)}</b>` };
   }
@@ -5587,7 +5640,7 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       const exact = (a * b) / c;
       if (!Number.isFinite(exact) || exact < 70 || exact > 1950) continue;
       const step = df === 0 ? (exact >= 350 ? 100 : 50) : df === 1 ? (exact >= 750 ? 100 : 50) : df === 2 ? (exact >= 1000 ? 100 : 50) : (exact < 450 ? 25 : exact < 1200 ? 50 : 100);
-      const slotBias = pick([-1, 0, 1, -1, 0, 1, -2, 2]);
+      const slotBias = pick([-2, -1, 0, 1, 2]);
       const start = Math.round(exact / step) * step + (slotBias - 2) * step;
       const options = [0,1,2,3,4].map(k => start + k * step);
       if (options.some(v => v <= 0)) continue;
@@ -5597,15 +5650,16 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       if (sd[1] - sd[0] < minGapByDiff) continue;
       const ci = diffs.indexOf(minD), ans = options[ci], key = `B:${a}:${b}:${c}:${fmt}`;
       if (!skip && isKeyBlocked(key, i, 35)) continue;
+      if (!skip && i < 30 && ci === lastCorrectIdx.B) continue;
       const html = fmt === 0 ? `<div class="q-expr">${a} × ${fracHTML(b, c)}</div>` : fmt === 1 ? `<div class="q-expr">${fracHTML(b, c)} × ${a}</div>` : `<div class="q-expr">${fracHTML(`${a} × ${b}`, c)}</div>`;
       const q = { mode: 'B', key, html, exact, answer: ans, options, optionLabels: options.map(formatID), correctIndex: ci, explain: `Eksak ${exact.toFixed(1).replace('.',',')} → terdekat <b>${formatID(ans)}</b>` };
-      if (validateQuestion(q)) { if (!skip) rememberKey(key, String(fmt)); return q; }
+      if (validateQuestion(q)) { if (!skip) { rememberKey(key, String(fmt)); lastCorrectIdx.B = ci; } return q; }
     }
     const fbA = pick([200, 300, 400, 500, 600]), fbC = pick([10, 20, 25, 40, 50]);
     const fbB = fbC + pick([-4, 4, 6, 10, 12]);
     const fbEx = (fbA * fbB) / fbC, fbStep = 50;
     const fbCenter = Math.round(fbEx / fbStep) * fbStep;
-    const fbStart = Math.max(50, fbCenter - 2 * fbStep);
+    const fbStart = Math.max(50, fbCenter + (pick([-2, -1, 0, 1, 2]) - 2) * fbStep);
     const fbOpts = [0,1,2,3,4].map(k => fbStart + k * fbStep);
     const fbDiffs = fbOpts.map(o => Math.abs(o - fbEx));
     const fbCi = fbDiffs.indexOf(Math.min(...fbDiffs)), fbAns = fbOpts[fbCi];
@@ -5688,13 +5742,22 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       if (!skip && i < 28 && lastRuleTag.C && t.rule === lastRuleTag.C) continue;
       const baseAbs = Math.abs(ans);
       const hasNeg = t.g.some(row => row.some(v => v < 0));
+      const cStyle = randInt(0, 2);
+      const cDrift = Math.random() < 0.5 ? 1 : -1;
+      const cStep = baseAbs > 120 ? pick([5, 10, 15, 20]) : pick([1, 2, 3, 4]);
       const primaryTraps = baseAbs > 120
-        ? [ans+10, ans-10, ans+20, ans-20, ans+2, ans-2, ans+5, ans-5]
-        : [ans+1, ans-1, ans+2, ans-2, ans+10, ans-10, ans+3, ans-3];
+        ? [ans+10, ans-10, ans+20, ans-20, ans+5, ans-5, ans+2, ans-2, ans+12, ans-12]
+        : [ans+1, ans-1, ans+2, ans-2, ans+3, ans-3, ans+10, ans-10, ans+4, ans-4];
+      const oneSidedTraps = [ans + cDrift*cStep, ans + 2*cDrift*cStep, ans + 3*cDrift*cStep, ans + 4*cDrift*cStep];
+      const stepConfusion = [ans+cStep*2, ans-cStep*2, ans+5, ans-5, ans+6, ans-6, ans+7, ans-7];
       if (hasNeg && ans !== 0) primaryTraps.unshift(-ans, -ans + 1, -ans - 1);
-      const secondaryTraps = [ans+4, ans-4, ans+5, ans-5, ans+12, ans-12, ans+6, ans-6];
+      const cGrps = cStyle === 0
+        ? [shuffle(primaryTraps), shuffle(stepConfusion)]
+        : cStyle === 1
+        ? [oneSidedTraps, shuffle(primaryTraps)]
+        : [shuffle(stepConfusion), shuffle(primaryTraps)];
       const set = new Set([ans]);
-      for (const grp of [shuffle(primaryTraps), shuffle(secondaryTraps)]) {
+      for (const grp of cGrps) {
         for (const v of grp) {
           if (set.size >= 5) break;
           const okRange = hasNeg ? Math.abs(v) < MAX_SAFE_INT : (v >= 0 && v < MAX_SAFE_INT);
@@ -5702,22 +5765,28 @@ body.reduce-motion .wheel-ring { transition: none !important; }
         }
       }
       let off = 1; while (set.size < 5) { if (!set.has(ans+off)) set.add(ans+off); off++; }
-      const options = Array.from(set).sort((x, y) => x - y);
+      let options = shuffle(Array.from(set));
+      let ciC = options.indexOf(ans);
+      if (!skip && ciC === lastCorrectIdx.C && options.length > 1) {
+        const swapWith = (ciC + randInt(1, options.length - 1)) % options.length;
+        const tmp = options[ciC]; options[ciC] = options[swapWith]; options[swapWith] = tmp;
+        ciC = swapWith;
+      }
       const fmtC = v => v < 0 ? '−' + formatID(Math.abs(v)) : formatID(v);
       let gh = `<div class="matrix-grid" style="grid-template-columns: repeat(${t.c}, minmax(0, 1fr));">`;
       for (let r = 0; r < t.r; r++) for (let c = 0; c < t.c; c++) gh += (r===t.mr&&c===t.mc) ? `<div class="matrix-cell missing" id="matrix-missing-cell">?</div>` : `<div class="matrix-cell">${fmtC(t.g[r][c])}</div>`;
       gh += `</div>`;
-      const q = { mode: 'C', key, html: gh, answer: ans, options, optionLabels: options.map(fmtC), correctIndex: options.indexOf(ans), explain: t.ex(t.g) };
-      if (validateQuestion(q)) { if (!skip) rememberKey(key, t.rule); return q; }
+      const q = { mode: 'C', key, html: gh, answer: ans, options, optionLabels: options.map(fmtC), correctIndex: ciC, explain: t.ex(t.g) };
+      if (validateQuestion(q)) { if (!skip) { rememberKey(key, t.rule); lastCorrectIdx.C = ciC; } return q; }
     }
     const rows = [0,1,2].map(() => { const a = randInt(2, 16), b = randInt(2, 14); return [a, b, a + b]; });
-    const cAns = rows[2][2], cOpts = [cAns - 2, cAns - 1, cAns, cAns + 1, cAns + 2];
+    const cAns = rows[2][2], cOpts = shuffle([cAns - 2, cAns - 1, cAns, cAns + 1, cAns + 2]);
     let cHtml = `<div class="matrix-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">`;
     for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) cHtml += (r === 2 && c === 2) ? `<div class="matrix-cell missing" id="matrix-missing-cell">?</div>` : `<div class="matrix-cell">${rows[r][c]}</div>`;
     cHtml += `</div>`;
     const cKey = `C:ra:${rows.map(x=>x.join(',')).join('|')}`;
     if (!skip) rememberKey(cKey, 'ra');
-    return { mode: 'C', key: cKey, html: cHtml, answer: cAns, options: cOpts, optionLabels: cOpts.map(formatID), correctIndex: 2, explain: `Baris: A+B=C → <b>${cAns}</b>` };
+    return { mode: 'C', key: cKey, html: cHtml, answer: cAns, options: cOpts, optionLabels: cOpts.map(formatID), correctIndex: cOpts.indexOf(cAns), explain: `Baris: A+B=C → <b>${cAns}</b>` };
   }
 
   function validateQuestion(q) {
@@ -5962,17 +6031,91 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     }
 
     const prevNode = run.map.currentNode;
+    if (!Array.isArray(run.map.plannedRoute)) run.map.plannedRoute = [];
+    const plan = run.map.plannedRoute;
+    const planMode = !!run.map.planningMode;
+    const planIds = new Set(plan.map(p => p ? p.id : ''));
+    const nextPlanFloor = run.map.floorIdx + plan.length;
+    const lastPlanned = plan.length > 0 ? plan[plan.length - 1] : prevNode;
     const allowedSet = new Set(prevNode ? prevNode.next : [0, 1, 2]);
+    const planAllowedSet = new Set(lastPlanned ? lastPlanned.next : [0, 1, 2]);
+    const isPlanComplete = nextPlanFloor >= totalF;
+
+    const rBar = document.getElementById('map-route-bar');
+    if (rBar) {
+      if (planMode) {
+        const rem = Math.max(0, totalF - nextPlanFloor);
+        rBar.innerHTML = isPlanComplete
+          ? `<span>✅ Jalur penuh siap! <b>${plan.length} lantai → BOSS</b></span>
+             <button class="btn btn-sm btn-emerald" id="btn-plan-start">▶️ Mulai Fokus Berhitung!</button>
+             <button class="btn btn-sm" id="btn-plan-reset">↺ Ulang</button>
+             <button class="btn btn-sm" id="btn-plan-cancel">✕ Batal</button>`
+          : `<span>🧭 Pilih node <b>L${nextPlanFloor + 1}</b> (sisa ${rem} lantai ke Boss)</span>
+             <button class="btn btn-sm btn-blue" id="btn-plan-random">🎲 Acak Sisa</button>
+             <button class="btn btn-sm" id="btn-plan-cancel">✕ Batal</button>`;
+      } else {
+        const autoTxt = run.autoRouteActive && plan.length > 0
+          ? `<span>⚡ Mode Fokus aktif (${plan.length} lantai tersisa)</span>
+             <button class="btn btn-sm" id="btn-plan-cancel">✕ Jeda Auto</button>`
+          : `<span>🧭 <b>Fokus Berhitung?</b> Pilih jalur dulu sampai Boss agar tidak terganggu saat bertarung.</span>
+             <button class="btn btn-sm btn-blue" id="btn-plan-toggle">🧭 Pilih Jalur</button>
+             <button class="btn btn-sm btn-emerald" id="btn-plan-quick">🎲 Jalur Acak → Mulai</button>`;
+        rBar.innerHTML = autoTxt;
+      }
+      const bTog = document.getElementById('btn-plan-toggle');
+      if (bTog) bTog.addEventListener('click', () => { sfxClick(); run.map.planningMode = true; run.map.plannedRoute = []; run.autoRouteActive = false; renderRunMap(); });
+      const bCan = document.getElementById('btn-plan-cancel');
+      if (bCan) bCan.addEventListener('click', () => { sfxClick(); run.map.planningMode = false; run.autoRouteActive = false; run.map.plannedRoute = []; renderRunMap(); });
+      const bRes = document.getElementById('btn-plan-reset');
+      if (bRes) bRes.addEventListener('click', () => { sfxClick(); run.map.plannedRoute = []; renderRunMap(); });
+      const fillRandomPlan = () => {
+        while (run.map.floorIdx + run.map.plannedRoute.length < totalF) {
+          const fi = run.map.floorIdx + run.map.plannedRoute.length;
+          const prev = run.map.plannedRoute.length > 0 ? run.map.plannedRoute[run.map.plannedRoute.length - 1] : run.map.currentNode;
+          const opts = prev ? prev.next : run.map.floors[fi].map((_, i) => i);
+          const pickNi = pick(opts.filter(ni => run.map.floors[fi][ni] && !run.map.floors[fi][ni].done));
+          const chosen = run.map.floors[fi][pickNi !== undefined ? pickNi : 0];
+          if (!chosen) break;
+          run.map.plannedRoute.push(chosen);
+        }
+      };
+      const bRnd = document.getElementById('btn-plan-random');
+      if (bRnd) bRnd.addEventListener('click', () => { sfxClick(); fillRandomPlan(); renderRunMap(); });
+      const bStart = document.getElementById('btn-plan-start');
+      if (bStart) bStart.addEventListener('click', () => {
+        sfxClick();
+        if (!run.map.plannedRoute.length) return;
+        run.map.planningMode = false;
+        run.autoRouteActive = true;
+        const first = run.map.plannedRoute.shift();
+        if (first) { showToast(`⚡ Fokus Berhitung: L${run.map.floorIdx + 1}/${totalF}`); enterMapNode(first); }
+      });
+      const bQuick = document.getElementById('btn-plan-quick');
+      if (bQuick) bQuick.addEventListener('click', () => {
+        sfxClick();
+        run.map.plannedRoute = [];
+        fillRandomPlan();
+        run.map.planningMode = false;
+        run.autoRouteActive = true;
+        const first = run.map.plannedRoute.shift();
+        if (first) { showToast(`⚡ Jalur acak aktif → Boss! L${run.map.floorIdx + 1}/${totalF}`); enterMapNode(first); }
+      });
+    }
 
     const floorsEl = document.getElementById('map-floors');
     floorsEl.innerHTML = run.map.floors.map((row, fi) => {
       const lbl = fi === totalF - 1 ? 'BOSS' : `L${fi + 1}`;
       const nodesHtml = row.map((n, ni) => {
         const m = NODE_META[n.type];
-        const isAvail = fi === run.map.floorIdx && !n.done && allowedSet.has(ni);
-        const cls = n.done ? 'done' : isAvail ? 'available' : (fi <= run.map.floorIdx ? 'skipped' : 'locked');
-        const subTxt = n.done ? '✓ Selesai' : (fi === run.map.floorIdx && !isAvail ? '🚫 Jalur lain' : m.sub);
-        return `<button class="map-node ${cls} type-${n.type} ${n.type === 'boss' ? 'boss-node' : ''}" id="mnode-${fi}-${ni}" data-fi="${fi}" data-ni="${ni}" ${isAvail ? '' : 'disabled'}>
+        const isPlanned = planIds.has(n.id);
+        const isAvail = planMode
+          ? (fi === nextPlanFloor && !n.done && planAllowedSet.has(ni) && !isPlanComplete)
+          : (fi === run.map.floorIdx && !n.done && allowedSet.has(ni));
+        const canUnclick = planMode && isPlanned;
+        const cls = n.done ? 'done' : isPlanned ? (canUnclick ? 'planned can-unclick' : 'planned') : isAvail ? 'available' : (fi <= run.map.floorIdx ? 'skipped' : 'locked');
+        const subTxt = n.done ? '✓ Selesai' : canUnclick ? '✕ Klik batal' : isPlanned ? '✓ Terjadwal' : (isAvail && planMode ? 'Klik pilih' : (fi === run.map.floorIdx && !isAvail && !planMode ? '🚫 Jalur lain' : m.sub));
+        const isDisabled = !(isAvail || canUnclick);
+        return `<button class="map-node ${cls} type-${n.type} ${n.type === 'boss' ? 'boss-node' : ''}" id="mnode-${fi}-${ni}" data-fi="${fi}" data-ni="${ni}" title="${canUnclick ? 'Klik untuk membatalkan pilihan dari lantai ini' : ''}" ${isDisabled ? 'disabled' : ''}>
           <span class="mn-medal">${m.icon}</span>
           <span class="mn-lbl">${m.label}</span>
           <span class="mn-sub">${subTxt}</span>
@@ -5981,11 +6124,39 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       return `<div class="map-floor-row" id="mfloor-${fi}"><div class="map-floor-lbl">${lbl}</div><div class="map-nodes-wrap">${nodesHtml}</div></div>`;
     }).join('');
 
+    floorsEl.querySelectorAll('.map-node.planned.can-unclick').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxClick();
+        const fi = Number(btn.dataset.fi);
+        const cutIdx = fi - run.map.floorIdx;
+        if (cutIdx >= 0 && cutIdx < run.map.plannedRoute.length) {
+          const removed = run.map.plannedRoute.length - cutIdx;
+          run.map.plannedRoute = run.map.plannedRoute.slice(0, cutIdx);
+          showToast(removed > 1 ? `↩️ Jalur dari L${fi + 1} dibatalkan (${removed} lantai)` : `↩️ Pilihan L${fi + 1} dibatalkan`);
+          renderRunMap();
+          requestAnimationFrame(() => {
+            const row = document.getElementById(`mfloor-${fi}`);
+            if (row && row.scrollIntoView) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        }
+      });
+    });
+
     floorsEl.querySelectorAll('.map-node.available').forEach(btn => {
       btn.addEventListener('click', () => {
         sfxClick();
         const fi = Number(btn.dataset.fi), ni = Number(btn.dataset.ni);
-        enterMapNode(run.map.floors[fi][ni]);
+        const chosen = run.map.floors[fi][ni];
+        if (run.map.planningMode) {
+          run.map.plannedRoute.push(chosen);
+          renderRunMap();
+          requestAnimationFrame(() => {
+            const nextRow = document.getElementById(`mfloor-${Math.min(run.map.floorIdx + run.map.plannedRoute.length, totalF - 1)}`);
+            if (nextRow && nextRow.scrollIntoView) nextRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        } else {
+          enterMapNode(chosen);
+        }
       });
     });
 
@@ -6017,6 +6188,14 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     const paths = [];
     const prevNode = run.map.currentNode;
     const taken = new Set(run.map.pathTaken || []);
+    const plannedEdgeSet = new Set();
+    if (Array.isArray(run.map.plannedRoute) && run.map.plannedRoute.length > 0) {
+      let pPrev = prevNode;
+      for (const pn of run.map.plannedRoute) {
+        if (pPrev && pn) plannedEdgeSet.add(`${pPrev.id}->${pn.id}`);
+        pPrev = pn;
+      }
+    }
     const allowedSet = new Set(prevNode ? prevNode.next : [0, 1, 2]);
     // Compute upcoming reachable edges (1+ floors ahead from currently available choices)
     const futureEdges = new Set();
@@ -6051,9 +6230,10 @@ body.reduce-motion .wheel-ring { transition: none !important; }
           const edgeKey = `${n.id}->f${fi + 1}_${nj}`;
           const isActive = prevNode && prevNode.fi === n.fi && prevNode.ni === n.ni;
           const isTaken = taken.has(edgeKey);
-          const isFuture = !isTaken && !isActive && futureEdges.has(edgeKey);
-          const cls = isTaken ? 'map-edge taken-edge' : isActive ? 'map-edge active-edge' : isFuture ? 'map-edge future-edge' : 'map-edge';
-          const mkId = isTaken ? 'arr-ok' : isActive ? 'arr-act' : isFuture ? 'arr-fut' : 'arr-dim';
+          const isPlanEdge = !isTaken && plannedEdgeSet.has(edgeKey);
+          const isFuture = !isTaken && !isPlanEdge && !isActive && futureEdges.has(edgeKey);
+          const cls = isTaken ? 'map-edge taken-edge' : isPlanEdge ? 'map-edge planned-edge' : isActive ? 'map-edge active-edge' : isFuture ? 'map-edge future-edge' : 'map-edge';
+          const mkId = isTaken ? 'arr-ok' : isPlanEdge ? 'arr-fut' : isActive ? 'arr-act' : isFuture ? 'arr-fut' : 'arr-dim';
           paths.push(`<path class="${cls}" marker-end="url(#${mkId})" d="M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${cy.toFixed(1)}, ${x2.toFixed(1)} ${cy.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`);
         }
       }
@@ -6072,9 +6252,22 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       const nextLv = run.map.realmLv + 1;
       progress.highestBossNode = Math.max(progress.highestBossNode, nextLv);
       run.map = generateRealmMap(nextLv, run.mode);
+      run.autoRouteActive = false;
       showToast(`🌌 Masuk ${getRealm(nextLv).name} (Realm ${nextLv})!`);
+      saveProgress(); renderRunMap(); switchView('view-map');
+      return;
     }
-    saveProgress(); renderRunMap(); switchView('view-map');
+    saveProgress();
+    if (run.autoRouteActive && Array.isArray(run.map.plannedRoute) && run.map.plannedRoute.length > 0 && run.playerHp > 0) {
+      const nextNode = run.map.plannedRoute.shift();
+      if (nextNode && !nextNode.done) {
+        const nm = NODE_META[nextNode.type] || { icon: '⚔️', label: 'Node' };
+        showToast(`⚡ Lanjut otomatis: L${run.map.floorIdx + 1}/${run.map.floors.length} · ${nm.icon} ${nm.label}`);
+        enterMapNode(nextNode);
+        return;
+      }
+    }
+    renderRunMap(); switchView('view-map');
   }
 
   function enterMapNode(node) {
@@ -7236,9 +7429,18 @@ body.reduce-motion .wheel-ring { transition: none !important; }
             <div class="tut-ex"><span class="tut-ex-tag">4 · Perkalian 2×2</span><br><b>23 × 14</b> = (23×10) + (23×4)<br>= 230 + 92 = <b>322</b></div>
           </div>
         </div>
+        <div class="tut-sec info">
+          <div class="tut-h">🧩 Panduan Pemula Perkalian 2×2 Digit (Anti-Bingung)</div>
+          <div class="tut-ex-grid">
+            <div class="tut-ex"><span class="tut-ex-tag">Metode Kotak 4 Bagian</span><br><b>27 × 34</b><br>• 20×30 = <b>600</b> | 20×4 = <b>80</b><br>• 7×30 = <b>210</b> | 7×4 = <b>28</b><br>Jumlah: 600+210+80+28 = <b>918</b></div>
+            <div class="tut-ex"><span class="tut-ex-tag">Trik Cepat ×11</span><br><b>34 × 11</b><br>Jumlahkan 3+4 = <b>7</b>, sisipkan di tengah!<br>Hasil = <b>374</b> (bila ≥10, simpan 1 ke depan).</div>
+            <div class="tut-ex"><span class="tut-ex-tag">Trik ×5 &amp; ×25</span><br><b>48 × 25</b> = (48÷4) × 100 = <b>1.200</b><br><b>36 × 5</b> = (36÷2) × 10 = <b>180</b></div>
+            <div class="tut-ex"><span class="tut-ex-tag">Kuadrat Akhiran 5</span><br><b>35²</b> → (3×4) diikuti <b>25</b> = <b>1.225</b><br><b>65²</b> → (6×7) diikuti <b>25</b> = <b>4.225</b></div>
+          </div>
+        </div>
         <div class="tut-sec warn">
           <div class="tut-h">⚠️ Hati-hati Jebakan Opsi Mode A!</div>
-          <div class="tut-p">Pada soal <b>1×2</b> dan <b>2×2</b>, semua opsi pengecoh dibuat memiliki <b>digit terakhir yang sama</b> (selisih ±10, ±20, ±30, ±100, atau tukar angka puluhan-ratusan). Jadi jangan hanya mengandalkan angka belakang—wajib hitung perkiraan puluhannya dengan rapi.</div>
+          <div class="tut-p">Jebakan Mode A sekarang <b>bervariasi dan acak posisi</b> (salah simpan puluhan, meleset satu faktor <code>(a±1)×b</code>, geser searah, atau tukar digit ratusan-puluhan). Jangan menebak posisi tengah atau digit belakang saja!</div>
         </div>
         <div class="tut-quiz-card" data-q="a1">
           <div class="tut-quiz-q">Latihan 1 (1×2): 36 × 7 = ?</div>
@@ -7260,10 +7462,21 @@ body.reduce-motion .wheel-ring { transition: none !important; }
           </div>
           <div class="tut-quiz-msg" id="tut-msg-a2"></div>
         </div>
+        <div class="tut-quiz-card" data-q="a3">
+          <div class="tut-quiz-q">Latihan 3 (Metode Kotak 2×2): 26 × 28 = ?</div>
+          <div class="pill-row">
+            <button class="btn btn-sm" data-q="a3" data-ans="702">702</button>
+            <button class="btn btn-sm" data-q="a3" data-ans="728">728</button>
+            <button class="btn btn-sm" data-q="a3" data-ans="738">738</button>
+            <button class="btn btn-sm" data-q="a3" data-ans="754">754</button>
+          </div>
+          <div class="tut-quiz-msg" id="tut-msg-a3"></div>
+        </div>
       </div>`;
       bindTutMulti({
-        a1: { ans: 252, ok: 'Tepat! (30×7) + (6×7) = 210 + 42 = 252. Perhatikan semua opsi berakhir 2!' },
-        a2: { ans: 464, ok: 'Mantap! (30×16) − 16 = 480 − 16 = 464. Jauh lebih cepat daripada bersusun.' }
+        a1: { ans: 252, ok: 'Tepat! (30×7) + (6×7) = 210 + 42 = 252. Jangan terkecoh digit belakang yang sama!' },
+        a2: { ans: 464, ok: 'Mantap! (30×16) − 16 = 480 − 16 = 464. Jauh lebih cepat daripada bersusun.' },
+        a3: { ans: 728, ok: 'Keren! Metode kotak: (20×20)+(20×8)+(6×20)+(6×8) = 400+160+120+48 = 728!' }
       });
     } else if (tab === 'B') {
       box.innerHTML = `<div class="panel tut-stack">
@@ -7290,6 +7503,8 @@ body.reduce-motion .wheel-ring { transition: none !important; }
               <tr><td>${fracHTML(4,3,true)} / ${fracHTML(2,3,true)}</td><td>≈ 1,33 / ≈ 0,67</td><td>Tambah atau kurangi sepertiga bagian</td></tr>
               <tr><td>${fracHTML(6,5,true)} / ${fracHTML(7,5,true)}</td><td>1,20 / 1,40</td><td>Tambah 20% atau 40% dari angka utama</td></tr>
               <tr><td>${fracHTML(3,2,true)} / ${fracHTML(5,2,true)}</td><td>1,50 / 2,50</td><td>Angka + setengahnya (atau ×2 + setengah)</td></tr>
+              <tr><td>${fracHTML(1,8,true)} / ${fracHTML(3,8,true)}</td><td>0,125 / 0,375</td><td>Bagi 2 tiga kali (12,5% lalu ×3)</td></tr>
+              <tr><td>${fracHTML(1,6,true)} / ${fracHTML(5,6,true)}</td><td>≈ 0,167 / ≈ 0,833</td><td>Sepertiga dibagi dua (≈16,7% / ≈83,3%)</td></tr>
             </tbody>
           </table>
         </div>
@@ -7350,6 +7565,18 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     } else {
       box.innerHTML = `<div class="panel tut-stack">
         <h3>🔢 Masterclass Matrix Pattern (Termasuk Angka Negatif)</h3>
+        <div class="tut-sec">
+          <div class="tut-h">🗺️ Peta Cepat Pola Matrix (Untuk Pemula)</div>
+          <table class="tut-mini-table">
+            <thead><tr><th>Ciri Angka di Tabel</th><th>Curigai Pola Ini</th><th>Contoh</th></tr></thead>
+            <tbody>
+              <tr><td>Naik/turun kecil &amp; wajar</td><td>A+B, A−B, selisih tetap</td><td>4, 7, 11 (+A+B)</td></tr>
+              <tr><td>Naik sedang (2×–3×)</td><td>A×B, 2A−B, (A+B)×k</td><td>3, 5, 16 ((A+B)×2)</td></tr>
+              <tr><td>Melompat sangat besar</td><td>A²±B, A²+B², A³+B</td><td>4, 3, 19 (4²+3)</td></tr>
+              <tr><td>Muncul tanda minus (−)</td><td>Pengurangan, kali tanda, turun lewat 0</td><td>−3, 5, −15 (−3×5)</td></tr>
+            </tbody>
+          </table>
+        </div>
         <div class="tut-sec info">
           <div class="tut-h">🧭 Urutan Pemindaian Pola (Agar Tidak Panik)</div>
           <ol class="tut-steps">
