@@ -82,6 +82,10 @@ const MATERIAL_KEYS = {
     'tiu_kd_scratch',
   ],
   'materi/tiu/mental_math_adventure.html': ['mental_math_adventure_v6'],
+  'materi/tiu/visual_novel_misteri_logika_apin_the_detective.html': [
+    'vn_misteri_logika_v6',
+    'vn_font_scale_v24',
+  ],
 };
 
 const ALL_TRACKED_KEYS = [
@@ -93,6 +97,8 @@ const ALL_TRACKED_KEYS = [
   'twk_mastery_v3',
   'twk_b7_quiz_v64',
   'tkp_mastery_v2_state',
+  'vn_misteri_logika_v6',
+  'vn_font_scale_v24',
 ];
 
 // 1) Homepage
@@ -230,6 +236,7 @@ const ALL_TRACKED_KEYS = [
     'tiu_kecukupan_data',
     'fondasi_numerik',
     'mental_math_adventure',
+    'visual_novel_misteri_logika',
     'kuasai_twk',
     'kuasai_tkp',
   ];
@@ -294,6 +301,7 @@ const ALL_TRACKED_KEYS = [
       'fondasi_numerik.html',
       'tiu_kecukupan_data_v4_0_kurikulum_lengkap_20_paket_bank_soal_400_soal.html',
       'mental_math_adventure.html',
+      'visual_novel_misteri_logika_apin_the_detective.html',
     ];
     const missingCards = mustHave.filter((h) => !cardHrefs.includes(h));
     if (missingCards.length) {

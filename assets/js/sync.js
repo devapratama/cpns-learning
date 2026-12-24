@@ -35,7 +35,9 @@
     "tiu_kd_scratch",
     "twk_mastery_v3",
     "twk_b7_quiz_v64",
-    "tkp_mastery_v2_state"
+    "tkp_mastery_v2_state",
+    "vn_misteri_logika_v6",
+    "vn_font_scale_v24"
   ];
 
   var POLL_MS = 700;
@@ -123,6 +125,9 @@
     }
     if (p.indexOf("fondasi_numerik") !== -1) return ["numerik_foundation_v1"];
     if (p.indexOf("mental_math_adventure") !== -1) return ["mental_math_adventure_v6"];
+    if (p.indexOf("visual_novel_misteri_logika") !== -1) {
+      return ["vn_misteri_logika_v6", "vn_font_scale_v24"];
+    }
     if (p.indexOf("kuasai_twk") !== -1) return ["twk_mastery_v3", "twk_b7_quiz_v64"];
     if (p.indexOf("kuasai_tkp") !== -1) return ["tkp_mastery_v2_state"];
     return TRACKED_KEYS.slice();
