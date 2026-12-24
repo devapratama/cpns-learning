@@ -3979,6 +3979,50 @@ body.reduce-motion .wheel-ring { transition: none !important; }
 </style>
 </head>
 <body>
+<style id="app-loader-style">
+  #app-loader {
+    position: fixed; inset: 0; z-index: 99999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: radial-gradient(circle at 50% 42%, #1e293b 0%, #0b1120 55%, #050811 100%);
+    color: #f8fafc; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    padding: 24px; text-align: center;
+  }
+  #app-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .al-crest {
+    width: 78px; height: 78px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 2rem;
+    background: radial-gradient(circle, rgba(251,191,36,0.22), rgba(15,23,42,0.9));
+    border: 2px solid rgba(251,191,36,0.75);
+    box-shadow: 0 0 28px rgba(251,191,36,0.28), inset 0 0 14px rgba(251,191,36,0.18);
+    animation: alPulse 1.5s ease-in-out infinite;
+  }
+  .al-title {
+    font-size: 1.32rem; font-weight: 900; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #fde68a, #f59e0b, #fef3c7);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .al-sub { font-size: 0.85rem; color: #94a3b8; letter-spacing: 0.02em; }
+  .al-bar {
+    width: min(260px, 78vw); height: 7px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(251,191,36,0.28);
+    overflow: hidden; position: relative;
+  }
+  .al-bar::after {
+    content: ""; position: absolute; inset: 0; width: 42%; border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #f59e0b, #fde68a, transparent);
+    animation: alSlide 1.15s ease-in-out infinite;
+  }
+  @keyframes alPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  @keyframes alSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+</style>
+<div id="app-loader" role="status" aria-live="polite">
+  <div class="al-crest">⚔️</div>
+  <div class="al-title">Mental Math Adventure</div>
+  <div class="al-bar"></div>
+  <div class="al-sub">Menyiapkan 16 Realm &amp; Arena TIU CPNS...</div>
+</div>
 <div class="app">
   <div style="display:flex;justify-content:flex-start;">
     <a href="../../index.html" aria-label="Kembali ke beranda CPNS Learning" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--accent);font-size:0.8rem;font-weight:700;text-decoration:none;line-height:1.2;white-space:nowrap;">&larr; Beranda</a>
@@ -4210,6 +4254,7 @@ body.reduce-motion .wheel-ring { transition: none !important; }
         <div class="stat-tile gold"><div class="val" id="res-gold">+0</div><div class="lbl">🪙 Gold</div></div>
         <div class="stat-tile gem"><div class="val" id="res-xp">+0</div><div class="lbl">XP</div></div>
       </div>
+      <div id="res-speed-bonus" style="display:none;margin:2px 0 10px;padding:8px 10px;border-radius:10px;background:rgba(251,191,36,0.10);border:1px solid rgba(251,191,36,0.38);font-size:0.82rem;color:#fde68a;line-height:1.45;"></div>
       <div id="res-drops" style="font-size:0.82rem;color:#cbd5e1;margin-bottom:10px;line-height:1.5;"></div>
       <div class="menu-actions">
         <button id="btn-retry" class="btn btn-primary btn-lg">↺ Run Baru</button>
@@ -5428,12 +5473,17 @@ body.reduce-motion .wheel-ring { transition: none !important; }
   const runUsedKeys = new Set();
   let lastRuleTag = { A: '', B: '', C: '' };
   function isKeyRecent(k) { return runUsedKeys.has(k) || recentKeys.includes(k); }
+  function isKeyBlocked(k, attempt, strictLimit = 24) {
+    if (attempt < strictLimit) return runUsedKeys.has(k) || recentKeys.includes(k);
+    if (attempt < strictLimit + 20) return recentKeys.slice(-4).includes(k);
+    return recentKeys.length > 0 && recentKeys[recentKeys.length - 1] === k;
+  }
   function rememberKey(k, ruleTag = '') {
     runUsedKeys.add(k);
-    if (!recentKeys.includes(k)) {
-      recentKeys.push(k);
-      if (recentKeys.length > 140) recentKeys.shift();
-    }
+    const existing = recentKeys.indexOf(k);
+    if (existing !== -1) recentKeys.splice(existing, 1);
+    recentKeys.push(k);
+    if (recentKeys.length > 40) recentKeys.shift();
     if (ruleTag) {
       const m = k[0];
       if (m === 'A' || m === 'B' || m === 'C') lastRuleTag[m] = ruleTag;
@@ -5450,7 +5500,7 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       else if (ad === '1x2') { const x = randInt(2 + (df >= 2 ? 1 : 0), 9), y = randInt(11, clamp(34 + df * 20 + sc * 3, 28, 99)); if (Math.random() < 0.5) { a = x; b = y; } else { a = y; b = x; } }
       else { const lo = clamp(11 + df * 4 + Math.floor(sc / 3), 11, 45), hi = clamp(28 + df * 22 + sc * 4, 24, 99); a = randInt(lo, hi); b = randInt(lo, hi); }
       const ans = a * b, key = `A:${Math.min(a,b)}x${Math.max(a,b)}`;
-      if (!skip && isKeyRecent(key)) continue;
+      if (!skip && isKeyBlocked(key, i, 24)) continue;
       // Prioritized deceptive traps: carry/tens errors preserve exact last digit!
       const tier1 = ad === '1x1'
         ? [ans+10, ans-10, (a+1)*b, (a-1)*b, a*(b+1), a*(b-1)]
@@ -5476,8 +5526,22 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       const q = { mode: 'A', subDigit: ad, key, html: `<div class="q-expr">${a} × ${b} = ?</div>`, answer: ans, options, optionLabels: options.map(formatID), correctIndex: options.indexOf(ans), explain: `${a} × ${b} = <b>${formatID(ans)}</b>` };
       if (validateQuestion(q)) { if (!skip) rememberKey(key, ad); return q; }
     }
-    const opts = shuffle([48, 38, 56, 46]);
-    return { mode: 'A', subDigit: '1x1', key: 'A:fallback', html: `<div class="q-expr">6 × 8 = ?</div>`, answer: 48, options: opts, optionLabels: opts.map(formatID), correctIndex: opts.indexOf(48), explain: '6 × 8 = <b>48</b>' };
+    const adFb = digitType === 'random' ? pick(['1x1', '1x2', '2x2']) : digitType;
+    let fa, fb;
+    if (adFb === '1x1') { fa = randInt(2, 9); fb = randInt(2, 9); }
+    else if (adFb === '1x2') { fa = randInt(2, 9); fb = randInt(11, 49); }
+    else { fa = randInt(11, 35); fb = randInt(11, 35); }
+    const fAns = fa * fb, fKey = `A:${Math.min(fa,fb)}x${Math.max(fa,fb)}`;
+    const fSet = new Set([fAns]);
+    for (const d of shuffle([10, -10, fa, -fa, fb, -fb, 2, -2, 1, -1, 20, -20])) {
+      if (fSet.size >= 4) break;
+      const v = fAns + d;
+      if (Number.isInteger(v) && v > 0 && v < MAX_SAFE_INT && !fSet.has(v)) fSet.add(v);
+    }
+    let fOff = 3; while (fSet.size < 4) { if (!fSet.has(fAns + fOff)) fSet.add(fAns + fOff); fOff++; }
+    const fOpts = Array.from(fSet).sort((x, y) => x - y);
+    if (!skip) rememberKey(fKey, adFb);
+    return { mode: 'A', subDigit: adFb, key: fKey, html: `<div class="q-expr">${fa} × ${fb} = ?</div>`, answer: fAns, options: fOpts, optionLabels: fOpts.map(formatID), correctIndex: fOpts.indexOf(fAns), explain: `${fa} × ${fb} = <b>${formatID(fAns)}</b>` };
   }
 
   function generateModeB(diffId = 'easy', bossLevel = 1, skip = false) {
@@ -5502,13 +5566,22 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       const sd = diffs.slice().sort((x, y) => x - y);
       if (sd[1] - sd[0] < minGapByDiff) continue;
       const ci = diffs.indexOf(minD), ans = options[ci], key = `B:${a}:${b}:${c}:${fmt}`;
-      if (!skip && isKeyRecent(key)) continue;
+      if (!skip && isKeyBlocked(key, i, 35)) continue;
       const html = fmt === 0 ? `<div class="q-expr">${a} × ${fracHTML(b, c)}</div>` : fmt === 1 ? `<div class="q-expr">${fracHTML(b, c)} × ${a}</div>` : `<div class="q-expr">${fracHTML(`${a} × ${b}`, c)}</div>`;
       const q = { mode: 'B', key, html, exact, answer: ans, options, optionLabels: options.map(formatID), correctIndex: ci, explain: `Eksak ${exact.toFixed(1).replace('.',',')} → terdekat <b>${formatID(ans)}</b>` };
       if (validateQuestion(q)) { if (!skip) rememberKey(key, String(fmt)); return q; }
     }
-    const opts = [500, 550, 600, 650, 700];
-    return { mode: 'B', key: 'B:fallback', html: `<div class="q-expr">400 × ${fracHTML(30, 20)}</div>`, exact: 600, answer: 600, options: opts, optionLabels: opts.map(formatID), correctIndex: 2, explain: '≈ <b>600</b>' };
+    const fbA = pick([200, 300, 400, 500, 600]), fbC = pick([10, 20, 25, 40, 50]);
+    const fbB = fbC + pick([-4, 4, 6, 10, 12]);
+    const fbEx = (fbA * fbB) / fbC, fbStep = 50;
+    const fbCenter = Math.round(fbEx / fbStep) * fbStep;
+    const fbStart = Math.max(50, fbCenter - 2 * fbStep);
+    const fbOpts = [0,1,2,3,4].map(k => fbStart + k * fbStep);
+    const fbDiffs = fbOpts.map(o => Math.abs(o - fbEx));
+    const fbCi = fbDiffs.indexOf(Math.min(...fbDiffs)), fbAns = fbOpts[fbCi];
+    const fbKey = `B:${fbA}:${fbB}:${fbC}:0`;
+    if (!skip) rememberKey(fbKey, '0');
+    return { mode: 'B', key: fbKey, html: `<div class="q-expr">${fbA} × ${fracHTML(fbB, fbC)}</div>`, exact: fbEx, answer: fbAns, options: fbOpts, optionLabels: fbOpts.map(formatID), correctIndex: fbCi, explain: `Eksak ${fbEx.toFixed(1).replace('.',',')} → terdekat <b>${formatID(fbAns)}</b>` };
   }
 
   function generateModeC(diffId = 'easy', bossLevel = 1, skip = false) {
@@ -5581,7 +5654,7 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       const ans = t.g[t.mr][t.mc];
       if (!Number.isInteger(ans) || ans < -9999 || ans > 9999 || hasAlt(t)) continue;
       const key = `C:${t.rule}:${t.g.map(x=>x.join(',')).join('|')}`;
-      if (!skip && isKeyRecent(key)) continue;
+      if (!skip && isKeyBlocked(key, i, 35)) continue;
       if (!skip && i < 28 && lastRuleTag.C && t.rule === lastRuleTag.C) continue;
       const baseAbs = Math.abs(ans);
       const hasNeg = t.g.some(row => row.some(v => v < 0));
@@ -5607,8 +5680,14 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       const q = { mode: 'C', key, html: gh, answer: ans, options, optionLabels: options.map(fmtC), correctIndex: options.indexOf(ans), explain: t.ex(t.g) };
       if (validateQuestion(q)) { if (!skip) rememberKey(key, t.rule); return q; }
     }
-    const opts = shuffle([15,13,17,14,16]);
-    return { mode: 'C', key: 'C:fallback', html: `<div class="matrix-grid" style="grid-template-columns:repeat(3,1fr);"><div class="matrix-cell">2</div><div class="matrix-cell">3</div><div class="matrix-cell">5</div><div class="matrix-cell">4</div><div class="matrix-cell">6</div><div class="matrix-cell">10</div><div class="matrix-cell">7</div><div class="matrix-cell">8</div><div class="matrix-cell missing" id="matrix-missing-cell">?</div></div>`, answer: 15, options: opts, optionLabels: opts.map(formatID), correctIndex: opts.indexOf(15), explain: '7+8 = <b>15</b>' };
+    const rows = [0,1,2].map(() => { const a = randInt(2, 16), b = randInt(2, 14); return [a, b, a + b]; });
+    const cAns = rows[2][2], cOpts = [cAns - 2, cAns - 1, cAns, cAns + 1, cAns + 2];
+    let cHtml = `<div class="matrix-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">`;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) cHtml += (r === 2 && c === 2) ? `<div class="matrix-cell missing" id="matrix-missing-cell">?</div>` : `<div class="matrix-cell">${rows[r][c]}</div>`;
+    cHtml += `</div>`;
+    const cKey = `C:ra:${rows.map(x=>x.join(',')).join('|')}`;
+    if (!skip) rememberKey(cKey, 'ra');
+    return { mode: 'C', key: cKey, html: cHtml, answer: cAns, options: cOpts, optionLabels: cOpts.map(formatID), correctIndex: 2, explain: `Baris: A+B=C → <b>${cAns}</b>` };
   }
 
   function validateQuestion(q) {
@@ -5786,7 +5865,7 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       char, diff, mode: progress.selectedMode, digit: progress.selectedDigit,
       playerMaxHp: maxHp, playerHp: maxHp,
       score: 0, xpEarned: 0, goldEarned: 0, drops: {},
-      answered: 0, correct: 0, maxCombo: 0, bossesDefeated: 0, newUnlocks: [],
+      answered: 0, correct: 0, maxCombo: 0, bossesDefeated: 0, newUnlocks: [], totalTimeRatio: 0, timedCount: 0,
       buffs: { dmgPct: 0, dropPct: 0, time: 0, shield: 0, critPct: 0, extraSlow: 0, xp2x: 0, bossWeak: 0 },
       map: generateRealmMap(1, progress.selectedMode),
     };
@@ -6190,6 +6269,9 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     if (!battle || !battle.active || battle.locked) return;
     clearTimers(); battle.locked = true; battle.answered++; run.answered++;
     const q = battle.currentQ, isTimeout = idx === -1, isCorrect = !isTimeout && idx === q.correctIndex;
+    const rawTimeRatio = (!isTimeout && battle.maxQTime > 0) ? clamp(battle.timeLeft / battle.maxQTime, 0, 1) : 0;
+    run.timedCount = (run.timedCount || 0) + 1;
+    run.totalTimeRatio = (run.totalTimeRatio || 0) + (isCorrect ? rawTimeRatio : 0);
     progress.modeStats[q.mode].answered++;
     if (battle.mode === 'M') progress.modeStats.M.answered++;
 
@@ -6397,11 +6479,52 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     }
   }
 
+  function getSpeedBonusTier(avgLeftPct) {
+    if (avgLeftPct >= 80) return { pct: 60, label: '⚡ Kilat Dewa' };
+    if (avgLeftPct >= 70) return { pct: 45, label: '⚡ Super Cepat' };
+    if (avgLeftPct >= 60) return { pct: 30, label: '🔥 Sangat Cepat' };
+    if (avgLeftPct >= 50) return { pct: 20, label: '🚀 Cepat' };
+    if (avgLeftPct >= 40) return { pct: 12, label: '✨ Sigap' };
+    if (avgLeftPct >= 30) return { pct: 5,  label: '👍 Tepat Waktu' };
+    return { pct: 0, label: '' };
+  }
+
   function finishRun() {
     clearTimers(); if (battle) battle.active = false; if (!run) return;
+    const acc = run.answered > 0 ? Math.round((run.correct / run.answered) * 100) : 0;
+    const avgLeftPct = run.timedCount > 0 ? Math.round((run.totalTimeRatio / run.timedCount) * 100) : 0;
+    const spdTier = getSpeedBonusTier(avgLeftPct);
+    const perfectPct = (acc === 100 && run.answered >= 1) ? 25 : 0;
+    const totalBonusPct = spdTier.pct + perfectPct;
+    let extraGold = 0, extraXp = 0;
+    if (totalBonusPct > 0) {
+      if (run.goldEarned > 0) {
+        extraGold = Math.max(1, Math.round(run.goldEarned * totalBonusPct / 100));
+        run.goldEarned += extraGold;
+        progress.gold += extraGold;
+      }
+      if (run.xpEarned > 0) {
+        extraXp = Math.max(1, Math.round(run.xpEarned * totalBonusPct / 100));
+        run.xpEarned += extraXp;
+        progress.xp += extraXp;
+      }
+    }
     if (run.score > progress.highScore) progress.highScore = run.score;
     checkAchievements(); saveProgress();
-    const acc = run.answered > 0 ? Math.round((run.correct / run.answered) * 100) : 0;
+    const sbEl = document.getElementById('res-speed-bonus');
+    if (sbEl) {
+      const tags = [];
+      if (spdTier.pct > 0) tags.push(`${spdTier.label} +${spdTier.pct}% (sisa waktu rata-rata ${avgLeftPct}%)`);
+      else if (run.timedCount > 0) tags.push(`Rata-rata sisa waktu: ${avgLeftPct}%`);
+      if (perfectPct > 0) tags.push(`👑 Tanpa Salah +${perfectPct}%`);
+      const extraTxt = (extraGold > 0 || extraXp > 0) ? ` → Bonus <b>+${extraGold}🪙</b> · <b>+${formatID(extraXp)} XP</b>` : '';
+      if (tags.length > 0) {
+        sbEl.innerHTML = tags.join(' · ') + extraTxt;
+        sbEl.style.display = 'block';
+      } else {
+        sbEl.style.display = 'none';
+      }
+    }
     document.getElementById('res-emoji').textContent = run.bossesDefeated > 0 ? '🏆' : '⚔️';
     document.getElementById('res-title').textContent = run.bossesDefeated > 0 ? 'Run Selesai!' : 'Tumbang... Coba Lagi!';
     document.getElementById('res-sub').textContent = `${run.char.name} · ${run.mode === 'M' ? 'Mode Campur' : 'Mode ' + run.mode} · ${run.diff.label} · Realm ${run.map.realmLv}`;
@@ -8638,6 +8761,29 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       <div style="font-size:0.78rem;color:#86efac;font-weight:800;" id="cz-gold"></div>
     </div>
   </div>
+
+  <script>
+    (function () {
+      var done = false;
+      function hideLoader() {
+        if (done) return;
+        done = true;
+        var el = document.getElementById('app-loader');
+        if (!el) return;
+        el.classList.add('is-hidden');
+        setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 460);
+      }
+      function ready() {
+        requestAnimationFrame(function () { requestAnimationFrame(hideLoader); });
+      }
+      if (document.readyState === 'complete') ready();
+      else {
+        window.addEventListener('load', ready, { once: true });
+        document.addEventListener('DOMContentLoaded', function () { setTimeout(ready, 180); }, { once: true });
+      }
+      setTimeout(hideLoader, 3200);
+    })();
+  </script>
 
 <script src="../../assets/js/sync.js" defer></script>
 </body>
