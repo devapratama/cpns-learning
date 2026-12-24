@@ -4003,26 +4003,56 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     background: linear-gradient(90deg, #fde68a, #f59e0b, #fef3c7);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .al-sub { font-size: 0.85rem; color: #94a3b8; letter-spacing: 0.02em; }
+  .al-bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 7px; width: min(270px, 80vw); }
   .al-bar {
-    width: min(260px, 78vw); height: 7px; border-radius: 999px;
-    background: rgba(255,255,255,0.08); border: 1px solid rgba(251,191,36,0.28);
+    width: 100%; height: 9px; border-radius: 999px;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(251,191,36,0.34);
     overflow: hidden; position: relative;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.45);
   }
-  .al-bar::after {
-    content: ""; position: absolute; inset: 0; width: 42%; border-radius: 999px;
-    background: linear-gradient(90deg, transparent, #f59e0b, #fde68a, transparent);
-    animation: alSlide 1.15s ease-in-out infinite;
+  .al-fill {
+    height: 100%; width: 12%; border-radius: 999px;
+    background: linear-gradient(90deg, #d97706, #fbbf24, #fef08a);
+    box-shadow: 0 0 10px rgba(251,191,36,0.55);
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .al-meta {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.80rem; color: #94a3b8; letter-spacing: 0.02em;
+  }
+  #al-pct {
+    font-weight: 900; color: #fde68a; font-variant-numeric: tabular-nums;
+    font-size: 0.84rem;
   }
   @keyframes alPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-  @keyframes alSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
 </style>
 <div id="app-loader" role="status" aria-live="polite">
   <div class="al-crest">⚔️</div>
   <div class="al-title">Mental Math Adventure</div>
-  <div class="al-bar"></div>
-  <div class="al-sub">Menyiapkan 16 Realm &amp; Arena TIU CPNS...</div>
+  <div class="al-bar-wrap">
+    <div class="al-bar"><div class="al-fill" id="al-fill"></div></div>
+    <div class="al-meta">
+      <span id="al-sub">Menyiapkan antarmuka...</span>
+      <span id="al-pct">12%</span>
+    </div>
+  </div>
 </div>
+<script id="app-loader-early">
+  (function () {
+    var curPct = 12;
+    window.__setLoaderProgress = function (pct, label) {
+      var p = Math.max(curPct, Math.min(100, Math.round(pct)));
+      curPct = p;
+      var fill = document.getElementById('al-fill');
+      var num = document.getElementById('al-pct');
+      var sub = document.getElementById('al-sub');
+      if (fill) fill.style.width = p + '%';
+      if (num) num.textContent = p + '%';
+      if (sub && label) sub.textContent = label;
+    };
+    setTimeout(function () { window.__setLoaderProgress(38, 'Memuat 16 Realm & karakter...'); }, 40);
+  })();
+</script>
 <div class="app">
   <div style="display:flex;justify-content:flex-start;">
     <a href="../../index.html" aria-label="Kembali ke beranda CPNS Learning" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--accent);font-size:0.8rem;font-weight:700;text-decoration:none;line-height:1.2;white-space:nowrap;">&larr; Beranda</a>
@@ -5774,6 +5804,15 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     return Math.max(subDigit === '2x2' ? 8 : 5, +(base + char.timeMod + extra - (turnNum - 1) * diff.decayFast).toFixed(1));
   }
 
+  function calcCanonicalDefaultTime(qMode, subDigit, diff, turnNum) {
+    if (qMode === 'B' || qMode === 'C') {
+      const baseLong = diff.longTime || 100;
+      return Math.max(12, +(baseLong - (turnNum - 1) * diff.decayLong).toFixed(1));
+    }
+    const base = (MODE_A_TIMES[subDigit] || MODE_A_TIMES['random'])[diff.id] ?? 30;
+    return Math.max(subDigit === '2x2' ? 8 : 5, +(base - (turnNum - 1) * diff.decayFast).toFixed(1));
+  }
+
 
   const NODE_META = {
     kroco:    { icon: '👾', label: 'Kroco',      sub: 'Lawan cepat' },
@@ -5865,7 +5904,7 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       char, diff, mode: progress.selectedMode, digit: progress.selectedDigit,
       playerMaxHp: maxHp, playerHp: maxHp,
       score: 0, xpEarned: 0, goldEarned: 0, drops: {},
-      answered: 0, correct: 0, maxCombo: 0, bossesDefeated: 0, newUnlocks: [], totalTimeRatio: 0, timedCount: 0,
+      answered: 0, correct: 0, maxCombo: 0, bossesDefeated: 0, newUnlocks: [], totalTimeRatio: 0, timedCount: 0, usedLongerOverride: false,
       buffs: { dmgPct: 0, dropPct: 0, time: 0, shield: 0, critPct: 0, extraSlow: 0, xp2x: 0, bossWeak: 0 },
       map: generateRealmMap(1, progress.selectedMode),
     };
@@ -6226,7 +6265,9 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     const q = am === 'A' ? generateModeA(battle.digit, battle.diff.id, battle.boss.level) : am === 'B' ? generateModeB(battle.diff.id, battle.boss.level) : generateModeC(battle.diff.id, battle.boss.level);
     battle.currentQ = q;
     const qt = calcQuestionTime(q.mode, q.subDigit || 'random', battle.diff, battle.char, battle.turn);
-    battle.maxQTime = qt; battle.timeLeft = qt;
+    const canonQt = calcCanonicalDefaultTime(q.mode, q.subDigit || 'random', battle.diff, battle.turn);
+    battle.maxQTime = qt; battle.timeLeft = qt; battle.canonQTime = canonQt; battle.qStartTs = performance.now();
+    if (progress.timeOverride !== null && progress.timeOverride > canonQt && run) run.usedLongerOverride = true;
     document.getElementById('q-body').innerHTML = q.html;
     const og = document.getElementById('options-grid');
     og.classList.toggle('cols-5', q.options.length === 5);
@@ -6269,9 +6310,11 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     if (!battle || !battle.active || battle.locked) return;
     clearTimers(); battle.locked = true; battle.answered++; run.answered++;
     const q = battle.currentQ, isTimeout = idx === -1, isCorrect = !isTimeout && idx === q.correctIndex;
-    const rawTimeRatio = (!isTimeout && battle.maxQTime > 0) ? clamp(battle.timeLeft / battle.maxQTime, 0, 1) : 0;
+    const canonBase = battle.canonQTime || battle.maxQTime || 30;
+    const realElapsed = battle.qStartTs ? Math.max(0, (performance.now() - battle.qStartTs) / 1000) : Math.max(0, (battle.maxQTime || 0) - (battle.timeLeft || 0));
+    const canonLeftRatio = (!isTimeout && canonBase > 0) ? clamp((canonBase - realElapsed) / canonBase, 0, 1) : 0;
     run.timedCount = (run.timedCount || 0) + 1;
-    run.totalTimeRatio = (run.totalTimeRatio || 0) + (isCorrect ? rawTimeRatio : 0);
+    run.totalTimeRatio = (run.totalTimeRatio || 0) + (isCorrect ? canonLeftRatio : 0);
     progress.modeStats[q.mode].answered++;
     if (battle.mode === 'M') progress.modeStats.M.answered++;
 
@@ -6489,13 +6532,24 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     return { pct: 0, label: '' };
   }
 
+  function getStreakBonusTier(maxCombo) {
+    if (maxCombo >= 25) return { pct: 35, label: '🌟 Beruntun 25+' };
+    if (maxCombo >= 20) return { pct: 28, label: '👑 Beruntun 20+' };
+    if (maxCombo >= 15) return { pct: 22, label: '🔥 Beruntun 15+' };
+    if (maxCombo >= 10) return { pct: 15, label: '⚡ Beruntun 10+' };
+    if (maxCombo >= 5)  return { pct: 8,  label: '✨ Beruntun 5+' };
+    return { pct: 0, label: '' };
+  }
+
   function finishRun() {
     clearTimers(); if (battle) battle.active = false; if (!run) return;
     const acc = run.answered > 0 ? Math.round((run.correct / run.answered) * 100) : 0;
     const avgLeftPct = run.timedCount > 0 ? Math.round((run.totalTimeRatio / run.timedCount) * 100) : 0;
     const spdTier = getSpeedBonusTier(avgLeftPct);
-    const perfectPct = (acc === 100 && run.answered >= 1) ? 25 : 0;
-    const totalBonusPct = spdTier.pct + perfectPct;
+    const strkTier = getStreakBonusTier(run.maxCombo || 0);
+    const perfectPct = (acc === 100 && run.answered >= 5) ? 25 : 0;
+    const rawBonusPct = spdTier.pct + strkTier.pct + perfectPct;
+    const totalBonusPct = Math.min(100, rawBonusPct);
     let extraGold = 0, extraXp = 0;
     if (totalBonusPct > 0) {
       if (run.goldEarned > 0) {
@@ -6514,10 +6568,14 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     const sbEl = document.getElementById('res-speed-bonus');
     if (sbEl) {
       const tags = [];
-      if (spdTier.pct > 0) tags.push(`${spdTier.label} +${spdTier.pct}% (sisa waktu rata-rata ${avgLeftPct}%)`);
-      else if (run.timedCount > 0) tags.push(`Rata-rata sisa waktu: ${avgLeftPct}%`);
+      const stdNote = run.usedLongerOverride ? ' vs waktu standar' : '';
+      if (spdTier.pct > 0) tags.push(`${spdTier.label} +${spdTier.pct}% (sisa ${avgLeftPct}%${stdNote})`);
+      else if (run.timedCount > 0) tags.push(`Sisa waktu rata-rata: ${avgLeftPct}%${stdNote}`);
+      if (strkTier.pct > 0) tags.push(`${strkTier.label} +${strkTier.pct}%`);
       if (perfectPct > 0) tags.push(`👑 Tanpa Salah +${perfectPct}%`);
-      const extraTxt = (extraGold > 0 || extraXp > 0) ? ` → Bonus <b>+${extraGold}🪙</b> · <b>+${formatID(extraXp)} XP</b>` : '';
+      else if (acc === 100 && run.answered > 0 && run.answered < 5) tags.push(`👑 Tanpa Salah (min. 5 soal)`);
+      const capNote = rawBonusPct > 100 ? ` [cap +100%]` : '';
+      const extraTxt = (extraGold > 0 || extraXp > 0) ? ` → Bonus <b>+${extraGold}🪙</b> · <b>+${formatID(extraXp)} XP</b>${capNote}` : '';
       if (tags.length > 0) {
         sbEl.innerHTML = tags.join(' · ') + extraTxt;
         sbEl.style.display = 'block';
@@ -8749,6 +8807,7 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     }, progress.reducedMotion ? 80 : 3200);
   });
 
+  if (typeof window.__setLoaderProgress === 'function') window.__setLoaderProgress(78, 'Menyiapkan arena & aset...');
 })();
 </script>
   <div class="modal-backdrop" id="modal-card-zoom">
@@ -8765,21 +8824,29 @@ body.reduce-motion .wheel-ring { transition: none !important; }
   <script>
     (function () {
       var done = false;
+      function setP(p, l) { if (typeof window.__setLoaderProgress === 'function') window.__setLoaderProgress(p, l); }
       function hideLoader() {
         if (done) return;
         done = true;
+        setP(100, 'Siap bertualang!');
         var el = document.getElementById('app-loader');
         if (!el) return;
-        el.classList.add('is-hidden');
-        setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 460);
+        setTimeout(function () {
+          el.classList.add('is-hidden');
+          setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 440);
+        }, 160);
       }
       function ready() {
+        setP(88, 'Menyinkronkan save & arena...');
         requestAnimationFrame(function () { requestAnimationFrame(hideLoader); });
       }
       if (document.readyState === 'complete') ready();
       else {
         window.addEventListener('load', ready, { once: true });
-        document.addEventListener('DOMContentLoaded', function () { setTimeout(ready, 180); }, { once: true });
+        document.addEventListener('DOMContentLoaded', function () {
+          setP(72, 'Menyiapkan arena TIU CPNS...');
+          setTimeout(ready, 140);
+        }, { once: true });
       }
       setTimeout(hideLoader, 3200);
     })();
