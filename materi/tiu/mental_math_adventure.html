@@ -4090,7 +4090,6 @@ body.reduce-motion .wheel-ring { transition: none !important; }
   <div style="display:flex;justify-content:flex-start;">
     <a href="../../index.html" aria-label="Kembali ke beranda CPNS Learning" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--accent);font-size:0.8rem;font-weight:700;text-decoration:none;line-height:1.2;white-space:nowrap;">&larr; Beranda</a>
   </div>
-
   <!-- START SCREEN -->
   <section id="view-start" class="view active">
     <div class="start-stage" id="start-stage">
@@ -4366,6 +4365,24 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       </div>
       <div class="test-output" id="test-output"></div>
     </div>
+    <div class="modal-row" id="debug-settings-row" style="flex-direction:column;align-items:stretch;gap:8px;border:1px solid rgba(56,189,248,0.32);background:rgba(14,165,233,0.08);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <div style="font-weight:800;color:#7dd3fc;">🛠️ Mode Debug</div>
+          <div style="font-size:0.73rem;color:#cbd5e1;" id="debug-status-txt">Terkunci · tidak memengaruhi save asli.</div>
+        </div>
+        <span id="debug-active-pill" style="display:none;font-size:0.68rem;font-weight:900;padding:2px 8px;border-radius:999px;background:#0284c7;color:#f0f9ff;border:1px solid #7dd3fc;">AKTIF · SAVE AMAN</span>
+      </div>
+      <div id="debug-lock-box" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <input id="debug-code-input" type="password" autocomplete="off" placeholder="Masukkan kode rahasia..." style="flex:1;min-width:140px;padding:6px 10px;border-radius:8px;border:1px solid rgba(148,163,184,0.35);background:rgba(15,23,42,0.85);color:#f8fafc;font-size:0.82rem;font-weight:700;" />
+        <button id="btn-debug-unlock" class="btn btn-blue btn-sm">Aktifkan</button>
+      </div>
+      <div id="debug-panel-box" style="display:none;flex-wrap:wrap;gap:6px;">
+        <button id="btn-debug-gold" class="btn btn-sm" style="background:linear-gradient(180deg,#f59e0b,#d97706);color:#fff;border-color:#fde68a;">+1.000.000🪙 Gold</button>
+        <button id="btn-debug-all" class="btn btn-emerald btn-sm">🔓 Buka Semua Fitur</button>
+        <button id="btn-debug-exit" class="btn btn-sm btn-danger">🚪 Keluar Debug</button>
+      </div>
+    </div>
     <div class="modal-row danger-row">
       <div>
         <div style="font-weight:800;color:#fca5a5;">⚠️ Zona Bahaya — Reset Progres</div>
@@ -4595,6 +4612,17 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     <button type="button" class="wheel-btn is-spin" id="btn-wheel-action">🎡 PUTAR RODA!</button>
   </div>
 </div>
+  <div class="modal-backdrop" id="modal-card-zoom">
+    <div class="card-zoom-box" id="card-zoom-box">
+      <button class="card-zoom-close" id="btn-cz-close" aria-label="Tutup">×</button>
+      <div class="card-zoom-art" id="cz-art"></div>
+      <div style="font-size:1.18rem;font-weight:900;color:#fef08a;" id="cz-name"></div>
+      <div style="display:flex;justify-content:center;gap:8px;align-items:center;"><span class="rar-badge" id="cz-rar"></span><span style="font-size:0.78rem;color:#cbd5e1;" id="cz-count"></span></div>
+      <div style="font-size:0.86rem;color:#e2e8f0;line-height:1.45;" id="cz-desc"></div>
+      <div style="font-size:0.78rem;color:#86efac;font-weight:800;" id="cz-gold"></div>
+    </div>
+  </div>
+<button id="debug-float-badge" type="button" style="display:none;position:fixed;left:10px;bottom:10px;z-index:9000;padding:5px 10px;border-radius:999px;border:1px solid #7dd3fc;background:rgba(2,132,199,0.9);color:#f0f9ff;font-size:0.70rem;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4);">🛠️ DEBUG · Save Aman</button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -5037,7 +5065,8 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     } catch { return def; }
   }
   let progress = loadProgress();
-  function saveProgress() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch {} }
+  let _debugActive = false, _debugSnapshot = null;
+  function saveProgress() { if (_debugActive) return; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch {} }
 
   /* ======================== HELPERS & CHANCE ENGINE ======================== */
   const randInt = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
@@ -5567,38 +5596,67 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       else { const lo = clamp(11 + df * 4 + Math.floor(sc / 3), 11, 45), hi = clamp(28 + df * 22 + sc * 4, 24, 99); a = randInt(lo, hi); b = randInt(lo, hi); }
       const ans = a * b, key = `A:${Math.min(a,b)}x${Math.max(a,b)}`;
       if (!skip && isKeyBlocked(key, i, 24)) continue;
-      // Varied CPNS TIU trap archetypes so players can't exploit one pattern or middle-position bias
+      // Anti "trik ujung": untuk 1x2 dan 2x2, SEMUA 4 opsi WAJIB punya digit satuan yang sama persis!
+      const lockLastDigit = (ad === '1x2' || ad === '2x2');
+      const ansLD = ans % 10;
       const trapStyle = randInt(0, 3);
-      const carryTraps = ad === '1x1'
-        ? [ans+10, ans-10, ans+2, ans-2, ans+4, ans-4]
-        : [ans+10, ans-10, ans+20, ans-20, ans+30, ans-30, ...(ans>=220 ? [ans+100, ans-100] : [])];
-      const factorTraps = [(a+1)*b, (a-1)*b, a*(b+1), a*(b-1), ans+a, ans-a, ans+b, ans-b];
-      const driftDir = Math.random() < 0.5 ? 1 : -1;
-      const driftStep = ad === '1x1' ? pick([2, 3, 4, 6]) : pick([10, 20, a, b]);
-      const driftTraps = [ans + driftDir*driftStep, ans + 2*driftDir*driftStep, ans + 3*driftDir*driftStep, ans - driftDir*driftStep];
-      const nearTraps = [ans+1, ans-1, ans+2, ans-2, ans+3, ans-3, ans+5, ans-5];
-      if (ans >= 100) {
-        const s = String(ans), ch = s.split('');
-        const t = ch[ch.length-2]; ch[ch.length-2] = ch[ch.length-3]; ch[ch.length-3] = t;
-        const swapped = parseInt(ch.join(''), 10);
-        if (Number.isInteger(swapped) && swapped > 0 && swapped !== ans && Math.abs(swapped - ans) <= Math.max(90, Math.round(ans * 0.35))) carryTraps.push(swapped);
-      }
-      const orderGrps = trapStyle === 0
-        ? [shuffle(carryTraps), shuffle(factorTraps), shuffle(nearTraps)]
-        : trapStyle === 1
-        ? [shuffle(factorTraps), shuffle(carryTraps), shuffle(nearTraps)]
-        : trapStyle === 2
-        ? [driftTraps, shuffle(factorTraps), shuffle(carryTraps)]
-        : [shuffle(nearTraps.concat(factorTraps)), shuffle(carryTraps)];
       const set = new Set([ans]);
-      const maxSpan = ad === '1x1' ? 28 : Math.max(45, Math.round(ans * 0.36));
-      for (const grp of orderGrps) {
-        for (const v of grp) {
-          if (set.size >= 4) break;
-          if (Number.isInteger(v) && v > 0 && v < MAX_SAFE_INT && !set.has(v) && Math.abs(v - ans) <= maxSpan) set.add(v);
+      const driftDir = Math.random() < 0.5 ? 1 : -1;
+      if (lockLastDigit) {
+        const tensCore = [ans+10, ans-10, ans+20, ans-20, ans+30, ans-30, ans+40, ans-40];
+        const tensWide = [ans+50, ans-50, ans+60, ans-60, ...(ans>=220 ? [ans+100, ans-100, ans+110, ans-110, ans+90, ans-90] : [])];
+        const dStep = pick([10, 20, ...(ans >= 400 ? [30, 40] : [])]);
+        const driftTens = [ans + driftDir*dStep, ans + 2*driftDir*dStep, ans + 3*driftDir*dStep, ans - driftDir*dStep];
+        const swapTraps = [];
+        if (ans >= 100) {
+          const s = String(ans), ch = s.split('');
+          const t = ch[ch.length-2]; ch[ch.length-2] = ch[ch.length-3]; ch[ch.length-3] = t;
+          const swapped = parseInt(ch.join(''), 10);
+          if (Number.isInteger(swapped) && swapped > 0 && swapped !== ans && swapped % 10 === ansLD && Math.abs(swapped - ans) <= Math.max(90, Math.round(ans * 0.4))) swapTraps.push(swapped);
         }
+        const orderGrps = trapStyle === 0
+          ? [swapTraps, shuffle(tensCore), shuffle(tensWide)]
+          : trapStyle === 1
+          ? [driftTens, shuffle(tensCore), shuffle(tensWide)]
+          : trapStyle === 2
+          ? [shuffle(tensCore), swapTraps, shuffle(tensWide)]
+          : [shuffle(tensCore.concat(swapTraps)), driftTens, shuffle(tensWide)];
+        const maxSpan = Math.max(60, Math.round(ans * 0.42));
+        for (const grp of orderGrps) {
+          for (const v of grp) {
+            if (set.size >= 4) break;
+            if (Number.isInteger(v) && v > 0 && v < MAX_SAFE_INT && v % 10 === ansLD && !set.has(v) && Math.abs(v - ans) <= maxSpan) set.add(v);
+          }
+        }
+        let stepOff = 10;
+        while (set.size < 4) {
+          const v1 = ans + stepOff, v2 = ans - stepOff;
+          if (v1 > 0 && v1 < MAX_SAFE_INT && !set.has(v1)) set.add(v1);
+          else if (v2 > 0 && v2 < MAX_SAFE_INT && !set.has(v2)) set.add(v2);
+          stepOff += 10;
+        }
+      } else {
+        const carryTraps = [ans+10, ans-10, ans+2, ans-2, ans+4, ans-4];
+        const factorTraps = [(a+1)*b, (a-1)*b, a*(b+1), a*(b-1), ans+a, ans-a, ans+b, ans-b];
+        const driftStep = pick([2, 3, 4, 6]);
+        const driftTraps = [ans + driftDir*driftStep, ans + 2*driftDir*driftStep, ans + 3*driftDir*driftStep, ans - driftDir*driftStep];
+        const nearTraps = [ans+1, ans-1, ans+2, ans-2, ans+3, ans-3, ans+5, ans-5];
+        const orderGrps = trapStyle === 0
+          ? [shuffle(carryTraps), shuffle(factorTraps), shuffle(nearTraps)]
+          : trapStyle === 1
+          ? [shuffle(factorTraps), shuffle(carryTraps), shuffle(nearTraps)]
+          : trapStyle === 2
+          ? [driftTraps, shuffle(factorTraps), shuffle(carryTraps)]
+          : [shuffle(nearTraps.concat(factorTraps)), shuffle(carryTraps)];
+        const maxSpan = 28;
+        for (const grp of orderGrps) {
+          for (const v of grp) {
+            if (set.size >= 4) break;
+            if (Number.isInteger(v) && v > 0 && v < MAX_SAFE_INT && !set.has(v) && Math.abs(v - ans) <= maxSpan) set.add(v);
+          }
+        }
+        let stepOff = 1; while (set.size < 4) { const v = ans + stepOff * (set.size % 2 === 0 ? 1 : -1); if (v > 0 && !set.has(v)) set.add(v); else if (ans + stepOff > 0 && !set.has(ans + stepOff)) set.add(ans + stepOff); stepOff++; }
       }
-      let stepOff = 1; while (set.size < 4) { const v = ans + stepOff * (set.size % 2 === 0 ? 1 : -1); if (v > 0 && !set.has(v)) set.add(v); else if (ans + stepOff > 0 && !set.has(ans + stepOff)) set.add(ans + stepOff); stepOff++; }
       let options = shuffle(Array.from(set));
       let ciA = options.indexOf(ans);
       if (!skip && ciA === lastCorrectIdx.A && options.length > 1) {
@@ -5616,7 +5674,8 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     else { fa = randInt(11, 35); fb = randInt(11, 35); }
     const fAns = fa * fb, fKey = `A:${Math.min(fa,fb)}x${Math.max(fa,fb)}`;
     const fSet = new Set([fAns]);
-    for (const d of shuffle([10, -10, fa, -fa, fb, -fb, 2, -2, 1, -1, 20, -20])) {
+    const fbDeltas = (adFb === '1x2' || adFb === '2x2') ? [10, -10, 20, -20, 30, -30, 40, -40, 50, -50] : [10, -10, fa, -fa, fb, -fb, 2, -2, 1, -1, 20, -20];
+    for (const d of shuffle(fbDeltas)) {
       if (fSet.size >= 4) break;
       const v = fAns + d;
       if (Number.isInteger(v) && v > 0 && v < MAX_SAFE_INT && !fSet.has(v)) fSet.add(v);
@@ -5750,7 +5809,7 @@ body.reduce-motion .wheel-ring { transition: none !important; }
         : [ans+1, ans-1, ans+2, ans-2, ans+3, ans-3, ans+10, ans-10, ans+4, ans-4];
       const oneSidedTraps = [ans + cDrift*cStep, ans + 2*cDrift*cStep, ans + 3*cDrift*cStep, ans + 4*cDrift*cStep];
       const stepConfusion = [ans+cStep*2, ans-cStep*2, ans+5, ans-5, ans+6, ans-6, ans+7, ans-7];
-      if (hasNeg && ans !== 0) primaryTraps.unshift(-ans, -ans + 1, -ans - 1);
+      if (hasNeg && ans !== 0) primaryTraps.unshift(ans - 1, ans - 2, ans + 1, -ans);
       const cGrps = cStyle === 0
         ? [shuffle(primaryTraps), shuffle(stepConfusion)]
         : cStyle === 1
@@ -7693,6 +7752,15 @@ body.reduce-motion .wheel-ring { transition: none !important; }
   function closeModal(id) { if (id === 'modal-slot' && window.__stopSlotAuto) window.__stopSlotAuto(); document.getElementById(id).classList.remove('open'); }
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
   document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd && !['modal-event','modal-bonus-wheel','modal-chest-open'].includes(bd.id)) closeModal(bd.id); }));
+  const _czBtnInit = document.getElementById('btn-cz-close');
+  if (_czBtnInit) _czBtnInit.addEventListener('click', () => closeModal('modal-card-zoom'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop.open').forEach(bd => {
+        if (!['modal-event','modal-bonus-wheel','modal-chest-open'].includes(bd.id)) closeModal(bd.id);
+      });
+    }
+  });
 
   document.getElementById('btn-start-play').addEventListener('click', () => { sfxClick(); wizStep = 0; renderWizard(); switchView('view-setup'); });
   document.getElementById('btn-setup-menu').addEventListener('click', () => { sfxClick(); renderStartScreen(); switchView('view-start'); });
@@ -7718,7 +7786,7 @@ body.reduce-motion .wheel-ring { transition: none !important; }
   document.querySelectorAll('#tut-tabs .pill').forEach(p => p.addEventListener('click', () => { sfxClick(); renderTutorial(p.dataset.tut); }));
 
   document.getElementById('btn-settings').addEventListener('click', () => openModal('modal-settings'));
-  document.getElementById('btn-reset').addEventListener('click', () => { closeModal('modal-settings'); openModal('modal-reset'); });
+  document.getElementById('btn-reset').addEventListener('click', () => { if (_debugActive) { showToast('⚠️ Keluar dari Mode Debug dulu untuk reset save asli.'); return; } closeModal('modal-settings'); openModal('modal-reset'); });
   document.getElementById('btn-confirm-reset').addEventListener('click', () => { if (window.__stopSlotAuto) window.__stopSlotAuto(); progress = defaultProgress(); saveProgress(); applySettingsUI(); renderStartScreen(); closeModal('modal-reset'); showToast('Progres direset.'); });
   document.getElementById('toggle-sound').addEventListener('click', () => { progress.soundOn = !progress.soundOn; saveProgress(); applySettingsUI(); updateBattleHUD(); });
   document.getElementById('toggle-fast').addEventListener('click', () => { progress.fastAuto = !progress.fastAuto; saveProgress(); applySettingsUI(); });
@@ -9034,19 +9102,212 @@ body.reduce-motion .wheel-ring { transition: none !important; }
     }, progress.reducedMotion ? 80 : 3200);
   });
 
+  /* ======================== ISOLATED DEBUG MODE (CODE: DEBUG) ======================== */
+  function syncDebugUI() {
+    const on = _debugActive;
+    const lockBox = document.getElementById('debug-lock-box');
+    const panelBox = document.getElementById('debug-panel-box');
+    const pill = document.getElementById('debug-active-pill');
+    const status = document.getElementById('debug-status-txt');
+    const fBadge = document.getElementById('debug-float-badge');
+    const resetBtn = document.getElementById('btn-reset');
+    if (lockBox) lockBox.style.display = on ? 'none' : 'flex';
+    if (panelBox) panelBox.style.display = on ? 'flex' : 'none';
+    if (pill) pill.style.display = on ? 'inline-block' : 'none';
+    if (fBadge) fBadge.style.display = on ? 'inline-flex' : 'none';
+    if (resetBtn) {
+      resetBtn.disabled = on;
+      resetBtn.title = on ? 'Nonaktif selama Mode Debug' : '';
+    }
+    if (status) status.textContent = on
+      ? 'Aktif sementara — save asli terkunci & TIDAK tersimpan.'
+      : 'Terkunci · tidak memengaruhi save asli.';
+  }
+
+  function refreshAllDebugViews() {
+    try { renderStartScreen(); } catch {}
+    try { if (typeof updateSlotUI === 'function') updateSlotUI(); if (typeof renderSlotHistory === 'function') renderSlotHistory(); } catch {}
+    try { if (typeof renderRunMap === 'function' && run) renderRunMap(); } catch {}
+    try { if (typeof renderHub === 'function' && document.getElementById('view-hub')?.classList.contains('active')) renderHub(); } catch {}
+    try { if (typeof renderSetup === 'function' && document.getElementById('view-setup')?.classList.contains('active')) renderSetup(); } catch {}
+    syncDebugUI();
+  }
+
+  function debugUnlockAllFeatures() {
+    if (!_debugActive) return;
+    progress.prestige = Math.max(progress.prestige || 0, 100);
+    progress.xp = Math.max(progress.xp || 0, 500000);
+    progress.highestBossNode = Math.max(progress.highestBossNode || 1, 16);
+    progress.bossesDefeated = Math.max(progress.bossesDefeated || 0, 100);
+    progress.highScore = Math.max(progress.highScore || 0, 999999);
+    progress.maxCombo = Math.max(progress.maxCombo || 0, 50);
+    progress.mats = progress.mats || {};
+    MATS.forEach(m => { progress.mats[m.id] = Math.max(progress.mats[m.id] || 0, 999); });
+    progress.consumables = progress.consumables || {};
+    CONSUMABLES.forEach(c => { progress.consumables[c.id] = Math.max(progress.consumables[c.id] || 0, 99); });
+    progress.ownedEquip = progress.ownedEquip || {};
+    EQUIPMENT.forEach(eq => { progress.ownedEquip[eq.id] = Math.max(progress.ownedEquip[eq.id] || 0, 5); });
+    progress.ownedPets = Array.from(new Set([...(progress.ownedPets || []), ...PETS.map(p => p.id)]));
+    progress.cards = progress.cards || {};
+    CARDS.forEach(c => {
+      const cur = progress.cards[c.id] || { count: 0, claimed: false };
+      progress.cards[c.id] = { count: Math.max(cur.count || 0, 5), claimed: true };
+    });
+    if (Array.isArray(ACHIEVEMENTS)) {
+      progress.unlockedAch = Array.from(new Set([...(progress.unlockedAch || []), ...ACHIEVEMENTS.map(a => a.id)]));
+    }
+    if (typeof SKILL_TREE !== 'undefined' && Array.isArray(SKILL_TREE)) {
+      progress.skills = progress.skills || {};
+      SKILL_TREE.forEach(s => { progress.skills[s.id] = s.max || 15; });
+    }
+    progress.almanac = progress.almanac || { bosses: {}, items: {}, realms: {}, heroes: {}, pets: {} };
+    CHARACTERS.forEach(ch => { progress.almanac.heroes[ch.id] = 1; });
+    PETS.forEach(p => { progress.almanac.pets[p.id] = 1; });
+    if (typeof REALMS !== 'undefined' && Array.isArray(REALMS)) {
+      REALMS.forEach(r => { progress.almanac.realms[r.id] = 1; });
+    }
+    if (typeof slotEnsureStats === 'function') {
+      const st = slotEnsureStats();
+      st.vipUnlocked = true;
+    }
+    refreshAllDebugViews();
+    showToast('🔓 Semua fitur & Skill Tree maks dibuka (Debug · Save asli aman!)');
+  }
+
+  function captureDebugSnapshot() {
+    return JSON.stringify({
+      progress,
+      recentKeys: recentKeys.slice(),
+      runUsedKeys: Array.from(runUsedKeys),
+      lastRuleTag: Object.assign({}, lastRuleTag),
+      lastCorrectIdx: Object.assign({}, lastCorrectIdx),
+      slotState: (typeof slotState !== 'undefined') ? {
+        mode: slotState.mode,
+        bet: slotState.bet,
+        turbo: slotState.turbo,
+        vip: slotState.vip,
+        tab: slotState.tab,
+        streak: slotState.streak,
+        history: Array.isArray(slotState.history) ? slotState.history.slice() : [],
+        reels: Array.isArray(slotState.reels) ? slotState.reels.map(r => r.slice()) : []
+      } : null,
+      wheelState: (typeof wheelState !== 'undefined') ? Object.assign({}, wheelState) : null,
+      nav: { prevView, wizStep, activeHub, bagFilter, almTab }
+    });
+  }
+
+  function exitDebugModeClean() {
+    if (!_debugActive) return;
+    // 1. Stop every running game/slot/wheel timer & close all modals
+    try { if (window.__stopSlotAuto) window.__stopSlotAuto(); } catch {}
+    try { clearTimers(); } catch {}
+    try {
+      if (typeof slotState !== 'undefined') {
+        if (slotState.timer) { clearTimeout(slotState.timer); slotState.timer = null; }
+        if (Array.isArray(slotState.timers)) { slotState.timers.forEach(t => clearTimeout(t)); slotState.timers.length = 0; }
+        slotState.spinning = false; slotState.autoInf = false; slotState.autoLeft = 0;
+      }
+    } catch {}
+    document.querySelectorAll('.modal-backdrop.open').forEach(bd => bd.classList.remove('open'));
+    if (battle) battle.active = false;
+    run = null; battle = null;
+
+    // 2. Restore EVERY in-memory store byte-for-byte from pre-debug snapshot
+    if (_debugSnapshot) {
+      try {
+        const snap = JSON.parse(_debugSnapshot);
+        Object.keys(progress).forEach(k => delete progress[k]);
+        Object.assign(progress, snap.progress);
+        recentKeys.length = 0;
+        if (Array.isArray(snap.recentKeys)) snap.recentKeys.forEach(k => recentKeys.push(k));
+        runUsedKeys.clear();
+        if (Array.isArray(snap.runUsedKeys)) snap.runUsedKeys.forEach(k => runUsedKeys.add(k));
+        if (snap.lastRuleTag) Object.assign(lastRuleTag, snap.lastRuleTag);
+        if (snap.lastCorrectIdx) Object.assign(lastCorrectIdx, snap.lastCorrectIdx);
+        if (snap.slotState && typeof slotState !== 'undefined') {
+          slotState.mode = snap.slotState.mode;
+          slotState.bet = snap.slotState.bet;
+          slotState.turbo = snap.slotState.turbo;
+          slotState.vip = snap.slotState.vip;
+          slotState.tab = snap.slotState.tab;
+          slotState.streak = snap.slotState.streak;
+          slotState.history = Array.isArray(snap.slotState.history) ? snap.slotState.history : [];
+          slotState.reels = Array.isArray(snap.slotState.reels) ? snap.slotState.reels : slotState.reels;
+        }
+        if (snap.wheelState && typeof wheelState !== 'undefined') {
+          Object.assign(wheelState, snap.wheelState);
+          wheelState.active = false; wheelState.spinning = false;
+        }
+        if (snap.nav) {
+          prevView = snap.nav.prevView; wizStep = snap.nav.wizStep;
+          activeHub = snap.nav.activeHub; bagFilter = snap.nav.bagFilter; almTab = snap.nav.almTab;
+        }
+      } catch {}
+    }
+
+    // 3. Scrub every stale debug DOM trace
+    ['res-unlocks', 'res-drops', 'res-speed-bonus', 'test-output'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.innerHTML = ''; el.style.display = id === 'res-speed-bonus' ? 'none' : ''; }
+    });
+    const to = document.getElementById('test-output');
+    if (to) to.classList.remove('show', 'fail');
+
+    // 4. Wipe snapshot & disable debug flag
+    _debugActive = false;
+    _debugSnapshot = null;
+    switchView('view-start');
+    refreshAllDebugViews();
+    showToast('✅ Keluar Mode Debug — semua jejak dihapus & save asli 100% utuh.');
+  }
+
+  try {
+    Object.defineProperty(window, '__isDebugActive', { get: () => _debugActive, configurable: false });
+  } catch {}
+
+  (function bindDebugControls() {
+    const inp = document.getElementById('debug-code-input');
+    const bUnlock = document.getElementById('btn-debug-unlock');
+    const bGold = document.getElementById('btn-debug-gold');
+    const bAll = document.getElementById('btn-debug-all');
+    const bExit = document.getElementById('btn-debug-exit');
+    const fBadge = document.getElementById('debug-float-badge');
+
+    const tryActivate = () => {
+      const code = (inp ? inp.value : '').trim().toUpperCase();
+      if (code !== 'DEBUG') {
+        showToast('❌ Kode rahasia salah!');
+        if (inp) inp.focus();
+        return;
+      }
+      if (!_debugActive) {
+        _debugSnapshot = captureDebugSnapshot();
+        _debugActive = true;
+      }
+      if (inp) inp.value = '';
+      syncDebugUI();
+      showToast('🛠️ Mode Debug aktif! Save asli terkunci & aman.');
+    };
+
+    if (bUnlock) bUnlock.addEventListener('click', tryActivate);
+    if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') tryActivate(); });
+    if (bGold) bGold.addEventListener('click', () => {
+      if (!_debugActive) return;
+      const MAX_DBG_GOLD = 999000000;
+      progress.gold = Math.min(MAX_DBG_GOLD, (progress.gold || 0) + 1000000);
+      refreshAllDebugViews();
+      showToast(`🪙 +1.000.000 Gold (Total: ${formatID(progress.gold)}) · Save aman`);
+    });
+    if (bAll) bAll.addEventListener('click', debugUnlockAllFeatures);
+    if (bExit) bExit.addEventListener('click', exitDebugModeClean);
+    if (fBadge) fBadge.addEventListener('click', () => openModal('modal-settings'));
+    syncDebugUI();
+  })();
+
   if (typeof window.__setLoaderProgress === 'function') window.__setLoaderProgress(78, 'Menyiapkan arena & aset...');
 })();
 </script>
-  <div class="modal-backdrop" id="modal-card-zoom">
-    <div class="card-zoom-box" id="card-zoom-box">
-      <button class="card-zoom-close" id="btn-cz-close" aria-label="Tutup">×</button>
-      <div class="card-zoom-art" id="cz-art"></div>
-      <div style="font-size:1.18rem;font-weight:900;color:#fef08a;" id="cz-name"></div>
-      <div style="display:flex;justify-content:center;gap:8px;align-items:center;"><span class="rar-badge" id="cz-rar"></span><span style="font-size:0.78rem;color:#cbd5e1;" id="cz-count"></span></div>
-      <div style="font-size:0.86rem;color:#e2e8f0;line-height:1.45;" id="cz-desc"></div>
-      <div style="font-size:0.78rem;color:#86efac;font-weight:800;" id="cz-gold"></div>
-    </div>
-  </div>
+
 
   <script>
     (function () {
@@ -9078,7 +9339,6 @@ body.reduce-motion .wheel-ring { transition: none !important; }
       setTimeout(hideLoader, 3200);
     })();
   </script>
-
-<script src="../../assets/js/sync.js" defer></script>
-</body>
+  <script src="../../assets/js/sync.js" defer></script>
+  </body>
 </html>
