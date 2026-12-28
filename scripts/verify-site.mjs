@@ -71,6 +71,11 @@ const MATERIAL_KEYS = {
   'materi/twk/kuasai_twk_cpns_2026_panduan_utuh_latihan_mandiri.html': [
     'twk_mastery_v3',
     'twk_b7_quiz_v64',
+    'twk_bedah_idx_v1',
+    'twk_bedah_orders_v1',
+    'twk_b1_sila_tipis_v7',
+    'twk_b1_sila_tipis_idx_v7',
+    'twk_b1_sila_tipis_order_v1',
   ],
   'materi/tkp/kuasai_tkp_cpns_panduan_utuh_latihan_mandiri.html': [
     'tkp_mastery_v2_state',
@@ -96,6 +101,11 @@ const ALL_TRACKED_KEYS = [
   'tiu_kd_scratch',
   'twk_mastery_v3',
   'twk_b7_quiz_v64',
+  'twk_bedah_idx_v1',
+  'twk_bedah_orders_v1',
+  'twk_b1_sila_tipis_v7',
+  'twk_b1_sila_tipis_idx_v7',
+  'twk_b1_sila_tipis_order_v1',
   'tkp_mastery_v2_state',
   'vn_misteri_logika_v6',
   'vn_font_scale_v24',
